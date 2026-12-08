@@ -33,6 +33,7 @@
     d = d || {};
     d.cards = d.cards || {};
     d.days = d.days || {};
+    d.quizzes = d.quizzes || [];
     d.settings = Object.assign({}, DEFAULTS, d.settings || {});
     d.lastBackup = d.lastBackup || null;
     return d;
@@ -256,7 +257,7 @@
     }).join('');
   }
   function render() {
-    var studying = S.screen === 'front' || S.screen === 'back' || S.screen === 'intro' || S.screen === 'done';
+    var studying = /^(front|back|intro|done|quiz|quizDone)$/.test(S.screen);
     $app.classList.toggle('studying', studying);
     placeFab();
     document.getElementById('tabbar').innerHTML = navHtml();
@@ -266,6 +267,8 @@
       case 'front': case 'back': case 'intro': h = cardHtml(); break;
       case 'word': h = answerHtml(BY_ID[S.wordId]); break;
       case 'done': h = doneHtml(); break;
+      case 'quiz': h = quizHtml(); break;
+      case 'quizDone': h = quizDoneHtml(); break;
       case 'library': h = libraryHtml(); break;
       case 'settings': h = settingsHtml(); break;
       case 'error': h = errorHtml(); break;
@@ -287,6 +290,11 @@
     h += '<div class="total">已学 ' + c.seen + ' 词 · 共 ' + c.total.toLocaleString('en-US') + ' 词</div>';
     if (c.backlog) h += '<div class="note">复习积压，今天先不加新词</div>';
     else if (!canStart && c.total) h += '<div class="note">今天的功课做完了</div>';
+    if (c.total) {
+      var first = !(U.quizzes && U.quizzes.length);
+      if (first && c.seen === 0) h += '<button class="quizlink" data-act="quizStart">先做个入门测试，看看哪些已经会了</button>';
+      else if (quizDue()) h += '<button class="quizlink" data-act="quizStart">本周小测 · ' + QUIZ_N + ' 题</button>';
+    }
     h += '<div class="spacer"></div>';
     if (!isStandalone() && !G.installDismissed) {
       h += '<div class="rowline"><span>点 Safari 下方「分享」→「添加到主屏幕」</span><button data-act="dismissInstall">知道了</button></div>';
@@ -368,7 +376,7 @@
   function answerHtml(w) {
     if (!w) return homeHtml();
     var h = '<div class="stack"><div class="page answer word" id="answer">';
-    h += '<button class="back" data-act="tab" data-v="' + (S.from || 'library') + '">返回' + (S.from === 'done' ? '' : '词库') + '</button>';
+    h += '<button class="back" data-act="tab" data-v="' + (S.from || 'library') + '">返回' + (S.from === 'library' ? '词库' : '') + '</button>';
     h += '<div class="cols"><div class="col"><div class="zh">' + esc(w.zh) + '</div>' + enHtml(w) + pronHtml(w) + tipHtml(w);
     h += '</div><div class="col col2">' + (w.note ? '<div class="gloss2">' + esc(w.note) + '</div>' : '') + exHtml(w) + boHtml(w);
     h += '</div></div><div class="spacer" style="min-height:24px"></div></div></div>';
@@ -463,6 +471,7 @@
     var h = '<div class="page listpage"><div class="title">我的</div>';
     h += '<button class="set" data-act="rename"><span>名字</span><span class="val zhv">' + esc(G.name || '') + '</span></button>';
     h += '<div class="sec">学习</div>';
+    h += '<button class="set" data-act="quizStart"><span>做一次小测</span><span class="val zhv muted">' + (U.quizzes.length ? '上次 ' + U.quizzes[U.quizzes.length - 1].ok + '/' + U.quizzes[U.quizzes.length - 1].n : '') + '</span></button>';
     h += stepper('newPerDay', s.newPerDay, '每日新词', s.newPerDay);
     h += stepper('reviewLimit', s.reviewLimit, '每日复习上限', s.reviewLimit);
     h += stepper('slowRate', s.slowRate, '慢读语速', s.slowRate.toFixed(1) + '×');
@@ -694,6 +703,175 @@
     S.screen = 'home'; render();
   }
 
+  /* ---------- 每周小测 ---------- */
+  var QUIZ_N = 20, QUIZ_DAYS = 7;
+  var QZ = null;
+  function normAns(s) {
+    s = String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    s = s.replace(/[’'`]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    s = s.replace(/^(the|a|an|to) /, '');
+    return s.replace(/(es|s)$/, '');
+  }
+  function lev(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    var p = [], i, j;
+    for (j = 0; j <= b.length; j++) p[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var q = [i];
+      for (j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      p = q;
+    }
+    return p[b.length];
+  }
+  function checkAns(w, given) {
+    var g = normAns(given);
+    if (!g) return { ok: false };
+    var all = [w.en].concat(w.alt || []);
+    for (var k = 0; k < all.length; k++) if (normAns(all[k]) === g) return { ok: true, exact: k === 0 };
+    var t = normAns(w.en), lim = t.length >= 10 ? 2 : (t.length >= 5 ? 1 : 0);
+    if (lim && lev(g, t) <= lim) return { ok: true, near: true };
+    return { ok: false };
+  }
+  function blankEx(w) {
+    if (!w.ex) return null;
+    var cands = [w.en].concat(w.alt || []);
+    for (var k = 0; k < cands.length; k++) {
+      var e = cands[k].replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      var re = new RegExp('(^|[^A-Za-z])(' + e + ')(s|es)?(?![A-Za-z])', 'i');
+      if (re.test(w.ex)) return w.ex.replace(re, function (m, a) { return a + '＿＿＿＿'; });
+    }
+    return null;
+  }
+  function weightedPick(list, n, wf) {
+    var pool = list.map(function (x) { return { x: x, k: Math.pow(Math.random(), 1 / Math.max(0.01, wf(x))) }; });
+    pool.sort(function (a, b) { return b.k - a.k; });
+    return pool.slice(0, n).map(function (p) { return p.x; });
+  }
+  function quizDue() {
+    var last = (U.quizzes || [])[U.quizzes ? U.quizzes.length - 1 : 0];
+    return !last || Date.now() - last.t >= QUIZ_DAYS * 86400e3;
+  }
+  function buildQuiz() {
+    var learned = Object.keys(U.cards).filter(function (id) { return BY_ID[id] && !U.cards[id].known; });
+    var nL = Math.min(learned.length, QUIZ_N - 6);
+    var pickL = weightedPick(learned, nL, function (id) {
+      var c = U.cards[id].c;
+      return 1 + (c.lapses || 0) * 2 + (c.stability < 7 ? 2 : 0) + (c.difficulty || 5) / 5;
+    });
+    var unseen = WORDS.filter(function (w) { return !U.cards[w.id]; });
+    var nU = Math.min(unseen.length, QUIZ_N - pickL.length), bands = 4, pickU = [];
+    for (var b = 0; b < bands && pickU.length < nU; b++) {
+      var part = unseen.slice(Math.floor(unseen.length * b / bands), Math.floor(unseen.length * (b + 1) / bands));
+      var want = Math.round(nU * (b + 1) / bands) - pickU.length;
+      pickU = pickU.concat(shuffle(part.slice()).slice(0, want).map(function (w) { return w.id; }));
+    }
+    var items = pickL.map(function (id, k) {
+      var w = BY_ID[id], t = ['type', 'listen', 'cloze'][k % 3];
+      if (t === 'cloze' && !blankEx(w)) t = 'type';
+      if (t === 'listen' && w.tts === false && !w.audio) t = 'type';
+      return { id: id, type: t, unseen: false };
+    }).concat(pickU.map(function (id) { return { id: id, type: 'type', unseen: true }; }));
+    items = shuffle(items);
+    items.forEach(function (it) {
+      if (it.type !== 'listen') return;
+      var w = BY_ID[it.id], others = shuffle(WORDS.filter(function (x) { return x.id !== it.id && x.zh !== w.zh && x.en.toLowerCase() !== w.en.toLowerCase(); })).slice(0, 3);
+      it.opts = shuffle([w].concat(others)).map(function (x) { return x.id; });
+    });
+    return items;
+  }
+  function startQuiz() {
+    var items = buildQuiz();
+    if (!items.length) { toast('词表还没加载好'); return; }
+    QZ = { items: items, i: 0, res: [] };
+    S.screen = 'quiz'; render(); autoPlayQuiz();
+  }
+  function autoPlayQuiz() {
+    var it = QZ && QZ.items[QZ.i];
+    if (it && it.type === 'listen' && !QZ.shown) setTimeout(function () { playWord(BY_ID[it.id], false); }, 250);
+    var inp = document.getElementById('qzIn'); if (inp) setTimeout(function () { inp.focus(); }, 80);
+  }
+  function quizHtml() {
+    var it = QZ.items[QZ.i], w = BY_ID[it.id], n = QZ.items.length, r = QZ.shown;
+    var h = '<div class="stack fill"><div class="progress"><i style="width:' + ((QZ.i + (r ? 1 : 0)) / n * 100).toFixed(1) + '%"></i></div>';
+    h += '<div class="studybar"><button data-act="quizEnd">结束</button><span>小测 · ' + (QZ.i + 1) + ' / ' + n + '</span><span style="width:44px"></span></div>';
+    h += '<div class="page quiz"><div class="qbox">';
+    if (it.type === 'listen') {
+      h += '<div class="qlab">听英文，选中文意思</div><button class="qplay" data-act="quizPlay" aria-label="再听一次">' + SPK + '</button>';
+      h += '<div class="qopts">' + it.opts.map(function (oid) {
+        var cls = r ? (oid === it.id ? ' right' : (oid === r.pick ? ' wrong' : '')) : '';
+        return '<button class="qopt' + cls + '" data-act="quizPick" data-v="' + esc(oid) + '"' + (r ? ' disabled' : '') + '>' + esc(BY_ID[oid].zh) + '</button>';
+      }).join('') + '</div>';
+    } else {
+      if (it.type === 'cloze') {
+        h += '<div class="qlab">填出空着的英文词</div><div class="qex">' + esc(blankEx(w)) + '</div>' + (w.exzh ? '<div class="qexzh">' + esc(w.exzh) + '</div>' : '');
+        h += '<div class="qhint">' + esc(w.zh) + '</div>';
+      } else {
+        h += '<div class="qlab">' + (it.unseen ? '没学过也没关系，会就写' : '写出英文') + '</div><div class="qzh">' + esc(w.zh) + '</div>' + (w.note ? '<div class="qnote">' + esc(w.note) + '</div>' : '');
+      }
+      h += '<form data-form="quiz" class="qform"><input id="qzIn" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="英文" value="' + esc(r ? r.given : '') + '"' + (r ? ' disabled' : '') + '>';
+      if (!r) h += '<button class="btn-main" type="submit">确定</button><button class="skip" type="button" data-act="quizSkip">不会</button>';
+      h += '</form>';
+    }
+    if (r) {
+      h += '<div class="qres ' + (r.ok ? 'ok' : 'no') + '"><b>' + (r.ok ? (r.near ? '对了，拼写差一点' : '对了') : (r.skip ? '没关系' : '不对')) + '</b>';
+      h += '<div class="qans">' + esc(w.zh) + ' · <span class="en">' + esc(w.en) + '</span> <button class="ico" data-act="quizPlay" aria-label="朗读">' + SPK + '</button></div>';
+      if (w.say) h += '<div class="qsay">' + sayHtml(w.say) + '</div>';
+      if (r.ok && !r.exact && !r.near) h += '<div class="qsay">你写的「' + esc(r.given) + '」也算对，书里常用 ' + esc(w.en) + '</div>';
+      if (it.unseen && r.ok) h += '<div class="qsay">这个词已经会了，不用再学</div>';
+      h += '</div><button class="btn-main qnext" data-act="quizNext">' + (QZ.i + 1 < n ? '下一题' : '看结果') + '</button>';
+    }
+    return h + '</div></div></div>';
+  }
+  function quizAnswer(res) {
+    var it = QZ.items[QZ.i], now = new Date();
+    QZ.shown = res; QZ.res.push({ id: it.id, ok: res.ok, unseen: it.unseen });
+    if (it.unseen && res.ok) {
+      U.cards[it.id] = { c: scheduler.next(F.createEmptyCard(now), now, Rating.Easy).card, known: true };
+    } else if (!it.unseen && !res.ok && U.cards[it.id]) {
+      U.cards[it.id] = { c: scheduler.next(getCard(it.id), now, Rating.Again).card };
+    }
+    saveUser(); render();
+    if (!res.ok && BY_ID[it.id].tts !== false) setTimeout(function () { playWord(BY_ID[it.id], false); }, 200);
+  }
+  function quizNext() {
+    QZ.shown = null; QZ.i++;
+    if (QZ.i >= QZ.items.length) { finishQuiz(); return; }
+    render(); autoPlayQuiz();
+  }
+  function finishQuiz() {
+    var r = QZ.res, ok = r.filter(function (x) { return x.ok; }).length;
+    var L = r.filter(function (x) { return !x.unseen; }), Un = r.filter(function (x) { return x.unseen; });
+    U.quizzes = (U.quizzes || []).concat([{ t: Date.now(), ok: ok, n: r.length,
+      lOk: L.filter(function (x) { return x.ok; }).length, lN: L.length, uOk: Un.filter(function (x) { return x.ok; }).length, uN: Un.length }]);
+    saveUser(); S.screen = 'quizDone'; render();
+  }
+  function quizDoneHtml() {
+    var q = U.quizzes[U.quizzes.length - 1], r = QZ ? QZ.res : [];
+    var h = '<div class="page done"><h1>' + q.ok + ' / ' + q.n + '</h1>';
+    if (q.lN) h += '<div class="sub">学过的词答对 ' + q.lOk + ' / ' + q.lN + '</div>';
+    if (q.uN) h += '<div class="sub">没学过的词答对 ' + q.uOk + ' / ' + q.uN + (q.uOk ? '，这些已标为「已会」' : '') + '</div>';
+    var miss = r.filter(function (x) { return !x.ok; });
+    if (miss.length) {
+      h += '<div class="lab">答错的' + (miss.some(function (x) { return !x.unseen; }) ? '（学过的会尽快再复习）' : '') + '</div><div class="list">';
+      miss.forEach(function (x) {
+        var w = BY_ID[x.id];
+        h += '<div class="li"><button class="main-hit" data-act="open" data-v="' + esc(x.id) + '" data-from="quizDone"><span class="z">' + esc(w.zh) + '</span><span class="en-col"><b>' + esc(w.en) + '</b></span></button><button class="read" data-act="read" data-v="' + esc(x.id) + '" aria-label="朗读">' + SPK + '</button></div>';
+      });
+      h += '</div>';
+    }
+    var hist = U.quizzes.slice(-6);
+    if (hist.length > 1) h += '<div class="lab">最近几次</div><div class="qhist">' + hist.map(function (x) { return '<span>' + cnDate(new Date(x.t)) + '<b>' + x.ok + '/' + x.n + '</b></span>'; }).join('') + '</div>';
+    return h + '<div class="spacer" style="min-height:40px"></div><button class="btn-main" data-act="tab" data-v="home">回首页</button></div>';
+  }
+  document.addEventListener('submit', function (e) {
+    if (e.target.getAttribute('data-form') !== 'quiz') return;
+    e.preventDefault();
+    var v = document.getElementById('qzIn').value;
+    if (!v.trim()) return;
+    var res = checkAns(BY_ID[QZ.items[QZ.i].id], v); res.given = v.trim();
+    quizAnswer(res);
+  });
+
   /* ---------- 备份 ---------- */
   function exportData() {
     var payload = { app: 'dharma-vocab', format: 2, exportedAt: new Date().toISOString(), name: G.name || '', data: U };
@@ -765,6 +943,12 @@
       case 'saveName': saveName(); break;
       case 'copy': var cw = curWord(); if (cw) copyText(cw.en); break;
       case 'reset': resetProgress(); break;
+      case 'quizStart': startQuiz(); break;
+      case 'quizPlay': if (QZ) playWord(BY_ID[QZ.items[QZ.i].id], false); break;
+      case 'quizPick': var qi = QZ.items[QZ.i]; quizAnswer({ ok: v === qi.id, pick: v }); break;
+      case 'quizSkip': quizAnswer({ ok: false, skip: true, given: '' }); break;
+      case 'quizNext': quizNext(); break;
+      case 'quizEnd': stopAudio(); if (QZ && QZ.res.length >= 5) finishQuiz(); else { S.screen = 'home'; render(); } break;
       case 'step': stepSetting(b.getAttribute('data-k'), Number(b.getAttribute('data-d'))); break;
       case 'export': exportData(); break;
       case 'import': document.getElementById('importFile').click(); break;
