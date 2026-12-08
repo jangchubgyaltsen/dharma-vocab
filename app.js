@@ -308,6 +308,27 @@
   }
 
   var SPK = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.5 9.2v5.6h3.8L12 18.6V5.4L7.3 9.2z" fill="currentColor"/><path d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  var GLOBE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.4 12h17.2M12 3.4c2.4 2.3 3.6 5.2 3.6 8.6s-1.2 6.3-3.6 8.6c-2.4-2.3-3.6-5.2-3.6-8.6S9.6 5.7 12 3.4z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+  // 英文词：点一下复制（选字已关掉）；地球：用 Google 搜这个词。
+  // 添加到主屏幕后打开时，外部链接在 App 里弹出内置浏览器，看完点「完成」回来，不切到 Safari。
+  function searchUrl(w) { return 'https://www.google.com/search?q=' + encodeURIComponent('"' + w.en + '" Buddhism'); }
+  function enHtml(w) {
+    return '<div class="enrow"><button class="word-en" data-act="copy" aria-label="复制 ' + esc(w.en) + '">' + esc(w.en) + '</button>' +
+      '<a class="ico web" href="' + esc(searchUrl(w)) + '" target="_blank" rel="noopener" aria-label="用 Google 搜索">' + GLOBE + '</a></div>';
+  }
+  function copyText(t) {
+    var ok = function () { toast('已复制 ' + t); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(ok, function () { fallbackCopy(t) ? ok() : toast('复制失败'); });
+    } else if (fallbackCopy(t)) ok(); else toast('复制失败');
+  }
+  function fallbackCopy(t) {
+    var a = document.createElement('textarea');
+    a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;top:0;left:0;opacity:0;-webkit-user-select:text;user-select:text';
+    document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length);
+    var r = false; try { r = document.execCommand('copy'); } catch (e) {}
+    a.remove(); return r;
+  }
   function pronHtml(w) {
     var h = '';
     var bN = '<button class="ico' + (S.played === 'n' ? ' on' : '') + '" data-act="play" aria-label="朗读">' + SPK + '</button>';
@@ -347,7 +368,7 @@
     if (!w) return homeHtml();
     var h = '<div class="stack"><div class="page answer word" id="answer">';
     h += '<button class="back" data-act="tab" data-v="' + (S.from || 'library') + '">返回' + (S.from === 'done' ? '' : '词库') + '</button>';
-    h += '<div class="cols"><div class="col"><div class="zh">' + esc(w.zh) + '</div><div class="word-en">' + esc(w.en) + '</div>' + pronHtml(w) + tipHtml(w);
+    h += '<div class="cols"><div class="col"><div class="zh">' + esc(w.zh) + '</div>' + enHtml(w) + pronHtml(w) + tipHtml(w);
     h += '</div><div class="col col2">' + (w.note ? '<div class="gloss2">' + esc(w.note) + '</div>' : '') + exHtml(w) + boHtml(w);
     h += '</div></div><div class="spacer" style="min-height:24px"></div></div></div>';
     return h;
@@ -365,7 +386,7 @@
         '<div class="hint">先说出英文，再点卡片翻面</div></div>';
     }
     h += '<div class="face b"><div class="scroll"><div class="body">';
-    h += '<div class="zh">' + esc(w.zh) + '</div><div class="word-en">' + esc(w.en) + '</div>' + pronHtml(w) + tipHtml(w);
+    h += '<div class="zh">' + esc(w.zh) + '</div>' + enHtml(w) + pronHtml(w) + tipHtml(w);
     if (intro && w.note) h += '<div class="gloss2">' + esc(w.note) + '</div>';
     h += exHtml(w) + boHtml(w) + '</div></div></div>';
     h += '</div><div class="stamp yes">记得</div><div class="stamp no">不记得</div></div></div>';
@@ -629,6 +650,7 @@
       case 'more': S.shown += PAGE; refreshLib(); break;
       case 'rename': askName(); break;
       case 'saveName': saveName(); break;
+      case 'copy': var cw = curWord(); if (cw) copyText(cw.en); break;
       case 'reset': resetProgress(); break;
       case 'step': stepSetting(b.getAttribute('data-k'), Number(b.getAttribute('data-d'))); break;
       case 'export': exportData(); break;

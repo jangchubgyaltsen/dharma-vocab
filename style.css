@@ -87,7 +87,11 @@ a { color: inherit; }
 .col { flex: 1 1 300px; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .col2 { justify-content: center; }
 .answer .zh { margin-top: 24px; font-size: 28px; font-weight: 700; letter-spacing: 6px; }
-.answer .word-en { margin-top: 10px; font-family: var(--en); font-size: 34px; line-height: 1.2; }
+.enrow { position: relative; display: flex; justify-content: center; align-items: center; padding: 0 48px; }
+.enrow .word-en { font-family: var(--en); line-height: 1.2; }
+.enrow .web { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+.answer .enrow { margin-top: 10px; }
+.answer .word-en { font-size: 34px; }
 .ico { width: 48px; height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 1px; color: var(--accent); border-radius: 20px; }
 .ico span { font-size: 12px; }
 .ico.on { background: color-mix(in srgb, var(--accent) 12%, transparent); }
@@ -135,7 +139,8 @@ a { color: inherit; }
 .studying .main { overflow: hidden; }
 .face.b .body { flex-shrink: 0; transform-origin: center; padding: 22px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0; width: 100%; }
 .face.b .zh { font-size: 24px; font-weight: 700; letter-spacing: 6px; }
-.face.b .word-en { margin-top: 8px; font-family: var(--en); font-size: 32px; line-height: 1.2; }
+.face.b .enrow { margin-top: 8px; }
+.face.b .word-en { font-size: 32px; }
 .face.b .ex { margin-top: 10px; }
 .stamp { position: absolute; top: 22px; padding: 4px 12px; border: 2px solid currentColor; border-radius: 8px; font-size: 20px; letter-spacing: 3px; opacity: 0; pointer-events: none; z-index: 3; background: var(--card); }
 .stamp.yes { left: 20px; color: var(--yes); transform: rotate(-10deg); }
@@ -195,7 +200,8 @@ a { color: inherit; }
 /* 矮屏手机（如 iPhone SE）收紧间距 */
 @media (max-height: 700px) {
   .answer .zh { margin-top: 12px; }
-  .answer .word-en { margin-top: 4px; font-size: 30px; }
+  .answer .enrow { margin-top: 4px; }
+  .answer .word-en { font-size: 30px; }
   .ex { margin-top: 6px; }
   .actions { gap: 6px; }
   .rates button { height: 54px; }
