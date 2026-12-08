@@ -555,6 +555,12 @@
   }
 
   /* ---------- 名字、重置 ---------- */
+  (function () {
+    var b = document.createElement('button');
+    b.className = 'fab'; b.setAttribute('data-act', 'feedback'); b.setAttribute('aria-label', '反馈、改进建议');
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4.5 5.5h15v10h-8l-4.5 3.5v-3.5h-2.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 9.5h7M8.5 12h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    document.body.appendChild(b);
+  })();
   function askName() {
     var m = document.createElement('div');
     m.className = 'modal';
@@ -574,7 +580,66 @@
   }
   document.addEventListener('submit', function (e) {
     if (e.target.getAttribute('data-form') === 'name') { e.preventDefault(); saveName(); }
+    if (e.target.getAttribute('data-form') === 'feedback') { e.preventDefault(); sendFeedback(); }
   });
+  /* ---------- 反馈：发到 Google 表单（回复存进表单主人的 Google 表格） ---------- */
+  var FEEDBACK = {
+    url: 'https://docs.google.com/forms/d/e/1FAIpQLSe-PSccIchL9GX2n2uyeKmPs8lKXyb4vUkB23KzoYUxklcr3A/formResponse',
+    text: 'entry.319823495',   // 反馈内容
+    info: 'entry.1199262923'   // 附带信息：名字、页面、当前词、版本
+  };
+  var APP_VER = 'dv-v8';
+  function feedbackInfo() {
+    var w = curWord();
+    var dev = /iPhone|iPad|Android|Mac|Windows/.exec(navigator.userAgent);
+    return ['名字：' + (G.name || ''), '页面：' + S.screen, w ? '词：' + w.id + ' ' + w.zh + ' / ' + w.en : '',
+      '词表 ' + (DATA_INFO.version || '') + ' · ' + APP_VER, dev ? dev[0] : '', isStandalone() ? '主屏幕' : '浏览器',
+      new Date().toLocaleString('zh-CN')].filter(Boolean).join(' | ');
+  }
+  function askFeedback() {
+    if (document.querySelector('.modal')) return;
+    var w = curWord();
+    var m = document.createElement('div');
+    m.className = 'modal';
+    m.innerHTML = '<form class="sheet" data-form="feedback"><div class="mt">反馈 · 改进建议</div>' +
+      '<textarea id="fbText" rows="5" maxlength="2000" placeholder="哪里不好用、哪个词或读音不对、想加什么……"></textarea>' +
+      '<div class="fbnote">' + (w ? '会附上当前的词「' + esc(w.zh) + ' / ' + esc(w.en) + '」，' : '') + '以及你的名字，方便我们查。</div>' +
+      '<button class="btn-main" type="submit">发送</button><button class="skip" type="button" data-act="closeModal">取消</button></form>';
+    document.body.appendChild(m);
+    setTimeout(function () { var t = document.getElementById('fbText'); if (t) t.focus(); }, 50);
+  }
+  function sendFeedback() {
+    var t = document.getElementById('fbText');
+    var v = t ? t.value.trim() : '';
+    if (!v) { if (t) t.focus(); return; }
+    var q = G.fbQueue || [];
+    q.push({ text: v, info: feedbackInfo() });
+    G.fbQueue = q; saveGlobal();
+    closeModal();
+    flushFeedback(true);
+  }
+  // 先存在本机，发出去了才删；没网时留着，下次打开或联网后再发
+  var flushing = false;
+  function flushFeedback(fromUser) {
+    var q = G.fbQueue || [];
+    if (!q.length || flushing) return;
+    flushing = true;
+    var it = q[0];
+    var body = new URLSearchParams();
+    body.append(FEEDBACK.text, it.text); body.append(FEEDBACK.info, it.info);
+    fetch(FEEDBACK.url, { method: 'POST', mode: 'no-cors', body: body }).then(function () {
+      G.fbQueue = (G.fbQueue || []).slice(1); saveGlobal();
+      flushing = false;
+      if (fromUser) toast('已发送，谢谢！');
+      if (G.fbQueue.length) flushFeedback(false);
+    }, function () {
+      flushing = false;
+      if (fromUser) toast('现在没有网络，已存下，联网后自动发送');
+    });
+  }
+  window.addEventListener('online', function () { flushFeedback(false); });
+  function closeModal() { var m = document.querySelector('.modal'); if (m) m.remove(); }
+
   function resetProgress() {
     if (!window.confirm('清除全部学习进度，从头开始？\n清除后不能恢复，除非你之前导出过备份。')) return;
     U.cards = {}; U.days = {};
@@ -649,6 +714,8 @@
       case 'filter': S.filter = v; S.shown = PAGE; refreshLib(); markFilters(); break;
       case 'more': S.shown += PAGE; refreshLib(); break;
       case 'rename': askName(); break;
+      case 'feedback': askFeedback(); break;
+      case 'closeModal': closeModal(); break;
       case 'saveName': saveName(); break;
       case 'copy': var cw = curWord(); if (cw) copyText(cw.en); break;
       case 'reset': resetProgress(); break;
@@ -776,7 +843,7 @@
 
   /* ---------- 启动 ---------- */
   function boot() {
-    loadWords().then(function () { S.screen = 'home'; render(); if (!G.name && !document.querySelector('.modal')) askName(); }).catch(function () { S.screen = 'error'; render(); });
+    loadWords().then(function () { S.screen = 'home'; render(); if (!G.name && !document.querySelector('.modal')) askName(); flushFeedback(false); }).catch(function () { S.screen = 'error'; render(); });
   }
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(function () {});
