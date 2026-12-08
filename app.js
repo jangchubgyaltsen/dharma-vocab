@@ -11,7 +11,6 @@
   var GRADES = [Rating.Again, Rating.Good];
   var GRADE_LABELS = ['不记得', '记得'];
   var GROUP = 5;                   // 新词每组 5 个：先逐个认识，再打乱考
-  var USERS = ['w', '同修'];
   var KEY = 'dv1:';
   var DAY_START_HOUR = 4;          // 早上 4 点换日，晚课后学的仍算当天
   var MATURE_DAYS = 21;            // 间隔满 21 天算「已熟」
@@ -28,17 +27,20 @@
   function save(k, v) {
     try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) { toast('保存失败：手机存储空间可能不足'); }
   }
-  var G = load('global', { user: USERS[0], installDismissed: false });
-  function userData(u) {
-    var d = load('u:' + u, null) || {};
+  var G = load('global', { installDismissed: false });
+  // 每台手机只记一个人的进度；旧版按人分开存的，取当时选中的那个人
+  function fixData(d) {
+    d = d || {};
     d.cards = d.cards || {};
     d.days = d.days || {};
     d.settings = Object.assign({}, DEFAULTS, d.settings || {});
     d.lastBackup = d.lastBackup || null;
     return d;
   }
-  var U = userData(G.user);
-  function saveUser() { save('u:' + G.user, U); }
+  var U = load('me', null);
+  if (!U) U = load('u:' + (G.user || 'w'), null);
+  U = fixData(U);
+  function saveUser() { save('me', U); }
   function saveGlobal() { save('global', G); }
   if (navigator.storage && navigator.storage.persist) { try { navigator.storage.persist(); } catch (e) {} }
 
@@ -257,7 +259,7 @@
     var studying = S.screen === 'front' || S.screen === 'back' || S.screen === 'intro' || S.screen === 'done';
     $app.classList.toggle('studying', studying);
     document.getElementById('tabbar').innerHTML = navHtml();
-    document.getElementById('topnav').innerHTML = navHtml() + '<span class="sp"></span><span class="who">' + esc(G.user) + '</span>';
+    document.getElementById('topnav').innerHTML = navHtml() + '<span class="sp"></span><button class="who" data-act="tab" data-v="settings">' + esc(G.name || '') + '</button>';
     var h = '';
     switch (S.screen) {
       case 'front': case 'back': case 'intro': h = cardHtml(); break;
@@ -270,13 +272,14 @@
     }
     $main.innerHTML = h;
     $main.scrollTop = 0;
+    fitCard();
   }
 
   function homeHtml() {
     var c = counts();
     var canStart = c.newLeft + c.due > 0;
     var h = '<div class="page home">';
-    h += '<div class="bar"><span>' + cnDate(new Date()) + '</span><button data-act="tab" data-v="settings">' + esc(G.user) + '</button></div>';
+    h += '<div class="bar"><span>' + cnDate(new Date()) + '</span><button data-act="tab" data-v="settings">' + esc(G.name || '') + '</button></div>';
     h += '<div class="today">— 今日 —</div>';
     h += '<div class="stats"><div><b>' + c.newLeft + '</b><span>新词</span></div><div><b>' + c.learning + '</b><span>学习中</span></div><div><b class="accent">' + c.due + '</b><span>待复习</span></div></div>';
     h += '<button class="btn-main" data-act="start"' + (canStart ? '' : ' disabled') + '>' + (canStart ? '开始' : '已毕') + '</button>';
@@ -436,11 +439,7 @@
   function settingsHtml() {
     var s = U.settings;
     var h = '<div class="page listpage"><div class="title">我的</div>';
-    h += '<div class="sec">学习者</div>';
-    USERS.forEach(function (u) {
-      h += '<button class="set" data-act="user" data-v="' + esc(u) + '"><span>' + esc(u) + '</span><span class="val zhv">' + (G.user === u ? '当前' : '') + '</span></button>';
-    });
-    h += '<div class="small">每人的进度分开记，在同一台手机上也可以切换。</div>';
+    h += '<button class="set" data-act="rename"><span>名字</span><span class="val zhv">' + esc(G.name || '') + '</span></button>';
     h += '<div class="sec">学习</div>';
     h += stepper('newPerDay', s.newPerDay, '每日新词', s.newPerDay);
     h += stepper('reviewLimit', s.reviewLimit, '每日复习上限', s.reviewLimit);
@@ -448,6 +447,7 @@
     h += '<div class="sec">备份</div>';
     h += '<button class="set" data-act="export"><span>导出进度</span><span class="val zhv muted">' + (U.lastBackup ? cnDate(new Date(U.lastBackup)) : '') + '</span></button>';
     h += '<button class="set" data-act="import"><span>从备份恢复</span><span></span></button>';
+    h += '<button class="set danger" data-act="reset"><span>重置进度</span><span></span></button>';
     h += '<div class="small">进度只存在这台手机的浏览器里。换手机、清浏览器数据前，请先导出。添加到主屏幕后打开，数据不会被系统自动清掉。</div>';
     h += '<div class="sec">词表</div>';
     h += '<div class="small">共 ' + WORDS.length + ' 词' + (DATA_INFO.version ? ' · 版本 ' + esc(DATA_INFO.version) : '') + (DATA_INFO.updated ? ' · ' + esc(DATA_INFO.updated) : '') + '。' + (DATA_INFO.note ? esc(DATA_INFO.note) : '') + '</div>';
@@ -533,16 +533,42 @@
     render();
   }
 
+  /* ---------- 名字、重置 ---------- */
+  function askName() {
+    var m = document.createElement('div');
+    m.className = 'modal';
+    m.innerHTML = '<form class="sheet" data-form="name"><div class="mt">你的名字</div>' +
+      '<input id="nameInput" maxlength="12" autocomplete="off" placeholder="显示在右上角" value="' + esc(G.name || '') + '">' +
+      '<button class="btn-main" type="submit">好</button></form>';
+    document.body.appendChild(m);
+    setTimeout(function () { var i = document.getElementById('nameInput'); if (i) i.focus(); }, 50);
+  }
+  function saveName() {
+    var i = document.getElementById('nameInput');
+    var v = i ? i.value.trim() : '';
+    if (!v) { if (i) i.focus(); return; }
+    G.name = v; saveGlobal();
+    var m = document.querySelector('.modal'); if (m) m.remove();
+    render();
+  }
+  document.addEventListener('submit', function (e) {
+    if (e.target.getAttribute('data-form') === 'name') { e.preventDefault(); saveName(); }
+  });
+  function resetProgress() {
+    if (!window.confirm('清除全部学习进度，从头开始？\n清除后不能恢复，除非你之前导出过备份。')) return;
+    U.cards = {}; U.days = {};
+    saveUser();
+    toast('进度已清除');
+    S.screen = 'home'; render();
+  }
+
   /* ---------- 备份 ---------- */
   function exportData() {
-    var all = {};
-    USERS.forEach(function (u) { all[u] = u === G.user ? U : userData(u); });
-    var payload = { app: 'dharma-vocab', format: 1, exportedAt: new Date().toISOString(), users: all };
+    var payload = { app: 'dharma-vocab', format: 2, exportedAt: new Date().toISOString(), name: G.name || '', data: U };
     var name = 'dharma-vocab-backup-' + dayKey() + '.json';
     var text = JSON.stringify(payload);
     var done = function () {
       U.lastBackup = Date.now(); saveUser();
-      USERS.forEach(function (u) { if (u !== G.user) { var d = userData(u); d.lastBackup = U.lastBackup; save('u:' + u, d); } });
       toast('已导出 ' + name);
       render();
     };
@@ -567,12 +593,12 @@
     r.onload = function () {
       try {
         var j = JSON.parse(r.result);
-        if (j.app !== 'dharma-vocab' || !j.users) throw new Error('bad');
-        var names = Object.keys(j.users).filter(function (u) { return USERS.indexOf(u) >= 0; });
-        if (!names.length) throw new Error('bad');
-        if (!window.confirm('用备份（' + (j.exportedAt || '').slice(0, 10) + '）覆盖 ' + names.join('、') + ' 的进度？')) return;
-        names.forEach(function (u) { save('u:' + u, j.users[u]); });
-        U = userData(G.user);
+        if (j.app !== 'dharma-vocab') throw new Error('bad');
+        var d = j.data;
+        if (!d && j.users) { var ks = Object.keys(j.users); d = j.users[G.user] || j.users[ks[0]]; }
+        if (!d || !d.cards) throw new Error('bad');
+        if (!window.confirm('用备份（' + (j.exportedAt || '').slice(0, 10) + '）覆盖这台手机上的进度？')) return;
+        U = fixData(d); saveUser();
         toast('已恢复');
         S.screen = 'home'; render();
       } catch (e) { toast('不是这个 App 的备份文件'); }
@@ -601,7 +627,9 @@
       case 'open': S.wordId = v; S.from = b.getAttribute('data-from') || 'library'; S.screen = 'word'; S.played = ''; render(); break;
       case 'filter': S.filter = v; S.shown = PAGE; refreshLib(); markFilters(); break;
       case 'more': S.shown += PAGE; refreshLib(); break;
-      case 'user': if (G.user !== v) { G.user = v; saveGlobal(); U = userData(v); toast('已切换到 ' + v); } render(); break;
+      case 'rename': askName(); break;
+      case 'saveName': saveName(); break;
+      case 'reset': resetProgress(); break;
       case 'step': stepSetting(b.getAttribute('data-k'), Number(b.getAttribute('data-d'))); break;
       case 'export': exportData(); break;
       case 'import': document.getElementById('importFile').click(); break;
@@ -636,6 +664,17 @@
   });
 
   /* ---------- 卡片：翻面与左右滑 ---------- */
+  // 卡片不滚动：内容放不下就整体缩小
+  function fitCard() {
+    var sc = document.querySelector('.face.b .scroll'), b = sc && sc.querySelector('.body');
+    if (!b) return;
+    b.style.transform = '';
+    var k = Math.min(1, sc.clientHeight / b.scrollHeight, sc.clientWidth / b.scrollWidth);
+    if (k < 1) b.style.transform = 'scale(' + Math.max(0.5, k * 0.98).toFixed(3) + ')';
+  }
+  window.addEventListener('resize', fitCard);
+  // 禁止双指缩放（iOS）
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
   function flip() {
     if (S.screen !== 'front' && S.screen !== 'back') return;
     S.screen = S.screen === 'front' ? 'back' : 'front';
@@ -715,7 +754,7 @@
 
   /* ---------- 启动 ---------- */
   function boot() {
-    loadWords().then(function () { S.screen = 'home'; render(); }).catch(function () { S.screen = 'error'; render(); });
+    loadWords().then(function () { S.screen = 'home'; render(); if (!G.name && !document.querySelector('.modal')) askName(); }).catch(function () { S.screen = 'error'; render(); });
   }
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(function () {});
@@ -723,5 +762,5 @@
   boot();
 
   // 供测试用
-  window.__dv = { S: S, counts: counts, buildQueue: buildQueue, get U() { return U; }, fmtInterval: fmtInterval, dayKey: dayKey };
+  window.__dv = { S: S, render: function () { render(); }, counts: counts, buildQueue: buildQueue, get U() { return U; }, fmtInterval: fmtInterval, dayKey: dayKey };
 })();
