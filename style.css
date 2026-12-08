@@ -246,3 +246,5 @@ a { color: inherit; }
   .fab { bottom: calc(var(--safe-b) + 20px); right: 20px; }
   .app.studying ~ .fab { top: auto; bottom: calc(var(--safe-b) + 20px); width: 42px; height: 42px; }
 }
+.fab { touch-action: none; transition: left .18s ease-out, top .18s ease-out; }
+.fab.dragging { transition: none; opacity: 1; box-shadow: 0 6px 18px rgba(0,0,0,.18); }

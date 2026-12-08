@@ -258,6 +258,7 @@
   function render() {
     var studying = S.screen === 'front' || S.screen === 'back' || S.screen === 'intro' || S.screen === 'done';
     $app.classList.toggle('studying', studying);
+    placeFab();
     document.getElementById('tabbar').innerHTML = navHtml();
     document.getElementById('topnav').innerHTML = navHtml() + '<span class="sp"></span><button class="who" data-act="tab" data-v="settings">' + esc(G.name || '') + '</button>';
     var h = '';
@@ -560,7 +561,52 @@
     b.className = 'fab'; b.setAttribute('data-act', 'feedback'); b.setAttribute('aria-label', '反馈、改进建议');
     b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4.5 5.5h15v10h-8l-4.5 3.5v-3.5h-2.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 9.5h7M8.5 12h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
     document.body.appendChild(b);
+    // 可以拖：按住拖到别处，松手贴到最近的左边或右边；位置记住（平时和学习时各记一个）
+    var d = null, dragged = false, M = 8;
+    b.addEventListener('pointerdown', function (e) {
+      if (e.button > 0) return;
+      var r = b.getBoundingClientRect();
+      d = { x: e.clientX, y: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top, moving: false, id: e.pointerId };
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!d || e.pointerId !== d.id) return;
+      if (!d.moving) {
+        if (Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y) < 8) return;
+        d.moving = true; b.classList.add('dragging');
+        try { b.setPointerCapture(e.pointerId); } catch (x) {}
+      }
+      var w = b.offsetWidth, h = b.offsetHeight;
+      b.style.right = 'auto'; b.style.bottom = 'auto';
+      b.style.left = Math.min(innerWidth - w - M, Math.max(M, e.clientX - d.ox)) + 'px';
+      b.style.top = Math.min(innerHeight - h - M, Math.max(M, e.clientY - d.oy)) + 'px';
+    });
+    function up(e) {
+      if (!d || e.pointerId !== d.id) return;
+      var was = d.moving; d = null;
+      if (!was) return;
+      dragged = true; b.classList.remove('dragging');
+      var r = b.getBoundingClientRect();
+      var mode = $app.classList.contains('studying') ? 's' : 'n';
+      G.fabPos = G.fabPos || {};
+      G.fabPos[mode] = { side: r.left + r.width / 2 < innerWidth / 2 ? 'l' : 'r', y: r.top / innerHeight };
+      saveGlobal(); placeFab();
+    }
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+    // 拖完松手不算点击
+    b.addEventListener('click', function (e) { if (dragged) { dragged = false; e.stopPropagation(); e.preventDefault(); } }, true);
   })();
+  function placeFab() {
+    var b = document.querySelector('.fab'); if (!b) return;
+    var mode = $app.classList.contains('studying') ? 's' : 'n';
+    var p = G.fabPos && G.fabPos[mode];
+    if (!p) { b.style.left = b.style.top = b.style.right = b.style.bottom = ''; return; }
+    var w = b.offsetWidth || 42, h = b.offsetHeight || 42, M = 8;
+    b.style.right = 'auto'; b.style.bottom = 'auto';
+    b.style.left = (p.side === 'l' ? M : innerWidth - w - M) + 'px';
+    b.style.top = Math.min(innerHeight - h - M, Math.max(M, p.y * innerHeight)) + 'px';
+  }
+  window.addEventListener('resize', placeFab);
   function askName() {
     var m = document.createElement('div');
     m.className = 'modal';
@@ -588,7 +634,7 @@
     text: 'entry.319823495',   // 反馈内容
     info: 'entry.1199262923'   // 附带信息：名字、页面、当前词、版本
   };
-  var APP_VER = 'dv-v8';
+  var APP_VER = 'dv-v9';
   function feedbackInfo() {
     var w = curWord();
     var dev = /iPhone|iPad|Android|Mac|Windows/.exec(navigator.userAgent);
