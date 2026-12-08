@@ -2,14 +2,12 @@
 # id	en	say	ipa	tts
 cv1-0011	aspiration bodhicitta	as·puh·RAY·shun boh·dee·CHIT·tah	/ˌæspəˈreɪʃən ˌboʊdiˈtʃɪtə/	0
 cv1-0012	bodhicitta in action	boh·dee·CHIT·tah in AK·shun	/ˌboʊdiˈtʃɪtə ɪn ˈækʃən/	0
-cv1-0017	blessing	BLES·ing	/ˈblɛsɪŋ/	1
 cv1-0022	repentance	rih·PEN·tuns	/rɪˈpɛntəns/	1
-cv1-0038	insight	IN·syt	/ˈɪnsaɪt/	1
 cv1-0051	discursive thoughts	dis·KUR·siv THAWTS	/dɪˈskɝsɪv θɔts/	1
 cv1-0057	loving-kindness	LUV·ing·KYND·nis	/ˌlʌvɪŋˈkaɪndnəs/	1
 cv1-0059	joy	JOY	/dʒɔɪ/	1
 cv1-0068	preliminaries	prih·LIM·ih·nair·eez	/prɪˈlɪməˌnɛriz/	1
-cv1-0073	precious human birth is hard to find	PRESH·us HYOO·mun BURTH iz HARD tuh FYND	/ˈprɛʃəs ˈhjumən bɝθ ɪz hɑrd tə faɪnd/	1
+cv1-0073	precious human birth	PRESH·us HYOO·mun BURTH	/ˈprɛʃəs ˈhjumən bɝθ/	1
 cv1-0081	negative karma	NEG·uh·tiv KAR·muh	/ˈnɛɡətɪv ˈkɑrmə/	1
 cv1-0082	ten virtues	TEN VUR·chooz	/tɛn ˈvɝtʃuz/	1
 cv1-0086	four opponent powers	FOR uh·POH·nunt POW·erz	/fɔr əˈpoʊnənt ˈpaʊɚz/	1
@@ -30,8 +28,8 @@ cv1-0148	arrogance	AIR·uh·guns	/ˈɛrəɡəns/	1
 cv1-0161	asuras	uh·SOO·ruz	/əˈsurəz/	0
 cv1-0164	hungry ghost	HUNG·gree GOHST	/ˈhʌŋɡri ɡoʊst/	1
 cv1-0175	six paramitas	SIKS pair·uh·MEE·tuz	/sɪks ˌpɛrəˈmitəz/	0
-cv1-0178	discipline	DIS·uh·plin	/ˈdɪsəplɪn/	1
-cv1-0179	vows	VOWZ	/vaʊz/	1
+cv1-0178	moral conduct	MOR·ul KON·dukt	/ˈmɔrəl ˈkɑndʌkt/	1
+cv1-0179	precepts	PREE·septs	/ˈpriˌsɛpts/	1
 cv1-0191	prajnaparamita	prahj·nyah·pah·RAH·mee·tah	/ˌprɑdʒnjəˌpɑrəˈmitə/	0
 cv1-0198	respect	rih·SPEKT	/rɪˈspɛkt/	1
 cv1-0206	path of preparation	PATH uv prep·uh·RAY·shun	/pæθ əv ˌprɛpəˈreɪʃən/	1
@@ -43,7 +41,6 @@ cv1-0257	generation stage	jen·uh·RAY·shun STAYJ	/ˌdʒɛnəˈreɪʃən steɪd
 cv1-0271	accomplished master	uh·KOM·plisht MAS·ter	/əˈkɑmplɪʃt ˈmæstɚ/	1
 cv1-0274	ganachakra	guh·nuh·CHUK·ruh	/ˌɡʌnəˈtʃʌkrə/	0
 cv1-0280	Chenrezig	CHEN·ray·zee	/ˈtʃɛnreɪzi/	0
-cv1-0288	Drolma	DROHL·muh	/ˈdroʊlmə/	0
 cv1-0291	Padmasambhava	pud·muh·SUM·buh·vuh	/ˌpʌdməˈsʌmbəvə/	0
 cv1-0295	Jigme Phuntsok Rinpoche	JIG·may PUN·tsok RIN·poh·chay	/ˈdʒɪɡmeɪ ˈpʊntsɔk ˈrɪnpoʊˌtʃeɪ/	0
 cv1-0308	His Holiness	hiz HOH·lee·nis	/hɪz ˈhoʊlinəs/	1
@@ -58,9 +55,6 @@ cv1-0358	demon	DEE·mun	/ˈdimən/	1
 cv1-0360	Mount Sumeru	MOWNT soo·MAY·roo	/maʊnt suˈmeɪru/	0
 cv1-0366	supramundane	soo·pruh·mun·DAYN	/ˌsuprəmʌnˈdeɪn/	1
 cv1-0373	three supreme methods	THREE soo·PREEM METH·udz	/θri suˈprim ˈmɛθədz/	1
-cv1-0374	actual practice	AK·choo·ul PRAK·tis	/ˈæktʃuəl ˈpræktɪs/	1
 cv1-0377	composite	kum·PAH·zit	/kəmˈpɑzɪt/	1
 cv1-0378	unconditioned	un·kun·DISH·und	/ˌʌnkənˈdɪʃənd/	1
 cv1-0380	illusory	ih·LOO·suh·ree	/ɪˈlusəri/	1
-cv1-0382	label	LAY·bul	/ˈleɪbəl/	1
-cv1-0386	result	rih·ZULT	/rɪˈzʌlt/	1
