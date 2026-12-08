@@ -16,7 +16,7 @@
   var DAY_START_HOUR = 4;          // 早上 4 点换日，晚课后学的仍算当天
   var MATURE_DAYS = 21;            // 间隔满 21 天算「已熟」
   var PAGE = 60;
-  var DEFAULTS = { newPerDay: 10, reviewLimit: 40, slowRate: 0.6, swipe: false };
+  var DEFAULTS = { newPerDay: 10, reviewLimit: 40, slowRate: 0.6 };
 
   var $main = document.getElementById('main');
   var $app = document.getElementById('app');
@@ -214,7 +214,7 @@
   }
   /* ---------- 界面状态 ---------- */
   var S = {
-    screen: 'home', queue: [], total: 0, done: 0, cur: null, hist: [], missed: [], played: '',
+    screen: 'home', queue: [], total: 0, done: 0, cur: null, hist: [], missed: [], played: '', seen: false,
     wordId: null, from: 'library', filter: 'all', q: '', shown: PAGE
   };
 
@@ -260,10 +260,8 @@
     document.getElementById('topnav').innerHTML = navHtml() + '<span class="sp"></span><span class="who">' + esc(G.user) + '</span>';
     var h = '';
     switch (S.screen) {
-      case 'front': h = frontHtml(); break;
-      case 'intro': h = answerHtml(BY_ID[S.cur], 'intro'); break;
-      case 'back': h = answerHtml(BY_ID[S.cur], 'rate'); break;
-      case 'word': h = answerHtml(BY_ID[S.wordId], ''); break;
+      case 'front': case 'back': case 'intro': h = cardHtml(); break;
+      case 'word': h = answerHtml(BY_ID[S.wordId]); break;
       case 'done': h = doneHtml(); break;
       case 'library': h = libraryHtml(); break;
       case 'settings': h = settingsHtml(); break;
@@ -306,27 +304,9 @@
       '<button data-act="undo"' + (S.hist.length ? '' : ' disabled') + '>撤销</button></div>';
   }
 
-  function frontHtml() {
-    var w = BY_ID[S.cur];
-    return '<div class="stack">' + studyTop() +
-      '<div class="page front">' +
-      '<button class="hit" data-act="flip" aria-label="翻开"><span class="zh">' + esc(w.zh) + '</span>' +
-      (w.note ? '<span class="gloss">' + esc(w.note) + '</span>' : '') +
-      '<span class="hint">先说出英文，点任意处翻开</span></button>' +
-      '<button class="btn-main" data-act="flip">翻开</button>' +
-      '</div></div>';
-  }
-
   var SPK = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.5 9.2v5.6h3.8L12 18.6V5.4L7.3 9.2z" fill="currentColor"/><path d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-  function answerHtml(w, mode) {
-    if (!w) return homeHtml();
-    var rating = mode === 'rate';
-    var h = '<div class="stack">' + (mode ? studyTop() : '');
-    h += '<div class="page answer' + (mode ? '' : ' word') + '" id="answer">';
-    if (!mode) h += '<button class="back" data-act="tab" data-v="' + (S.from || 'library') + '">返回' + (S.from === 'done' ? '' : '词库') + '</button>';
-    h += '<div class="cols"><div class="col">';
-    h += '<div class="zh">' + esc(w.zh) + '</div>';
-    h += '<div class="word-en">' + esc(w.en) + '</div>';
+  function pronHtml(w) {
+    var h = '';
     var bN = '<button class="ico' + (S.played === 'n' ? ' on' : '') + '" data-act="play" aria-label="朗读">' + SPK + '</button>';
     var bS = '<button class="ico' + (S.played === 's' ? ' on' : '') + '" data-act="slow" aria-label="慢读">' + SPK + '<span>慢</span></button>';
     h += '<div class="say">';
@@ -335,32 +315,68 @@
     if (!w.say && !w.ipa) h += '<span></span><span></span><span>' + bN + bS + '</span>';
     else if (!w.say || !w.ipa) h += '<span></span><span></span>' + (w.say ? bS : bN);
     h += '</div>';
+    return h;
+  }
+  function tipHtml(w) {
     var norm = function (x) { return String(x).toLowerCase().replace(/^(the|a|an)\s+/, '').trim(); };
     var alts = (w.alt || []).filter(function (a, k, arr) {
       return norm(a) !== norm(w.en) && arr.findIndex(function (b) { return norm(b) === norm(a); }) === k;
     });
     var tip = w.tip || (alts.length ? '也说 ' + alts.join(' / ') : '');
     if (w.tts === false && !w.audio) tip = (tip ? tip + '；' : '') + '梵藏词，手机读不准，以拼读为准';
-    if (tip) h += '<div class="tip">' + esc(tip) + '</div>';
-    h += '</div><div class="col col2">';
-    if (!rating && w.note) h += '<div class="gloss2">' + esc(w.note) + '</div>';
+    return tip ? '<div class="tip">' + esc(tip) + '</div>' : '';
+  }
+  function exHtml(w) {
+    var h = '';
     if (w.ex || w.exzh) {
       h += '<div class="rule"></div><div class="ex">' + (w.ex ? '<div class="e">' + esc(w.ex) + '</div>' : '') + (w.exzh ? '<div class="z">' + esc(w.exzh) + '</div>' : '') + '</div>';
       h += '<div class="exbar">' + (w.ex ? '<button data-act="playEx">听例句</button>' : '') + (w.src ? '<span>' + esc(w.src) + '</span>' : '') + '</div>';
     }
+    return h;
+  }
+  function boHtml(w) {
+    var h = '';
     if (w.bo || w.skt) h += '<div class="bo">' + (w.bo ? '<span class="t" lang="bo">' + esc(w.bo) + '</span>' : '') + (w.bo && w.skt ? '　' : '') + (w.skt ? '<i>' + esc(w.skt) + '</i>' : '') + '</div>';
-    h += '</div></div><div class="spacer" style="min-height:12px"></div>';
+    return h;
+  }
+  // 词库里的词条页
+  function answerHtml(w) {
+    if (!w) return homeHtml();
+    var h = '<div class="stack"><div class="page answer word" id="answer">';
+    h += '<button class="back" data-act="tab" data-v="' + (S.from || 'library') + '">返回' + (S.from === 'done' ? '' : '词库') + '</button>';
+    h += '<div class="cols"><div class="col"><div class="zh">' + esc(w.zh) + '</div><div class="word-en">' + esc(w.en) + '</div>' + pronHtml(w) + tipHtml(w);
+    h += '</div><div class="col col2">' + (w.note ? '<div class="gloss2">' + esc(w.note) + '</div>' : '') + exHtml(w) + boHtml(w);
+    h += '</div></div><div class="spacer" style="min-height:24px"></div></div></div>';
+    return h;
+  }
+  // 学习卡片：正面中文，点一下翻面；翻面后左右滑或点按钮
+  function cardHtml() {
+    var w = BY_ID[S.cur];
+    if (!w) return homeHtml();
+    var intro = S.screen === 'intro', flipped = intro || S.screen === 'back';
+    var h = '<div class="stack fill">' + studyTop();
+    h += '<div class="page deckpage' + (flipped ? ' flipped' : '') + (flipped || S.seen ? ' seen' : '') + (intro ? ' intro' : '') + '">';
+    h += '<div class="deck"><div class="card enter" id="card"><div class="inner">';
+    if (!intro) {
+      h += '<div class="face f"><div class="zh">' + esc(w.zh) + '</div>' + (w.note ? '<div class="gloss">' + esc(w.note) + '</div>' : '') +
+        '<div class="hint">先说出英文，再点卡片翻面</div></div>';
+    }
+    h += '<div class="face b"><div class="scroll"><div class="body">';
+    h += '<div class="zh">' + esc(w.zh) + '</div><div class="word-en">' + esc(w.en) + '</div>' + pronHtml(w) + tipHtml(w);
+    if (intro && w.note) h += '<div class="gloss2">' + esc(w.note) + '</div>';
+    h += exHtml(w) + boHtml(w) + '</div></div></div>';
+    h += '</div><div class="stamp yes">记得</div><div class="stamp no">不记得</div></div></div>';
     h += '<div class="actions">';
-    if (mode === 'intro') {
+    if (intro) {
       h += '<button class="btn-main" data-act="gotit">记住了</button><button class="skip" data-act="known">早就会了，不用学</button>';
-    } else if (rating) {
+    } else {
       var drill = S.item && S.item.drill, now = new Date(), card = getCard(S.cur) || F.createEmptyCard(now);
       var prev = drill ? null : scheduler.repeat(card, now);
+      h += '<button class="btn-main flipbtn" data-act="flip">翻开</button>';
       h += '<div class="rates">' + GRADES.map(function (g, i) {
         var sub = drill ? (i ? '这轮过了' : '稍后再来') : (i ? fmtInterval(new Date(prev[g].card.due) - now) : '稍后再来');
-        return '<button data-act="rate" data-v="' + i + '"><b>' + GRADE_LABELS[i] + '</b><small>' + sub + '</small></button>';
+        return '<button data-act="rate" data-v="' + i + '"><b>' + (i ? '' : '← ') + GRADE_LABELS[i] + (i ? ' →' : '') + '</b><small>' + sub + '</small></button>';
       }).join('') + '</div>';
-      if (U.settings.swipe) h += '<div class="swipehint">← 左滑 不记得　·　右滑 记得 →</div>';
     }
     h += '</div></div></div>';
     return h;
@@ -429,7 +445,6 @@
     h += stepper('newPerDay', s.newPerDay, '每日新词', s.newPerDay);
     h += stepper('reviewLimit', s.reviewLimit, '每日复习上限', s.reviewLimit);
     h += stepper('slowRate', s.slowRate, '慢读语速', s.slowRate.toFixed(1) + '×');
-    h += '<button class="set" data-act="swipe" aria-pressed="' + s.swipe + '"><span>左右滑评分</span><span class="val zhv">' + (s.swipe ? '开' : '关') + '</span></button>';
     h += '<div class="sec">备份</div>';
     h += '<button class="set" data-act="export"><span>导出进度</span><span class="val zhv muted">' + (U.lastBackup ? cnDate(new Date(U.lastBackup)) : '') + '</span></button>';
     h += '<button class="set" data-act="import"><span>从备份恢复</span><span></span></button>';
@@ -455,6 +470,7 @@
     if (!S.queue.length) { S.screen = 'done'; S.cur = null; S.item = null; render(); return; }
     S.item = S.queue.shift();
     S.cur = S.item.id;
+    S.seen = false;
     S.screen = S.item.m === 'i' ? 'intro' : 'front';
     render();
   }
@@ -512,7 +528,7 @@
     if (s.prev) U.cards[s.id] = s.prev; else delete U.cards[s.id];
     var t = today(); t.n = s.day.n; t.r = s.day.r;
     S.queue = s.queue; S.total = s.total; S.done = s.done; S.missed = s.missed; S.words = s.words;
-    S.cur = s.id; S.item = s.item; S.screen = s.item.m === 'i' ? 'intro' : 'back'; S.played = '';
+    S.cur = s.id; S.item = s.item; S.screen = s.item.m === 'i' ? 'intro' : 'back'; S.seen = true; S.played = '';
     saveUser();
     render();
   }
@@ -572,10 +588,10 @@
     switch (act) {
       case 'tab': stopAudio(); S.screen = v; S.shown = PAGE; render(); break;
       case 'start': startSession(); break;
-      case 'flip': S.screen = 'back'; S.played = ''; render(); break;
+      case 'flip': flip(); break;
       case 'known': markKnown(); break;
       case 'gotit': gotIt(); break;
-      case 'rate': rate(Number(v)); break;
+      case 'rate': fly(Number(v)); break;
       case 'undo': undo(); break;
       case 'end': stopAudio(); S.screen = S.done ? 'done' : 'home'; render(); break;
       case 'play': S.played = 'n'; markPlayed(); playWord(curWord(), false); break;
@@ -587,7 +603,6 @@
       case 'more': S.shown += PAGE; refreshLib(); break;
       case 'user': if (G.user !== v) { G.user = v; saveGlobal(); U = userData(v); toast('已切换到 ' + v); } render(); break;
       case 'step': stepSetting(b.getAttribute('data-k'), Number(b.getAttribute('data-d'))); break;
-      case 'swipe': U.settings.swipe = !U.settings.swipe; saveUser(); render(); break;
       case 'export': exportData(); break;
       case 'import': document.getElementById('importFile').click(); break;
       case 'dismissInstall': G.installDismissed = true; saveGlobal(); render(); break;
@@ -620,17 +635,76 @@
     e.target.value = '';
   });
 
-  // 左右滑评分
-  var swipeX = null, swipeY = null;
+  /* ---------- 卡片：翻面与左右滑 ---------- */
+  function flip() {
+    if (S.screen !== 'front' && S.screen !== 'back') return;
+    S.screen = S.screen === 'front' ? 'back' : 'front';
+    S.seen = true;
+    var pg = document.querySelector('.deckpage');
+    if (pg) { pg.classList.toggle('flipped', S.screen === 'back'); pg.classList.add('seen'); }
+  }
+  var flying = false;
+  function fly(i) {
+    if (flying || !S.seen) return;
+    var c = document.getElementById('card');
+    if (!c || REDUCED) { rate(i); return; }
+    flying = true;
+    var dir = i ? 1 : -1;
+    c.classList.remove('enter');
+    c.style.transition = 'transform .28s ease-in, opacity .28s ease-in';
+    c.style.transform = 'translateX(' + dir * 130 + '%) rotate(' + dir * 18 + 'deg)';
+    c.style.opacity = '0';
+    stamp(c, dir * 200);
+    setTimeout(function () { flying = false; rate(i); }, 240);
+  }
+  function stamp(c, dx) {
+    var y = c.querySelector('.stamp.yes'), n = c.querySelector('.stamp.no');
+    if (y) y.style.opacity = Math.max(0, Math.min(1, dx / 90));
+    if (n) n.style.opacity = Math.max(0, Math.min(1, -dx / 90));
+  }
+  var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var drag = null;
   document.addEventListener('pointerdown', function (e) {
-    if (S.screen === 'back' && U.settings.swipe && e.target.closest('#answer') && !e.target.closest('button,a')) { swipeX = e.clientX; swipeY = e.clientY; }
+    var c = e.target.closest('#card');
+    if (!c || flying || S.screen === 'intro' || e.button > 0) return;
+    drag = { x: e.clientX, y: e.clientY, dx: 0, moved: false, c: c, onBtn: !!e.target.closest('button,a'), id: e.pointerId };
   });
-  document.addEventListener('pointerup', function (e) {
-    if (swipeX != null && S.screen === 'back') {
-      var dx = e.clientX - swipeX, dy = Math.abs(e.clientY - swipeY);
-      swipeX = null;
-      if (Math.abs(dx) > 70 && dy < 60) rate(dx > 0 ? 1 : 0);
+  document.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy)) return;
+      drag.moved = true;
+      drag.c.classList.remove('enter');
+      drag.c.style.transition = 'none';
     }
+    // 没翻面前只能轻轻拖动，不能评分
+    drag.dx = S.seen ? dx : dx * 0.2;
+    drag.c.style.transform = 'translateX(' + drag.dx + 'px) rotate(' + drag.dx / 20 + 'deg)';
+    if (S.seen) stamp(drag.c, drag.dx);
+  });
+  function endDrag(e, cancel) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var d = drag; drag = null;
+    if (d.moved) {
+      if (!cancel && S.seen && Math.abs(d.dx) > 90) { fly(d.dx > 0 ? 1 : 0); return; }
+      d.c.style.transition = 'transform .2s ease-out';
+      d.c.style.transform = '';
+      stamp(d.c, 0);
+    } else if (!cancel && !d.onBtn) {
+      flip();
+    }
+  }
+  document.addEventListener('pointerup', function (e) { endDrag(e, false); });
+  document.addEventListener('pointercancel', function (e) { endDrag(e, true); });
+  // 电脑上：空格翻面，← → 评分
+  document.addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('input,textarea')) return;
+    if (S.screen === 'front' || S.screen === 'back') {
+      if (e.key === ' ') { e.preventDefault(); flip(); }
+      else if (e.key === 'ArrowRight') fly(1);
+      else if (e.key === 'ArrowLeft') fly(0);
+    } else if (S.screen === 'intro' && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); gotIt(); }
   });
 
   // 回到前台时换日刷新首页
