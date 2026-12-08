@@ -1,12 +1,7524 @@
 {
-  "version": "sample",
-  "updated": "2026-12-08",
-  "note": "示例词表，正式的 402 词会替换它。",
-  "words": [
-    { "id": "guiyi", "rank": 1, "zh": "皈依", "en": "taking refuge", "alt": ["take refuge", "go for refuge"], "say": "TAY·king REF·yooj", "ipa": "/ˈteɪkɪŋ ˈrɛfjuːdʒ/", "note": "以佛、法、僧为依靠", "ex": "", "exzh": "", "src": "", "bo": "སྐྱབས་འགྲོ།", "skt": "śaraṇagamana", "tts": true },
-    { "id": "putixin", "rank": 2, "zh": "菩提心", "en": "bodhicitta", "alt": ["mind of awakening"], "say": "boh·dee·CHIT·tah", "ipa": "/ˌboʊdiˈtʃɪtə/", "note": "为利益一切众生而希求成佛的心", "ex": "", "exzh": "", "src": "", "bo": "བྱང་ཆུབ་ཀྱི་སེམས།", "skt": "bodhicitta", "tts": false },
-    { "id": "huixiang", "rank": 3, "zh": "回向", "en": "dedication", "alt": ["dedicate the merit"], "say": "ded·i·CAY·shun", "ipa": "/ˌdɛdɪˈkeɪʃən/", "note": "把所修的功德回施给一切众生", "ex": "", "exzh": "", "src": "", "bo": "བསྔོ་བ།", "skt": "pariṇāmanā", "tts": true },
-    { "id": "kongxing", "rank": 4, "zh": "空性", "en": "emptiness", "alt": ["śūnyatā"], "say": "EMP·tee·ness", "ipa": "/ˈɛmptinəs/", "note": "诸法没有独立不变的自性", "ex": "", "exzh": "", "src": "", "bo": "སྟོང་པ་ཉིད།", "skt": "śūnyatā", "tts": true },
-    { "id": "shangshi", "rank": 5, "zh": "上师", "en": "guru", "alt": ["lama", "teacher"], "say": "GOO·roo", "ipa": "/ˈɡʊruː/", "note": "传授佛法、引导修行的老师", "ex": "", "exzh": "", "src": "", "bo": "བླ་མ།", "skt": "guru", "tts": true }
-  ]
+"version": "v1.1",
+"updated": "2026-12-08",
+"note": "词条为自行整理；参考 84000、NTI Reader（佛光山，CC BY-SA 3.0）、喇荣课诵集。",
+"words": [
+{
+"id": "cv1-0001",
+"rank": 1,
+"zh": "皈依",
+"en": "taking refuge",
+"alt": [
+"take refuge",
+"go for refuge",
+"refuge"
+],
+"say": "TAY·king REF·yooj",
+"ipa": "/ˈteɪkɪŋ ˈrɛfjudʒ/",
+"tts": true,
+"note": "以佛法僧为依靠，是一切修行的入门。",
+"ex": "Take refuge in the Buddha;",
+"exzh": "皈依佛",
+"src": "The Bodhisattva’s Confession of Downfalls / ⤤䶘佛母修法",
+"bo": "སྐྱབས།",
+"skt": "śaraṇagamana"
+},
+{
+"id": "cv1-0002",
+"rank": 2,
+"zh": "三宝",
+"en": "Three Jewels",
+"alt": [
+"Triple Gem"
+],
+"say": "THREE JOO·ulz",
+"ipa": "/θri ˈdʒuəlz/",
+"tts": true,
+"note": "佛、法、僧三者，皈依的对象。",
+"ex": "Every manifestation, in this world now, of the Three Jewels,",
+"exzh": "此刹此时一切三宝相",
+"src": "The Treasury of Blessings: A Practice of Buddha Śākyamuni / 释迦佛修法仪轨",
+"bo": "དཀོན་མཆོག་གསུམ།",
+"skt": "triratna"
+},
+{
+"id": "cv1-0003",
+"rank": 3,
+"zh": "佛",
+"en": "Buddha",
+"alt": [
+"the Buddha",
+"buddha"
+],
+"say": "BOO·duh",
+"ipa": "/ˈbudə/",
+"tts": true,
+"note": "彻底觉悟、断尽烦恼、圆满智慧的觉者。",
+"ex": "Serve oceans of buddhas!",
+"exzh": "亲近供养诸佛海",
+"src": "The King of Aspiration Prayers: Samantabhadra’s “Aspiration to Good Actions” / 普贤行愿品",
+"bo": "སངས་རྒྱས།",
+"skt": "buddha"
+},
+{
+"id": "cv1-0004",
+"rank": 4,
+"zh": "法",
+"en": "Dharma",
+"alt": [
+"the Dharma",
+"teachings"
+],
+"say": "DAR·muh",
+"ipa": "/ˈdɑrmə/",
+"tts": true,
+"note": "佛陀的教法；也指一切现象（小写 phenomena）。",
+"ex": "Understand oceans of Dharma;",
+"exzh": "善能分别诸法海",
+"src": "The King of Aspiration Prayers: Samantabhadra’s “Aspiration to Good Actions” / 普贤行愿品",
+"bo": "ཆོས།",
+"skt": "dharma"
+},
+{
+"id": "cv1-0005",
+"rank": 5,
+"zh": "僧",
+"en": "Sangha",
+"alt": [
+"the Sangha",
+"spiritual community"
+],
+"say": "SAHNG·guh",
+"ipa": "/ˈsɑŋɡə/",
+"tts": true,
+"note": "依法修行的团体，皈依的第三宝。",
+"ex": "In the Buddha, Dharma, and Sangha.",
+"exzh": "皈依佛法僧",
+"src": "Taking Refuge and Generating Bodhicitta (2) / ⤤䶘佛母修法",
+"bo": "དགེ་འདུན།",
+"skt": "saṅgha"
+},
+{
+"id": "cv1-0006",
+"rank": 6,
+"zh": "上师",
+"en": "guru",
+"alt": [
+"lama",
+"spiritual teacher",
+"teacher"
+],
+"say": "GOO·roo",
+"ipa": "/ˈɡuru/",
+"tts": true,
+"note": "引导弟子修行的具德老师。",
+"ex": "May I be cared for by the guru and supreme deity,",
+"exzh": "上师本尊予摄受",
+"src": "The Great Treasure of a Hundred Blessings: A Prayer for the Long Life of Ḍākinī Muntso Rinpoche / 祈祷ф咒䈣",
+"bo": "བླ་མ།",
+"skt": "guru"
+},
+{
+"id": "cv1-0007",
+"rank": 7,
+"zh": "喇嘛",
+"en": "lama",
+"alt": [
+"guru"
+],
+"say": "LAH·muh",
+"ipa": "/ˈlɑmə/",
+"tts": true,
+"note": "藏语「上师」，与 guru 同义。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "བླ་མ།",
+"skt": "guru"
+},
+{
+"id": "cv1-0008",
+"rank": 8,
+"zh": "善知识",
+"en": "spiritual friend",
+"alt": [
+"spiritual teacher",
+"virtuous friend"
+],
+"say": "SPIR·ih·choo·ul FREND",
+"ipa": "/ˈspɪrɪtʃuəl frɛnd/",
+"tts": true,
+"note": "引导我们走上正道的老师或道友。",
+"ex": "May I always meet spiritual friends",
+"exzh": "所有益我善知识",
+"src": "The King of Aspiration Prayers: Samantabhadra’s “Aspiration to Good Actions” / 普贤行愿品",
+"bo": "དགེ་བའི་བཤེས་གཉེན།",
+"skt": "kalyāṇamitra"
+},
+{
+"id": "cv1-0009",
+"rank": 9,
+"zh": "发心",
+"en": "generating bodhicitta",
+"alt": [
+"arousing bodhicitta",
+"giving rise to the mind of awakening"
+],
+"say": "JEN·uh·ray·ting boh·dee·CHIT·tah",
+"ipa": "/ˈdʒɛnəˌreɪtɪŋ ˌboʊdiˈtʃɪtə/",
+"tts": false,
+"note": "为利益一切众生而发愿成佛的心念。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སེམས་བསྐྱེད་པ།",
+"skt": "bodhicittotpāda"
+},
+{
+"id": "cv1-0010",
+"rank": 10,
+"zh": "菩提心",
+"en": "bodhicitta",
+"alt": [
+"mind of awakening",
+"enlightened mind",
+"awakening mind"
+],
+"say": "boh·dee·CHIT·tah",
+"ipa": "/ˌboʊdiˈtʃɪtə/",
+"tts": false,
+"note": "为度一切众生而求成佛的心。",
+"ex": "I give rise to Bodhicitta.",
+"exzh": "发起菩提心",
+"src": "Taking Refuge and Generating Bodhicitta (2) / ⤤䶘佛母修法",
+"bo": "བྱང་ཆུབ་ཀྱི་སེམས།",
+"skt": "bodhicitta"
+},
+{
+"id": "cv1-0011",
+"rank": 11,
+"zh": "愿菩提心",
+"en": "aspiring bodhicitta",
+"alt": [
+"bodhicitta of aspiration"
+],
+"say": "uh·SPY·ring boh·dee·CHIT·tah",
+"ipa": "/əˈspaɪrɪŋ ˌboʊdiˈtʃɪtə/",
+"tts": false,
+"note": "发愿为众生成佛的心，如想去某地。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སྨོན་པའི་བྱང་ཆུབ་ཀྱི་སེམས།",
+"skt": "praṇidhicitta"
+},
+{
+"id": "cv1-0012",
+"rank": 12,
+"zh": "行菩提心",
+"en": "engaged bodhicitta",
+"alt": [
+"bodhicitta in action",
+"applied bodhicitta"
+],
+"say": "en·GAYJD boh·dee·CHIT·tah",
+"ipa": "/ɛnˈɡeɪdʒd ˌboʊdiˈtʃɪtə/",
+"tts": false,
+"note": "真正实践六度去利他，如踏上旅途。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "འཇུག་པའི་བྱང་ཆུབ་ཀྱི་སེམས།",
+"skt": "prasthānacitta"
+},
+{
+"id": "cv1-0013",
+"rank": 13,
+"zh": "回向",
+"en": "dedication",
+"alt": [
+"dedicate",
+"dedication of merit"
+],
+"say": "ded·ih·KAY·shun",
+"ipa": "/ˌdɛdɪˈkeɪʃən/",
+"tts": true,
+"note": "把修行的善根分享给众生、回向成佛。",
+"ex": "I dedicate all this as an inexhaustible treasure.",
+"exzh": "回向无尽藏",
+"src": "Freedom from All Adversity A Sur Offering to Harmful Influences, Obstacle-Makers and Elemental Spirits / ❜✕仪轨",
+"bo": "བསྔོ་བ། | ཡོངས་སུ་བསྔོ་བ།",
+"skt": "pariṇāmanā"
+},
+{
+"id": "cv1-0014",
+"rank": 14,
+"zh": "功德",
+"en": "merit",
+"alt": [
+"qualities",
+"virtue"
+],
+"say": "MAIR·it",
+"ipa": "/ˈmɛrɪt/",
+"tts": true,
+"note": "行善修法所积的善业力量。 区分：「功德」范围更广，也指佛菩萨的功德（qualities）；「福德」专指二资粮里的福德资粮。",
+"ex": "Let my enlightened qualities be measureless too!",
+"exzh": "获得无量诸功德",
+"src": "The King of Aspiration Prayers: Samantabhadra’s “Aspiration to Good Actions” / 普贤行愿品",
+"bo": "བསོད་ནམས།",
+"skt": "puṇya"
+},
+{
+"id": "cv1-0015",
+"rank": 15,
+"zh": "福德",
+"en": "merit",
+"alt": [
+"accumulation of merit"
+],
+"say": "MAIR·it",
+"ipa": "/ˈmɛrɪt/",
+"tts": true,
+"note": "行善积累的福报，二资粮之一。 区分：专指二资粮之一的福德资粮；「功德」范围更广，还可指佛菩萨的功德。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "བསོད་ནམས།",
+"skt": "puṇya"
+},
+{
+"id": "cv1-0016",
+"rank": 16,
+"zh": "善根",
+"en": "roots of virtue",
+"alt": [
+"root of virtue",
+"virtuous roots"
+],
+"say": "ROOTS uv VUR·choo",
+"ipa": "/ruts əv ˈvɝtʃu/",
+"tts": true,
+"note": "过去所行善业留下的善种子。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "དགེ་བའི་རྩ་བ།",
+"skt": "kuśalamūla"
+},
+{
+"id": "cv1-0017",
+"rank": 17,
+"zh": "加持",
+"en": "blessings",
+"alt": [
+"blessing",
+"inspire with blessings"
+],
+"say": "BLES·ingz",
+"ipa": "/ˈblɛsɪŋz/",
+"tts": true,
+"note": "佛菩萨与上师的力量使心转变。",
+"ex": "The force of the tathāgatas’ blessings,",
+"exzh": "以及如来加持力",
+"src": "Freedom from All Adversity A Sur Offering to Harmful Influences, Obstacle-Makers and Elemental Spirits / ❜✕仪轨",
+"bo": "བྱིན་གྱིས་བརླབས། | བྱིན་བརླབས།",
+"skt": "adhiṣṭhāna"
+},
+{
+"id": "cv1-0018",
+"rank": 18,
+"zh": "祈祷",
+"en": "prayer",
+"alt": [
+"supplication",
+"to pray"
+],
+"say": "PRAIR",
+"ipa": "/prɛr/",
+"tts": true,
+"note": "向上师三宝恳切祈求。",
+"ex": "Recite three times Brief Offering Prayer to Yuö Bummé",
+"exzh": "祈祷供养成事业 祈愿偈：",
+"src": "Brief Offering Prayer to Tsiu Marpo / 护法简供",
+"bo": "གསོལ་འདེབས།",
+"skt": ""
+},
+{
+"id": "cv1-0019",
+"rank": 19,
+"zh": "发愿",
+"en": "aspiration",
+"alt": [
+"aspiration prayer",
+"to make aspirations"
+],
+"say": "as·puh·RAY·shun",
+"ipa": "/ˌæspəˈreɪʃən/",
+"tts": true,
+"note": "立下利益众生、成就菩提的誓愿。",
+"ex": "May all the aspirations and dedication prayers be fulfilled!",
+"exzh": "回向发愿如是成",
+"src": "Words of Truth to Accomplish Aspirations / 普贤行愿品",
+"bo": "སྨོན་ལམ།",
+"skt": "praṇidhāna"
+},
+{
+"id": "cv1-0020",
+"rank": 20,
+"zh": "愿文",
+"en": "aspiration prayer",
+"alt": [
+"prayer of aspiration",
+"mönlam"
+],
+"say": "as·puh·RAY·shun PRAIR",
+"ipa": "/ˌæspəˈreɪʃən prɛr/",
+"tts": true,
+"note": "表达发愿的偈颂，如《普贤行愿品》。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སྨོན་ལམ།",
+"skt": "praṇidhāna"
+},
+{
+"id": "cv1-0021",
+"rank": 21,
+"zh": "随喜",
+"en": "rejoicing",
+"alt": [
+"rejoice",
+"to rejoice in virtue"
+],
+"say": "rih·JOY·sing",
+"ipa": "/rɪˈdʒɔɪsɪŋ/",
+"tts": true,
+"note": "对他人的善行生欢喜心，等同共享功德。",
+"ex": "Accumulated throughout the past, present and future, I rejoice.",
+"exzh": "三时所积善根皆随喜",
+"src": "The Treasury of Blessings: A Practice of Buddha Śākyamuni / 释迦佛修法仪轨",
+"bo": "རྗེས་སུ་ཡི་རང་བ།",
+"skt": "anumodanā"
+},
+{
+"id": "cv1-0022",
+"rank": 22,
+"zh": "忏悔",
+"en": "confession",
+"alt": [
+"purification",
+"to confess"
+],
+"say": "kun·FESH·un",
+"ipa": "/kənˈfɛʃən/",
+"tts": true,
+"note": "承认过失、发誓不犯，以净除罪障。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "བཤགས་པ།",
+"skt": "deśanā"
+},
+{
+"id": "cv1-0023",
+"rank": 23,
+"zh": "顶礼",
+"en": "homage",
+"alt": [
+"prostration",
+"to prostrate"
+],
+"say": "HOM·ij",
+"ipa": "/ˈhɑmɪdʒ/",
+"tts": true,
+"note": "以身语意恭敬礼拜佛菩萨。",
+"ex": "Homage to you, who can summon",
+"exzh": "顶礼解厄圣度母",
+"src": "The Praise to Tārā / 二十一度母赞",
+"bo": "",
+"skt": "vandana"
+},
+{
+"id": "cv1-0024",
+"rank": 24,
+"zh": "供养",
+"en": "offering",
+"alt": [
+"offerings",
+"to make offerings"
+],
+"say": "AW·fer·ing",
+"ipa": "/ˈɔfɚɪŋ/",
+"tts": true,
+"note": "以物或心意恭敬奉献三宝。",
+"ex": "Blessed One, for as long as I make offerings,",
+"exzh": "我作供养间",
+"src": "The Clouds of Offering Mantras / 供养仪轨",
+"bo": "མཆོད་པ།",
+"skt": "pūjā"
+},
+{
+"id": "cv1-0025",
+"rank": 25,
+"zh": "七支供",
+"en": "seven-branch offering",
+"alt": [
+"seven branches",
+"sevenfold puja"
+],
+"say": "SEV·un·BRANCH AW·fer·ing",
+"ipa": "/ˈsɛvən bræntʃ ˈɔfɚɪŋ/",
+"tts": true,
+"note": "顶礼、供养、忏悔、随喜、请转法轮、请住世、回向。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "saptāṅgapūjā"
+},
+{
+"id": "cv1-0026",
+"rank": 26,
+"zh": "曼茶",
+"en": "mandala offering",
+"alt": [
+"maṇḍala offering"
+],
+"say": "MAN·duh·luh AW·fer·ing",
+"ipa": "/ˈmændələ ˈɔfɚɪŋ/",
+"tts": true,
+"note": "观想供养整个宇宙以积累资粮。 课诵集中文版写作「曼茶」（曼茶供、曼茶罗），也常写作「曼扎」。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "maṇḍala"
+},
+{
+"id": "cv1-0027",
+"rank": 27,
+"zh": "请转法轮",
+"en": "requesting to turn the wheel of Dharma",
+"alt": [
+"request to turn the wheel of Dharma"
+],
+"say": "rih·KWES·ting tuh TURN thuh WEEL uv DAR·muh",
+"ipa": "/rɪˈkwɛstɪŋ tə tɝn ðə wil əv ˈdɑrmə/",
+"tts": true,
+"note": "祈请佛与上师为众生说法。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0028",
+"rank": 28,
+"zh": "请佛住世",
+"en": "requesting the buddhas not to pass into nirvāṇa",
+"alt": [
+"request to remain"
+],
+"say": "rih·KWES·ting thuh BOO·duhz NOT tuh PASS IN·too neer·VAH·nuh",
+"ipa": "/rɪˈkwɛstɪŋ ðə ˈbudəz nɑt tə pæs ˈɪntu nɪrˈvɑnə/",
+"tts": false,
+"note": "祈请上师与诸佛长久住世。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0029",
+"rank": 29,
+"zh": "禅修",
+"en": "meditation",
+"alt": [
+"meditate",
+"to meditate"
+],
+"say": "med·ih·TAY·shun",
+"ipa": "/ˌmɛdɪˈteɪʃən/",
+"tts": true,
+"note": "让心熟悉善所缘的训练。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སྒོམ་པ།",
+"skt": "bhāvanā"
+},
+{
+"id": "cv1-0030",
+"rank": 30,
+"zh": "修行",
+"en": "practice",
+"alt": [
+"Dharma practice",
+"to practise"
+],
+"say": "PRAK·tis",
+"ipa": "/ˈpræktɪs/",
+"tts": true,
+"note": "把佛法落实于身口意。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཉམས་ལེན།",
+"skt": "sādhana"
+},
+{
+"id": "cv1-0031",
+"rank": 31,
+"zh": "座上",
+"en": "meditation session",
+"alt": [
+"formal session",
+"session"
+],
+"say": "med·ih·TAY·shun SESH·un",
+"ipa": "/ˌmɛdɪˈteɪʃən ˈsɛʃən/",
+"tts": true,
+"note": "正式坐下修法的时段。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0032",
+"rank": 32,
+"zh": "座下",
+"en": "post-meditation",
+"alt": [
+"between sessions",
+"post-meditation period"
+],
+"say": "pohst·med·ih·TAY·shun",
+"ipa": "/ˌpoʊstˌmɛdɪˈteɪʃən/",
+"tts": true,
+"note": "下座后在日常中保持正念。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0033",
+"rank": 33,
+"zh": "坐姿",
+"en": "meditation posture",
+"alt": [
+"posture"
+],
+"say": "med·ih·TAY·shun POS·cher",
+"ipa": "/ˌmɛdɪˈteɪʃən ˈpɑstʃɚ/",
+"tts": true,
+"note": "身体端正放松，帮助心安住。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "āsana"
+},
+{
+"id": "cv1-0034",
+"rank": 34,
+"zh": "毗卢七法",
+"en": "seven-point posture of Vairocana",
+"alt": [
+"seven-point posture"
+],
+"say": "SEV·un·POYNT POS·cher uv vy·ROH·chuh·nuh",
+"ipa": "/ˈsɛvən pɔɪnt ˈpɑstʃɚ əv vaɪˈroʊtʃənə/",
+"tts": false,
+"note": "双跏趺、手印、脊直、肩张、颈微曲、舌抵上颚、目垂视。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "vairocana"
+},
+{
+"id": "cv1-0035",
+"rank": 35,
+"zh": "呼吸",
+"en": "breath",
+"alt": [
+"breathing"
+],
+"say": "BRETH",
+"ipa": "/brɛθ/",
+"tts": true,
+"note": "数息、观呼吸是常用的安心所缘。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "ānāpāna"
+},
+{
+"id": "cv1-0036",
+"rank": 36,
+"zh": "所缘",
+"en": "object of focus",
+"alt": [
+"object of meditation",
+"focus",
+"reference"
+],
+"say": "OB·jikt uv FOH·kus",
+"ipa": "/ˈɑbdʒɪkt əv ˈfoʊkəs/",
+"tts": true,
+"note": "禅修时心所专注的对象。",
+"ex": "To focus on anything only poisons the view,",
+"exzh": "一切所缘即为见解毒",
+"src": "The Self-Radiance of Indestructible Awareness and Emptiness : An Aspiration towards the Meaning of / 文殊ཝ഼┗愿文",
+"bo": "དམིགས་པ།",
+"skt": "ālambana"
+},
+{
+"id": "cv1-0037",
+"rank": 37,
+"zh": "止",
+"en": "calm abiding",
+"alt": [
+"śamatha",
+"tranquility"
+],
+"say": "KAHM uh·BY·ding",
+"ipa": "/kɑm əˈbaɪdɪŋ/",
+"tts": true,
+"note": "让心平静专一地安住于所缘。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཞི་གནས།",
+"skt": "śamatha"
+},
+{
+"id": "cv1-0038",
+"rank": 38,
+"zh": "观",
+"en": "special insight",
+"alt": [
+"vipaśyanā",
+"insight"
+],
+"say": "SPESH·ul IN·syt",
+"ipa": "/ˈspɛʃəl ˈɪnsaɪt/",
+"tts": true,
+"note": "以智慧观照，看清事物的真实本性。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ལྷག་མཐོང་།",
+"skt": "vipaśyanā"
+},
+{
+"id": "cv1-0039",
+"rank": 39,
+"zh": "止观双运",
+"en": "union of calm abiding and special insight",
+"alt": [
+"union of śamatha and vipaśyanā"
+],
+"say": "YOON·yun uv KAHM uh·BY·ding and SPESH·ul IN·syt",
+"ipa": "/ˈjunjən əv kɑm əˈbaɪdɪŋ ənd ˈspɛʃəl ˈɪnsaɪt/",
+"tts": true,
+"note": "心安住同时具清明观照，二者合一。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "śamathavipaśyanāyuganaddha"
+},
+{
+"id": "cv1-0040",
+"rank": 40,
+"zh": "正念",
+"en": "mindfulness",
+"alt": [
+"recollection"
+],
+"say": "MYND·ful·nis",
+"ipa": "/ˈmaɪndfəlnəs/",
+"tts": true,
+"note": "不忘失所缘，清楚记得当下在做什么。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "དྲན་པ།",
+"skt": "smṛti"
+},
+{
+"id": "cv1-0041",
+"rank": 41,
+"zh": "正知",
+"en": "vigilance",
+"alt": [
+"introspection",
+"alertness",
+"awareness"
+],
+"say": "VIJ·uh·luns",
+"ipa": "/ˈvɪdʒələns/",
+"tts": true,
+"note": "随时察觉心是否散乱或昏沉。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཤེས་བཞིན།",
+"skt": "samprajanya"
+},
+{
+"id": "cv1-0042",
+"rank": 42,
+"zh": "专注",
+"en": "concentration",
+"alt": [
+"focus",
+"one-pointedness"
+],
+"say": "kon·sun·TRAY·shun",
+"ipa": "/ˌkɑnsənˈtreɪʃən/",
+"tts": true,
+"note": "心持续集中于一个所缘。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རྩེ་གཅིག",
+"skt": "ekāgratā"
+},
+{
+"id": "cv1-0043",
+"rank": 43,
+"zh": "一心",
+"en": "one-pointedness",
+"alt": [
+"single-pointed mind"
+],
+"say": "wun·POYN·tid·nis",
+"ipa": "/wʌnˈpɔɪntɪdnəs/",
+"tts": true,
+"note": "心专一不散的状态。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སེམས་རྩེ་གཅིག",
+"skt": "ekāgratā"
+},
+{
+"id": "cv1-0044",
+"rank": 44,
+"zh": "散乱",
+"en": "distraction",
+"alt": [
+"scattered mind",
+"wandering mind"
+],
+"say": "dih·STRAK·shun",
+"ipa": "/dɪˈstrækʃən/",
+"tts": true,
+"note": "心离开所缘，随外境或念头跑掉。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རྣམ་པར་གཡེངས་བ།",
+"skt": "vikṣepa"
+},
+{
+"id": "cv1-0045",
+"rank": 45,
+"zh": "昏沉",
+"en": "dullness",
+"alt": [
+"torpor",
+"sinking",
+"drowsiness"
+],
+"say": "DUL·nis",
+"ipa": "/ˈdʌlnəs/",
+"tts": true,
+"note": "心沉闷不清明，禅修的主要障碍之一。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རྨུགས་པ།",
+"skt": "laya"
+},
+{
+"id": "cv1-0046",
+"rank": 46,
+"zh": "掉举",
+"en": "agitation",
+"alt": [
+"excitement",
+"mental restlessness"
+],
+"say": "aj·ih·TAY·shun",
+"ipa": "/ˌædʒɪˈteɪʃən/",
+"tts": true,
+"note": "心向外追逐可爱之境，躁动不安。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "འཁྲུགས་པ།",
+"skt": "auddhatya"
+},
+{
+"id": "cv1-0047",
+"rank": 47,
+"zh": "放松",
+"en": "relaxation",
+"alt": [
+"relax",
+"to let go"
+],
+"say": "ree·lak·SAY·shun",
+"ipa": "/ˌrilækˈseɪʃən/",
+"tts": true,
+"note": "身心不紧绷，是安住的前提。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ལྷོད་པ།",
+"skt": ""
+},
+{
+"id": "cv1-0048",
+"rank": 48,
+"zh": "安住",
+"en": "resting",
+"alt": [
+"settle",
+"to rest",
+"abide"
+],
+"say": "RES·ting",
+"ipa": "/ˈrɛstɪŋ/",
+"tts": true,
+"note": "让心自然停留，不刻意造作。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "འཇོག་པ།",
+"skt": "adhitiṣṭhati"
+},
+{
+"id": "cv1-0049",
+"rank": 49,
+"zh": "念头",
+"en": "thought",
+"alt": [
+"thoughts",
+"arising thoughts"
+],
+"say": "THAWT",
+"ipa": "/θɔt/",
+"tts": true,
+"note": "心中生起的想法，来去不停。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རྣམ་རྟོག",
+"skt": ""
+},
+{
+"id": "cv1-0050",
+"rank": 50,
+"zh": "妄念",
+"en": "discursive thoughts",
+"alt": [
+"deluded thoughts",
+"wandering thoughts"
+],
+"say": "dis·KUR·siv THAWTS",
+"ipa": "/dɪˈskɝsɪv θɔts/",
+"tts": true,
+"note": "与实相不符、纷乱的分别念。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རྣམ་རྟོག",
+"skt": "vikalpa"
+},
+{
+"id": "cv1-0051",
+"rank": 51,
+"zh": "分别念",
+"en": "conceptual thought",
+"alt": [
+"concepts",
+"conceptualization"
+],
+"say": "kun·SEP·choo·ul THAWT",
+"ipa": "/kənˈsɛptʃuəl θɔt/",
+"tts": true,
+"note": "以概念区分、执取的心理活动。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རྣམ་པར་རྟོག་པ།",
+"skt": "vikalpa"
+},
+{
+"id": "cv1-0052",
+"rank": 52,
+"zh": "觉知",
+"en": "awareness",
+"alt": [
+"alertness",
+"mindful awareness"
+],
+"say": "uh·WAIR·nis",
+"ipa": "/əˈwɛrnəs/",
+"tts": true,
+"note": "清楚知道当下身心状态。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0053",
+"rank": 53,
+"zh": "心",
+"en": "mind",
+"alt": [
+"heart",
+"citta"
+],
+"say": "MYND",
+"ipa": "/maɪnd/",
+"tts": true,
+"note": "能知能觉者，一切修行的对象。",
+"ex": "Have brought forth the awakened mind,",
+"exzh": "先发菩提心",
+"src": "The Ritual for the Bodhisattva Vow / 菩萨戒仪轨",
+"bo": "སེམས།",
+"skt": "citta"
+},
+{
+"id": "cv1-0054",
+"rank": 54,
+"zh": "心性",
+"en": "nature of mind",
+"alt": [
+"mind's nature",
+"the nature of the mind"
+],
+"say": "NAY·cher uv MYND",
+"ipa": "/ˈneɪtʃɚ əv maɪnd/",
+"tts": true,
+"note": "心本来空明的本质，大圆满直指之处。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སེམས་ཉིད།",
+"skt": "cittatā"
+},
+{
+"id": "cv1-0055",
+"rank": 55,
+"zh": "明空",
+"en": "clarity and emptiness",
+"alt": [
+"luminous emptiness",
+"clarity-emptiness"
+],
+"say": "KLAIR·ih·tee and EMP·tee·nis",
+"ipa": "/ˈklɛrɪti ənd ˈɛmptinəs/",
+"tts": true,
+"note": "心的本性：明而无实，空而能知。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0056",
+"rank": 56,
+"zh": "四无量心",
+"en": "four immeasurables",
+"alt": [
+"four boundless attitudes",
+"brahmavihāras"
+],
+"say": "FOR ih·MEZH·er·uh·bulz",
+"ipa": "/fɔr ɪˈmɛʒɚəbəlz/",
+"tts": true,
+"note": "慈、悲、喜、舍，遍及无量众生的心。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཚད་མེད་བཞི།",
+"skt": "catvāry apramāṇāni"
+},
+{
+"id": "cv1-0057",
+"rank": 57,
+"zh": "慈",
+"en": "loving kindness",
+"alt": [
+"love",
+"loving-kindness",
+"maitrī"
+],
+"say": "LUV·ing KYND·nis",
+"ipa": "/ˈlʌvɪŋ ˈkaɪndnəs/",
+"tts": true,
+"note": "愿一切众生具足安乐及其因。",
+"ex": "The power of loving kindness, all-pervasive,",
+"exzh": "威神普覆大慈力",
+"src": "The King of Aspiration Prayers: Samantabhadra’s “Aspiration to Good Actions” / 普贤行愿品",
+"bo": "བྱམས་པ།",
+"skt": "maitrī"
+},
+{
+"id": "cv1-0058",
+"rank": 58,
+"zh": "悲",
+"en": "compassion",
+"alt": [
+"karuṇā"
+],
+"say": "kum·PASH·un",
+"ipa": "/kəmˈpæʃən/",
+"tts": true,
+"note": "愿一切众生远离痛苦及其因。",
+"ex": "Kind root teacher, hold me with your compassion!",
+"exzh": "大恩根本师悲摄",
+"src": "Transference: Enlightenment Without Meditation from The Heart-Essence / 嗏䫜ᗹ儉䎻度法",
+"bo": "སྙིང་རྗེ།",
+"skt": "karuṇā"
+},
+{
+"id": "cv1-0059",
+"rank": 59,
+"zh": "喜",
+"en": "sympathetic joy",
+"alt": [
+"joy",
+"rejoicing"
+],
+"say": "sim·puh·THET·ik JOY",
+"ipa": "/ˌsɪmpəˈθɛtɪk dʒɔɪ/",
+"tts": true,
+"note": "愿众生不离无苦之乐，见他人好而欢喜。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "དགའ་བ།",
+"skt": "muditā"
+},
+{
+"id": "cv1-0060",
+"rank": 60,
+"zh": "舍",
+"en": "equanimity",
+"alt": [
+"impartiality"
+],
+"say": "ee·kwuh·NIM·ih·tee",
+"ipa": "/ˌikwəˈnɪmɪti/",
+"tts": true,
+"note": "远离亲疏爱憎，平等对待一切众生。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "བཏང་སྙོམས།",
+"skt": "upekṣā"
+},
+{
+"id": "cv1-0061",
+"rank": 61,
+"zh": "大悲",
+"en": "great compassion",
+"alt": [
+"mahākaruṇā"
+],
+"say": "GRAYT kum·PASH·un",
+"ipa": "/ɡreɪt kəmˈpæʃən/",
+"tts": true,
+"note": "不忍任何众生受苦、愿亲自救度的悲心。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སྙིང་རྗེ་ཆེན་པོ།",
+"skt": "mahākaruṇā"
+},
+{
+"id": "cv1-0062",
+"rank": 62,
+"zh": "自他交换",
+"en": "exchanging self and others",
+"alt": [
+"exchange of self and others"
+],
+"say": "iks·CHAYN·jing SELF and UH·therz",
+"ipa": "/ɪksˈtʃeɪndʒɪŋ sɛlf ənd ˈʌðɚz/",
+"tts": true,
+"note": "把他人看得比自己更重要的修心法。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "parātmaparivartana"
+},
+{
+"id": "cv1-0063",
+"rank": 63,
+"zh": "施受法",
+"en": "tonglen",
+"alt": [
+"sending and taking",
+"giving and taking"
+],
+"say": "TONG·len",
+"ipa": "/ˈtɑŋlɛn/",
+"tts": false,
+"note": "吸入众生痛苦、呼出自己的快乐与善根。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "གཏོང་ལེན།",
+"skt": ""
+},
+{
+"id": "cv1-0064",
+"rank": 64,
+"zh": "修心",
+"en": "mind training",
+"alt": [
+"lojong",
+"training the mind"
+],
+"say": "MYND TRAY·ning",
+"ipa": "/maɪnd ˈtreɪnɪŋ/",
+"tts": true,
+"note": "以菩提心为核心转化心念的修法。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "བློ་སྦྱོང་།",
+"skt": ""
+},
+{
+"id": "cv1-0065",
+"rank": 65,
+"zh": "自他平等",
+"en": "equalizing self and others",
+"alt": [
+"equality of self and others"
+],
+"say": "EE·kwuh·ly·zing SELF and UH·therz",
+"ipa": "/ˈikwəˌlaɪzɪŋ sɛlf ənd ˈʌðɚz/",
+"tts": true,
+"note": "自己与他人同样想离苦得乐。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0066",
+"rank": 66,
+"zh": "如母众生",
+"en": "mother sentient beings",
+"alt": [
+"all mother beings",
+"beings who have been our mothers"
+],
+"say": "MUH·ther SEN·shunt BEE·ingz",
+"ipa": "/ˈmʌðɚ ˈsɛnʃənt ˈbiɪŋz/",
+"tts": true,
+"note": "一切众生都曾做过我们的母亲。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0067",
+"rank": 67,
+"zh": "众生",
+"en": "sentient beings",
+"alt": [
+"living beings",
+"beings"
+],
+"say": "SEN·shunt BEE·ingz",
+"ipa": "/ˈsɛnʃənt ˈbiɪŋz/",
+"tts": true,
+"note": "有心识、会感受苦乐的一切生命。",
+"ex": "For us and all sentient beings,",
+"exzh": "愿我与众生",
+"src": "The Cintāmaṇi (Wish-Fulfilling Jewel) Instruction A Sādhana of the Glorious Vajrasattva, / 七句祈祷文Ր供仪轨",
+"bo": "སེམས་ཅན།",
+"skt": "sattva"
+},
+{
+"id": "cv1-0068",
+"rank": 68,
+"zh": "前行",
+"en": "preliminary practices",
+"alt": [
+"preliminaries",
+"ngöndro"
+],
+"say": "prih·LIM·ih·nair·ee PRAK·tih·siz",
+"ipa": "/prɪˈlɪməˌnɛri ˈpræktɪsɪz/",
+"tts": true,
+"note": "正行前打基础的修法，分共同与不共。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སྔོན་འགྲོ།",
+"skt": ""
+},
+{
+"id": "cv1-0069",
+"rank": 69,
+"zh": "共同前行",
+"en": "outer preliminaries",
+"alt": [
+"ordinary preliminaries",
+"four thoughts that turn the mind"
+],
+"say": "OW·ter prih·LIM·ih·nair·eez",
+"ipa": "/ˈaʊtɚ prɪˈlɪməˌnɛriz/",
+"tts": true,
+"note": "暇满难得、寿命无常、业因果、轮回过患。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0070",
+"rank": 70,
+"zh": "不共前行",
+"en": "inner preliminaries",
+"alt": [
+"extraordinary preliminaries"
+],
+"say": "IN·er prih·LIM·ih·nair·eez",
+"ipa": "/ˈɪnɚ prɪˈlɪməˌnɛriz/",
+"tts": true,
+"note": "皈依、发心、金刚萨埵、曼茶、上师瑜伽。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0071",
+"rank": 71,
+"zh": "转心四法",
+"en": "four thoughts that turn the mind",
+"alt": [
+"four reminders",
+"four mind-changings"
+],
+"say": "FOR THAWTS that TURN thuh MYND",
+"ipa": "/fɔr θɔts ðət tɝn ðə maɪnd/",
+"tts": true,
+"note": "使心从世间转向佛法的四种思维。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0072",
+"rank": 72,
+"zh": "暇满难得",
+"en": "precious human birth",
+"alt": [
+"freedoms and advantages",
+"precious human life"
+],
+"say": "PRESH·us HYOO·mun BURTH",
+"ipa": "/ˈprɛʃəs ˈhjumən bɝθ/",
+"tts": true,
+"note": "具足修法条件的人身极其难得。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "kṣaṇasampad"
+},
+{
+"id": "cv1-0073",
+"rank": 73,
+"zh": "人身难得",
+"en": "precious human life is hard to find",
+"alt": [
+"rarity of a precious human birth"
+],
+"say": "PRESH·us HYOO·mun LYF iz HARD tuh FYND",
+"ipa": "/ˈprɛʃəs ˈhjumən laɪf ɪz hɑrd tə faɪnd/",
+"tts": true,
+"note": "得到人身且遇佛法，机会稀有。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0074",
+"rank": 74,
+"zh": "寿命无常",
+"en": "impermanence of life",
+"alt": [
+"death and impermanence"
+],
+"say": "im·PUR·muh·nuns uv LYF",
+"ipa": "/ɪmˈpɝmənəns əv laɪf/",
+"tts": true,
+"note": "生命短暂，死期不定。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0075",
+"rank": 75,
+"zh": "死亡",
+"en": "death",
+"alt": [
+"dying"
+],
+"say": "DETH",
+"ipa": "/dɛθ/",
+"tts": true,
+"note": "必然到来、时间不定，促使我们精进。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "maraṇa"
+},
+{
+"id": "cv1-0076",
+"rank": 76,
+"zh": "无常",
+"en": "impermanence",
+"alt": [
+"impermanent"
+],
+"say": "im·PUR·muh·nuns",
+"ipa": "/ɪmˈpɝmənəns/",
+"tts": true,
+"note": "一切有为法刹那生灭，不会常住。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "མི་རྟག་པ།",
+"skt": "anitya"
+},
+{
+"id": "cv1-0077",
+"rank": 77,
+"zh": "因果",
+"en": "cause and effect",
+"alt": [
+"karma",
+"karmic cause and effect"
+],
+"say": "KAWZ and ih·FEKT",
+"ipa": "/kɔz ənd ɪˈfɛkt/",
+"tts": true,
+"note": "善有乐果、恶有苦果，丝毫不爽。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རྒྱུ་དང་འབྲས་བུ།",
+"skt": "hetuphala"
+},
+{
+"id": "cv1-0078",
+"rank": 78,
+"zh": "业",
+"en": "karma",
+"alt": [
+"action",
+"actions"
+],
+"say": "KAR·muh",
+"ipa": "/ˈkɑrmə/",
+"tts": true,
+"note": "身口意的行为及其留下的力量。",
+"ex": "May I purify the power of karma;",
+"exzh": "清净一切善业力",
+"src": "The King of Aspiration Prayers: Samantabhadra’s “Aspiration to Good Actions” / 普贤行愿品",
+"bo": "ལས།",
+"skt": "karman"
+},
+{
+"id": "cv1-0079",
+"rank": 79,
+"zh": "业果",
+"en": "karmic result",
+"alt": [
+"result of actions",
+"fruit of karma"
+],
+"say": "KAR·mik rih·ZULT",
+"ipa": "/ˈkɑrmɪk rɪˈzʌlt/",
+"tts": true,
+"note": "业成熟时感受的苦乐果报。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ལས་ཀྱི་འབྲས་བུ།",
+"skt": "karmaphala"
+},
+{
+"id": "cv1-0080",
+"rank": 80,
+"zh": "善业",
+"en": "virtuous action",
+"alt": [
+"positive action",
+"wholesome karma"
+],
+"say": "VUR·choo·us AK·shun",
+"ipa": "/ˈvɝtʃuəs ˈækʃən/",
+"tts": true,
+"note": "带来安乐果报的行为。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "kuśalakarman"
+},
+{
+"id": "cv1-0081",
+"rank": 81,
+"zh": "恶业",
+"en": "negative action",
+"alt": [
+"non-virtuous action",
+"harmful action"
+],
+"say": "NEG·uh·tiv AK·shun",
+"ipa": "/ˈnɛɡətɪv ˈækʃən/",
+"tts": true,
+"note": "带来痛苦果报的行为。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སྡིག་པ།",
+"skt": "akuśalakarman"
+},
+{
+"id": "cv1-0082",
+"rank": 82,
+"zh": "十善业",
+"en": "ten virtuous actions",
+"alt": [
+"ten virtues"
+],
+"say": "TEN VUR·choo·us AK·shunz",
+"ipa": "/tɛn ˈvɝtʃuəs ˈækʃənz/",
+"tts": true,
+"note": "不杀、不盗、不邪淫、不妄语等十种善行。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "དགེ་བ་བཅུ།",
+"skt": "daśakuśalakarmapatha"
+},
+{
+"id": "cv1-0083",
+"rank": 83,
+"zh": "十不善业",
+"en": "ten non-virtuous actions",
+"alt": [
+"ten non-virtues",
+"ten negative actions"
+],
+"say": "TEN non·VUR·choo·us AK·shunz",
+"ipa": "/tɛn nɑnˈvɝtʃuəs ˈækʃənz/",
+"tts": true,
+"note": "杀、盗、邪淫、妄语、两舌等十种恶行。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "daśākuśalakarmapatha"
+},
+{
+"id": "cv1-0084",
+"rank": 84,
+"zh": "罪障",
+"en": "negativities",
+"alt": [
+"negative karma",
+"misdeeds",
+"obscurations"
+],
+"say": "neg·uh·TIV·ih·teez",
+"ipa": "/ˌnɛɡəˈtɪvɪtiz/",
+"tts": true,
+"note": "过去恶业留下、障碍修行的力量。",
+"ex": "May misdeeds, obscurations and bonds of vengeance be purified.",
+"exzh": "清净仇恨与罪障",
+"src": "Freedom from All Adversity A Sur Offering to Harmful Influences, Obstacle-Makers and Elemental Spirits / ❜✕仪轨",
+"bo": "སྡིག་སྒྲིབ།",
+"skt": "pāpa"
+},
+{
+"id": "cv1-0085",
+"rank": 85,
+"zh": "净除",
+"en": "purification",
+"alt": [
+"purify",
+"to purify"
+],
+"say": "pyoor·ih·fih·KAY·shun",
+"ipa": "/ˌpjʊrɪfɪˈkeɪʃən/",
+"tts": true,
+"note": "以忏悔等法清净罪障。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སྦྱོང་བ།",
+"skt": "śodhana"
+},
+{
+"id": "cv1-0086",
+"rank": 86,
+"zh": "四力",
+"en": "four powers",
+"alt": [
+"four opponent powers",
+"four strengths"
+],
+"say": "FOR POW·erz",
+"ipa": "/fɔr ˈpaʊɚz/",
+"tts": true,
+"note": "依止力、厌患力、对治力、返回力，忏悔的要点。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0087",
+"rank": 87,
+"zh": "轮回过患",
+"en": "defects of saṃsāra",
+"alt": [
+"sufferings of saṃsāra",
+"faults of cyclic existence"
+],
+"say": "DEE·fekts uv sum·SAH·ruh",
+"ipa": "/ˈdifɛkts əv səmˈsɑrə/",
+"tts": false,
+"note": "思维六道皆苦，生起出离心。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0088",
+"rank": 88,
+"zh": "解脱利益",
+"en": "benefits of liberation",
+"alt": [
+"advantages of liberation"
+],
+"say": "BEN·uh·fits uv lib·uh·RAY·shun",
+"ipa": "/ˈbɛnəfɪts əv ˌlɪbəˈreɪʃən/",
+"tts": true,
+"note": "思维解脱的安乐，生起求解脱的心。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0089",
+"rank": 89,
+"zh": "依止上师",
+"en": "following a spiritual teacher",
+"alt": [
+"relying on a spiritual teacher",
+"devotion to the teacher"
+],
+"say": "FOL·oh·ing uh SPIR·ih·choo·ul TEE·cher",
+"ipa": "/ˈfɑloʊɪŋ ə ˈspɪrɪtʃuəl ˈtitʃɚ/",
+"tts": true,
+"note": "如理亲近、依教奉行具德上师。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0090",
+"rank": 90,
+"zh": "金刚萨埵",
+"en": "Vajrasattva",
+"alt": [
+"Dorje Sempa"
+],
+"say": "vahj·ruh·SAHT·vuh",
+"ipa": "/ˌvɑdʒrəˈsʌtvə/",
+"tts": false,
+"note": "净除罪障的本尊，修百字明忏悔。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "vajrasattva"
+},
+{
+"id": "cv1-0091",
+"rank": 91,
+"zh": "百字明",
+"en": "hundred-syllable mantra",
+"alt": [
+"Vajrasattva mantra"
+],
+"say": "HUN·drid·SIL·uh·bul MAN·truh",
+"ipa": "/ˈhʌndrəd ˈsɪləbəl ˈmæntrə/",
+"tts": true,
+"note": "金刚萨埵心咒，净除罪障。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0092",
+"rank": 92,
+"zh": "上师瑜伽",
+"en": "guru yoga",
+"alt": [
+"guru-yoga"
+],
+"say": "GOO·roo YOH·guh",
+"ipa": "/ˈɡuru ˈjoʊɡə/",
+"tts": true,
+"note": "观上师与佛无二、祈祷融入，得加持。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "བླ་མའི་རྣལ་འབྱོར།",
+"skt": "guruyoga"
+},
+{
+"id": "cv1-0093",
+"rank": 93,
+"zh": "资粮",
+"en": "accumulation",
+"alt": [
+"accumulations",
+"gathering"
+],
+"say": "uh·kyoo·myuh·LAY·shun",
+"ipa": "/əˌkjumjəˈleɪʃən/",
+"tts": true,
+"note": "成佛所需的福德与智慧的积累。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཚོགས།",
+"skt": "saṃbhāra"
+},
+{
+"id": "cv1-0094",
+"rank": 94,
+"zh": "二资粮",
+"en": "two accumulations",
+"alt": [
+"accumulations of merit and wisdom"
+],
+"say": "TOO uh·kyoo·myuh·LAY·shunz",
+"ipa": "/tu əˌkjumjəˈleɪʃənz/",
+"tts": true,
+"note": "福德资粮与智慧资粮。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཚོགས་གཉིས།",
+"skt": "sambhāradvaya"
+},
+{
+"id": "cv1-0095",
+"rank": 95,
+"zh": "智慧资粮",
+"en": "accumulation of wisdom",
+"alt": [
+"accumulation of wisdom"
+],
+"say": "uh·kyoo·myuh·LAY·shun uv WIZ·dum",
+"ipa": "/əˌkjumjəˈleɪʃən əv ˈwɪzdəm/",
+"tts": true,
+"note": "以证悟空性为主的积累。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཡེ་ཤེས་ཚོགས།",
+"skt": "jñānasaṃbhāra"
+},
+{
+"id": "cv1-0096",
+"rank": 96,
+"zh": "福德资粮",
+"en": "accumulation of merit",
+"alt": [
+"accumulation of merit"
+],
+"say": "uh·kyoo·myuh·LAY·shun uv MAIR·it",
+"ipa": "/əˌkjumjəˈleɪʃən əv ˈmɛrɪt/",
+"tts": true,
+"note": "以布施、供养等善行为主的积累。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "བསོད་ནམས་ཀྱི་ཚོགས།",
+"skt": "puṇyasaṃbhāra"
+},
+{
+"id": "cv1-0097",
+"rank": 97,
+"zh": "出离心",
+"en": "renunciation",
+"alt": [
+"determination to be free"
+],
+"say": "rih·nun·see·AY·shun",
+"ipa": "/rɪˌnʌnsiˈeɪʃən/",
+"tts": true,
+"note": "看清轮回皆苦，真心想要解脱。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ངེས་པར་འབྱུང་བ།",
+"skt": "niḥsaraṇa"
+},
+{
+"id": "cv1-0098",
+"rank": 98,
+"zh": "厌离",
+"en": "weariness with saṃsāra",
+"alt": [
+"disenchantment",
+"revulsion"
+],
+"say": "WEER·ee·nis with sum·SAH·ruh",
+"ipa": "/ˈwɪrinəs wɪð səmˈsɑrə/",
+"tts": false,
+"note": "对轮回生起厌倦，不再贪恋。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "nirveda"
+},
+{
+"id": "cv1-0099",
+"rank": 99,
+"zh": "苦",
+"en": "suffering",
+"alt": [
+"dissatisfaction",
+"duḥkha"
+],
+"say": "SUF·er·ing",
+"ipa": "/ˈsʌfɚɪŋ/",
+"tts": true,
+"note": "身心的痛苦与不圆满，四谛之首。",
+"ex": "Be free of all suffering,",
+"exzh": "远离一切苦",
+"src": "The Four Immeasurables (2) / 䠇ࡐ萨ห修法仪轨",
+"bo": "སྡུག་བསྔལ།",
+"skt": "duḥkha"
+},
+{
+"id": "cv1-0100",
+"rank": 100,
+"zh": "三苦",
+"en": "three kinds of suffering",
+"alt": [
+"three sufferings"
+],
+"say": "THREE KYNDZ uv SUF·er·ing",
+"ipa": "/θri kaɪndz əv ˈsʌfɚɪŋ/",
+"tts": true,
+"note": "苦苦、变苦、行苦。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སྡུག་བསྔལ་གསུམ།",
+"skt": "triduḥkha"
+},
+{
+"id": "cv1-0101",
+"rank": 101,
+"zh": "空性",
+"en": "emptiness",
+"alt": [
+"śūnyatā"
+],
+"say": "EMP·tee·nis",
+"ipa": "/ˈɛmptinəs/",
+"tts": true,
+"note": "一切法无独立实有的自性。",
+"ex": "Āḥ! As the union of unborn emptiness and the ceaseless",
+"exzh": "阿 无生空性以及缘起性",
+"src": "The Treasury of Blessings: A Practice of Buddha Śākyamuni / 释迦佛修法仪轨",
+"bo": "སྟོང་པ་ཉིད།",
+"skt": "śūnyatā"
+},
+{
+"id": "cv1-0102",
+"rank": 102,
+"zh": "空",
+"en": "empty",
+"alt": [
+"emptiness"
+],
+"say": "EMP·tee",
+"ipa": "/ˈɛmpti/",
+"tts": true,
+"note": "没有独立不变的自性。",
+"ex": "Āḥ! As the union of unborn emptiness and the ceaseless",
+"exzh": "阿 无生空性以及缘起性",
+"src": "The Treasury of Blessings: A Practice of Buddha Śākyamuni / 释迦佛修法仪轨",
+"bo": "སྟོང་པ་ཉིད།",
+"skt": "śūnya"
+},
+{
+"id": "cv1-0103",
+"rank": 103,
+"zh": "无我",
+"en": "selflessness",
+"alt": [
+"no-self",
+"non-self",
+"egolessness"
+],
+"say": "SELF·lis·nis",
+"ipa": "/ˈsɛlfləsnəs/",
+"tts": true,
+"note": "找不到一个常一自主的「我」。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "བདག་མེད།",
+"skt": "anātman"
+},
+{
+"id": "cv1-0104",
+"rank": 104,
+"zh": "人无我",
+"en": "selflessness of persons",
+"alt": [
+"selflessness of the individual"
+],
+"say": "SELF·lis·nis uv PUR·sunz",
+"ipa": "/ˈsɛlfləsnəs əv ˈpɝsənz/",
+"tts": true,
+"note": "五蕴中找不到实有的「我」。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "pudgalanairātmya"
+},
+{
+"id": "cv1-0105",
+"rank": 105,
+"zh": "法无我",
+"en": "selflessness of phenomena",
+"alt": [
+"phenomenal selflessness"
+],
+"say": "SELF·lis·nis uv fuh·NOM·uh·nuh",
+"ipa": "/ˈsɛlfləsnəs əv fəˈnɑmənə/",
+"tts": true,
+"note": "一切法也没有实有自性。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "dharmanairātmya"
+},
+{
+"id": "cv1-0106",
+"rank": 106,
+"zh": "我执",
+"en": "self-grasping",
+"alt": [
+"ego-clinging",
+"clinging to a self"
+],
+"say": "SELF·GRAS·ping",
+"ipa": "/ˌsɛlfˈɡræspɪŋ/",
+"tts": true,
+"note": "执着有一个实在的「我」，轮回之根。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "བདག་ཏུ་འཛིན་པ།",
+"skt": "ātmagrāha"
+},
+{
+"id": "cv1-0107",
+"rank": 107,
+"zh": "执著",
+"en": "clinging",
+"alt": [
+"attachment",
+"grasping",
+"fixation"
+],
+"say": "KLING·ing",
+"ipa": "/ˈklɪŋɪŋ/",
+"tts": true,
+"note": "把事物抓得很紧、当作实有。",
+"ex": "And habitual grasping to extreme views is uprooted,",
+"exzh": "根除边见执著法",
+"src": "A Prayer of Aspiration for the Flourishing and Spread of the Ancient Translation Tradition entitled / ࢃ䈇ᮏ法ުⴑ愿文",
+"bo": "མངོན་པར་ཞེན་པ།",
+"skt": "grāha"
+},
+{
+"id": "cv1-0108",
+"rank": 108,
+"zh": "缘起",
+"en": "dependent origination",
+"alt": [
+"interdependence",
+"dependent arising"
+],
+"say": "dih·PEN·dunt uh·rij·ih·NAY·shun",
+"ipa": "/dɪˈpɛndənt əˌrɪdʒəˈneɪʃən/",
+"tts": true,
+"note": "一切法依因缘和合而生起。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རྟེན་ཅིང་འབྲེལ་པར་འབྱུང་བ།",
+"skt": "pratītyasamutpāda"
+},
+{
+"id": "cv1-0109",
+"rank": 109,
+"zh": "因缘",
+"en": "causes and conditions",
+"alt": [
+"cause and condition"
+],
+"say": "KAW·ziz and kun·DISH·unz",
+"ipa": "/ˈkɔzɪz ənd kənˈdɪʃənz/",
+"tts": true,
+"note": "主因与助缘，万法生起的条件。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "hetupratyaya"
+},
+{
+"id": "cv1-0110",
+"rank": 110,
+"zh": "二谛",
+"en": "two truths",
+"alt": [
+"two levels of truth"
+],
+"say": "TOO TROOTHS",
+"ipa": "/tu truθs/",
+"tts": true,
+"note": "世俗谛与胜义谛。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "བདེན་པ་གཉིས།",
+"skt": "satyadvaya"
+},
+{
+"id": "cv1-0111",
+"rank": 111,
+"zh": "世俗谛",
+"en": "relative truth",
+"alt": [
+"conventional truth"
+],
+"say": "REL·uh·tiv TROOTH",
+"ipa": "/ˈrɛlətɪv truθ/",
+"tts": true,
+"note": "显现层面的真实，因果不虚。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཀུན་རྫོབ་ཀྱི་བདེན་པ།",
+"skt": "saṃvṛtisatya"
+},
+{
+"id": "cv1-0112",
+"rank": 112,
+"zh": "胜义谛",
+"en": "ultimate truth",
+"alt": [
+"absolute truth"
+],
+"say": "UL·tih·mit TROOTH",
+"ipa": "/ˈʌltɪmət truθ/",
+"tts": true,
+"note": "实相层面：一切法本性空。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "དོན་དམ་པའི་བདེན་པ།",
+"skt": "paramārthasatya"
+},
+{
+"id": "cv1-0113",
+"rank": 113,
+"zh": "实相",
+"en": "true nature",
+"alt": [
+"reality",
+"the way things are"
+],
+"say": "TROO NAY·cher",
+"ipa": "/tru ˈneɪtʃɚ/",
+"tts": true,
+"note": "事物本来的样子，超越概念。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཆོས་ཉིད།",
+"skt": "dharmatā"
+},
+{
+"id": "cv1-0114",
+"rank": 114,
+"zh": "法性",
+"en": "dharmatā",
+"alt": [
+"true nature",
+"nature of phenomena",
+"reality"
+],
+"say": "DAR·muh·tah",
+"ipa": "/ˈdɑrmətɑ/",
+"tts": false,
+"note": "诸法本具的真实体性。",
+"ex": "Through the power of realizing the nature of reality,",
+"exzh": "以证法性力",
+"src": "Freedom from All Adversity A Sur Offering to Harmful Influences, Obstacle-Makers and Elemental Spirits / ❜✕仪轨",
+"bo": "ཆོས་ཉིད།",
+"skt": "dharmatā"
+},
+{
+"id": "cv1-0115",
+"rank": 115,
+"zh": "法界",
+"en": "dharmadhātu",
+"alt": [
+"realm of phenomena",
+"expanse of reality"
+],
+"say": "dar·muh·DAH·too",
+"ipa": "/ˌdɑrməˈdɑtu/",
+"tts": false,
+"note": "一切法的本性所在的无边法界。",
+"ex": "And the power of the dharmadhātu,",
+"exzh": "及与法界威神力",
+"src": "Freedom from All Adversity A Sur Offering to Harmful Influences, Obstacle-Makers and Elemental Spirits / ❜✕仪轨",
+"bo": "ཆོས་ཀྱི་དབྱིངས།",
+"skt": "dharmadhātu"
+},
+{
+"id": "cv1-0116",
+"rank": 116,
+"zh": "自性",
+"en": "inherent nature",
+"alt": [
+"intrinsic nature",
+"own-being"
+],
+"say": "in·HEER·unt NAY·cher",
+"ipa": "/ɪnˈhɪrənt ˈneɪtʃɚ/",
+"tts": true,
+"note": "独立自成的本质，中观说其本无。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རང་བཞིན།",
+"skt": "svabhāva"
+},
+{
+"id": "cv1-0117",
+"rank": 117,
+"zh": "显现",
+"en": "appearance",
+"alt": [
+"appearances",
+"perception"
+],
+"say": "uh·PEER·uns",
+"ipa": "/əˈpɪrəns/",
+"tts": true,
+"note": "心前现起的一切景象。",
+"ex": "And their opposites too, labelled ‘pure appearance’,",
+"exzh": "与彼相反清净之显现",
+"src": "The Self-Radiance of Indestructible Awareness and Emptiness : An Aspiration towards the Meaning of / 文殊ཝ഼┗愿文",
+"bo": "སྣང་བ།",
+"skt": "pratibhāsa"
+},
+{
+"id": "cv1-0118",
+"rank": 118,
+"zh": "现空无别",
+"en": "appearance and emptiness inseparable",
+"alt": [
+"union of appearance and emptiness"
+],
+"say": "uh·PEER·uns and EMP·tee·nis in·SEP·er·uh·bul",
+"ipa": "/əˈpɪrəns ənd ˈɛmptinəs ɪnˈsɛpɚəbəl/",
+"tts": true,
+"note": "显现即空、空即显现，二者不分。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0119",
+"rank": 119,
+"zh": "无二",
+"en": "non-duality",
+"alt": [
+"nondual",
+"non-dual"
+],
+"say": "non·doo·AL·ih·tee",
+"ipa": "/ˌnɑnduˈælɪti/",
+"tts": true,
+"note": "超越能取所取、主客二元对立。",
+"ex": "Throughout the ten directions and four times, and keep to the way of non-duality —",
+"exzh": "智慧之身无二圣尊相",
+"src": "The Self-Radiance of Indestructible Awareness and Emptiness : An Aspiration towards the Meaning of / 文殊ཝ഼┗愿文",
+"bo": "གཉིས་སུ་མེད་པ།",
+"skt": "advaya"
+},
+{
+"id": "cv1-0120",
+"rank": 120,
+"zh": "二取",
+"en": "dualistic grasping",
+"alt": [
+"subject-object duality",
+"grasper and grasped"
+],
+"say": "doo·uh·LIS·tik GRAS·ping",
+"ipa": "/ˌduəˈlɪstɪk ˈɡræspɪŋ/",
+"tts": true,
+"note": "把心与境分成能取、所取而执着。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "grāhyagrāhaka"
+},
+{
+"id": "cv1-0121",
+"rank": 121,
+"zh": "戏论",
+"en": "conceptual elaboration",
+"alt": [
+"elaborations",
+"mental fabrication"
+],
+"say": "kun·SEP·choo·ul ih·lab·uh·RAY·shun",
+"ipa": "/kənˈsɛptʃuəl ɪˌlæbəˈreɪʃən/",
+"tts": true,
+"note": "概念的造作与执着。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སྤྲོས་པ།",
+"skt": "prapañca"
+},
+{
+"id": "cv1-0122",
+"rank": 122,
+"zh": "离戏",
+"en": "beyond conceptual elaboration",
+"alt": [
+"free from elaboration",
+"simplicity"
+],
+"say": "bee·YOND kun·SEP·choo·ul ih·lab·uh·RAY·shun",
+"ipa": "/biˈjɑnd kənˈsɛptʃuəl ɪˌlæbəˈreɪʃən/",
+"tts": true,
+"note": "超离一切概念造作的境界。",
+"ex": "“Profound, peace, natural simplicity, clear light, uncompounded”,",
+"exzh": "深寂离戏明无为",
+"src": "A Prayer of Aspiration for the Flourishing and Spread of the Ancient Translation Tradition entitled / ࢃ䈇ᮏ法ުⴑ愿文",
+"bo": "",
+"skt": "niṣprapañca"
+},
+{
+"id": "cv1-0123",
+"rank": 123,
+"zh": "本觉",
+"en": "rigpa",
+"alt": [
+"intrinsic awareness",
+"pure awareness"
+],
+"say": "RIG·pah",
+"ipa": "/ˈrɪɡpə/",
+"tts": false,
+"note": "心本具的明觉，大圆满之核心。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "vidyā"
+},
+{
+"id": "cv1-0124",
+"rank": 124,
+"zh": "光明",
+"en": "clear light",
+"alt": [
+"luminosity",
+"luminous clarity"
+],
+"say": "KLEER LYT",
+"ipa": "/klɪr laɪt/",
+"tts": true,
+"note": "心的本性光明清净。",
+"ex": "Accept this smoke offering of clear light and fragrant incense!",
+"exzh": "享受光明熏香供",
+"src": "The Prayer and Offering to ‘The Great Lion, Gesar the Jewel’, / Ṳ萨ቊ王ㅿ护法供",
+"bo": "འོད་གསལ་བ།",
+"skt": "prabhāsvara"
+},
+{
+"id": "cv1-0125",
+"rank": 125,
+"zh": "佛性",
+"en": "buddha nature",
+"alt": [
+"buddha-nature"
+],
+"say": "BOO·duh NAY·cher",
+"ipa": "/ˈbudə ˈneɪtʃɚ/",
+"tts": true,
+"note": "一切众生本具成佛的潜能。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "buddhadhātu"
+},
+{
+"id": "cv1-0126",
+"rank": 126,
+"zh": "如来藏",
+"en": "tathāgatagarbha",
+"alt": [
+"buddha nature",
+"sugatagarbha"
+],
+"say": "tuh·tah·guh·tuh·GAR·buh",
+"ipa": "/təˌtɑɡətəˈɡɑrbə/",
+"tts": false,
+"note": "众生本具如来功德的心性。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "དེ་བཞིན་གཤེགས་པའི་སྙིང་པོ།",
+"skt": "tathāgatagarbha"
+},
+{
+"id": "cv1-0127",
+"rank": 127,
+"zh": "四圣谛",
+"en": "Four Noble Truths",
+"alt": [
+"four truths"
+],
+"say": "FOR NOH·bul TROOTHS",
+"ipa": "/fɔr ˈnoʊbəl truθs/",
+"tts": true,
+"note": "苦、集、灭、道。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "འཕགས་པའི་བདེན་པ་བཞི།",
+"skt": "catvāry āryasatyāni"
+},
+{
+"id": "cv1-0128",
+"rank": 128,
+"zh": "苦谛",
+"en": "truth of suffering",
+"alt": [
+"the truth of suffering"
+],
+"say": "TROOTH uv SUF·er·ing",
+"ipa": "/truθ əv ˈsʌfɚɪŋ/",
+"tts": true,
+"note": "知道轮回的本质是苦。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "duḥkhasatya"
+},
+{
+"id": "cv1-0129",
+"rank": 129,
+"zh": "集谛",
+"en": "truth of the origin of suffering",
+"alt": [
+"truth of origin"
+],
+"say": "TROOTH uv thuh OR·ih·jin uv SUF·er·ing",
+"ipa": "/truθ əv ðə ˈɔrɪdʒɪn əv ˈsʌfɚɪŋ/",
+"tts": true,
+"note": "苦的因：业与烦恼。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "samudayasatya"
+},
+{
+"id": "cv1-0130",
+"rank": 130,
+"zh": "灭谛",
+"en": "truth of cessation",
+"alt": [
+"cessation"
+],
+"say": "TROOTH uv seh·SAY·shun",
+"ipa": "/truθ əv sɛˈseɪʃən/",
+"tts": true,
+"note": "苦的止息：涅槃。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "འགོག་པ། | འགོག་པའི་ཆོས།",
+"skt": "nirodhasatya"
+},
+{
+"id": "cv1-0131",
+"rank": 131,
+"zh": "道谛",
+"en": "truth of the path",
+"alt": [
+"the path"
+],
+"say": "TROOTH uv thuh PATH",
+"ipa": "/truθ əv ðə pæθ/",
+"tts": true,
+"note": "通往止息的修行之道。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "mārgasatya"
+},
+{
+"id": "cv1-0132",
+"rank": 132,
+"zh": "八正道",
+"en": "Noble Eightfold Path",
+"alt": [
+"eightfold path"
+],
+"say": "NOH·bul AYT·fohld PATH",
+"ipa": "/ˈnoʊbəl ˈeɪtfoʊld pæθ/",
+"tts": true,
+"note": "正见、正思维、正语、正业、正命、正精进、正念、正定。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "འཕགས་པའི་ལམ་ཡན་ལག་བརྒྱད།",
+"skt": "āryāṣṭāṅgamārga"
+},
+{
+"id": "cv1-0133",
+"rank": 133,
+"zh": "十二缘起",
+"en": "twelve links of dependent origination",
+"alt": [
+"twelve links",
+"twelve nidānas"
+],
+"say": "TWELV LINKS uv dih·PEN·dunt uh·rij·ih·NAY·shun",
+"ipa": "/twɛlv lɪŋks əv dɪˈpɛndənt əˌrɪdʒəˈneɪʃən/",
+"tts": true,
+"note": "从无明到老死的轮回十二环节。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རྟེན་ཅིང་འབྲེལ་བར་འབྱུང་བའི་ཡན་ལག་བཅུ་གཉིས།",
+"skt": "dvādaśāṅgapratītyasamutpāda"
+},
+{
+"id": "cv1-0134",
+"rank": 134,
+"zh": "四法印",
+"en": "four seals",
+"alt": [
+"four seals of the Dharma"
+],
+"say": "FOR SEELZ",
+"ipa": "/fɔr silz/",
+"tts": true,
+"note": "诸行无常、有漏皆苦、诸法无我、涅槃寂静。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཕྱག་རྒྱ་བཞི།",
+"skt": "caturmudrā"
+},
+{
+"id": "cv1-0135",
+"rank": 135,
+"zh": "五蕴",
+"en": "five aggregates",
+"alt": [
+"five skandhas"
+],
+"say": "FYV AG·ruh·guts",
+"ipa": "/faɪv ˈæɡrəɡəts/",
+"tts": true,
+"note": "色、受、想、行、识，众生执为「我」的五类。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཕུང་པོ་ལྔ།",
+"skt": "pañcaskandha"
+},
+{
+"id": "cv1-0136",
+"rank": 136,
+"zh": "色",
+"en": "form",
+"alt": [
+"matter",
+"forms"
+],
+"say": "FORM",
+"ipa": "/fɔrm/",
+"tts": true,
+"note": "五蕴之一，物质性的事物。",
+"ex": "Even so, let your form body continue always to appear.",
+"exzh": "恒时显现幻化之色身",
+"src": "The Treasury of Blessings: A Practice of Buddha Śākyamuni / 释迦佛修法仪轨",
+"bo": "གཟུགས།",
+"skt": "rūpa"
+},
+{
+"id": "cv1-0137",
+"rank": 137,
+"zh": "受",
+"en": "feeling",
+"alt": [
+"sensation"
+],
+"say": "FEE·ling",
+"ipa": "/ˈfilɪŋ/",
+"tts": true,
+"note": "苦、乐、不苦不乐的感受。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཚོར་བ།",
+"skt": "vedanā"
+},
+{
+"id": "cv1-0138",
+"rank": 138,
+"zh": "想",
+"en": "perception",
+"alt": [
+"discernment"
+],
+"say": "per·SEP·shun",
+"ipa": "/pɚˈsɛpʃən/",
+"tts": true,
+"note": "对境取相、命名。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "འདུ་ཤེས།",
+"skt": "saṃjñā"
+},
+{
+"id": "cv1-0139",
+"rank": 139,
+"zh": "行",
+"en": "formations",
+"alt": [
+"mental formations",
+"compositional factors"
+],
+"say": "for·MAY·shunz",
+"ipa": "/fɔrˈmeɪʃənz/",
+"tts": true,
+"note": "除受想外的心理活动及造作。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "འདུ་བྱེད།",
+"skt": "saṃskāra"
+},
+{
+"id": "cv1-0140",
+"rank": 140,
+"zh": "识",
+"en": "consciousness",
+"alt": [
+"awareness"
+],
+"say": "KON·shus·nis",
+"ipa": "/ˈkɑnʃəsnəs/",
+"tts": true,
+"note": "了别对境的心。",
+"ex": "Awareness clearly appears as a red syllable Hrīḥ.",
+"exzh": "明观识红舍ཧྲཱིཿིཿ",
+"src": "Transference: Enlightenment Without Meditation from The Heart-Essence / 嗏䫜ᗹ儉䎻度法",
+"bo": "རྣམ་པར་ཤེས་པ།",
+"skt": "vijñāna"
+},
+{
+"id": "cv1-0141",
+"rank": 141,
+"zh": "六根",
+"en": "six sense faculties",
+"alt": [
+"six senses",
+"six sense organs"
+],
+"say": "SIKS SENS FAK·ul·teez",
+"ipa": "/sɪks sɛns ˈfækəltiz/",
+"tts": true,
+"note": "眼、耳、鼻、舌、身、意。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "དབང་པོ་དྲུག",
+"skt": "ṣaḍindriya"
+},
+{
+"id": "cv1-0142",
+"rank": 142,
+"zh": "烦恼",
+"en": "afflictions",
+"alt": [
+"disturbing emotions",
+"kleśas",
+"afflictive emotions"
+],
+"say": "uh·FLIK·shunz",
+"ipa": "/əˈflɪkʃənz/",
+"tts": true,
+"note": "扰乱身心、造业的心态。",
+"ex": "May suffering and mental afflictions be pacified.",
+"exzh": "寂灭痛苦与烦恼",
+"src": "Freedom from All Adversity A Sur Offering to Harmful Influences, Obstacle-Makers and Elemental Spirits / ❜✕仪轨",
+"bo": "ཉོན་མོངས།",
+"skt": "kleśa"
+},
+{
+"id": "cv1-0143",
+"rank": 143,
+"zh": "三毒",
+"en": "three poisons",
+"alt": [
+"three poisons"
+],
+"say": "THREE POY·zunz",
+"ipa": "/θri ˈpɔɪzənz/",
+"tts": true,
+"note": "贪、嗔、痴。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "དུག་གསུམ།",
+"skt": "triviṣa"
+},
+{
+"id": "cv1-0144",
+"rank": 144,
+"zh": "贪",
+"en": "attachment",
+"alt": [
+"desire",
+"craving"
+],
+"say": "uh·TACH·munt",
+"ipa": "/əˈtætʃmənt/",
+"tts": true,
+"note": "对可爱之境的贪执。",
+"ex": "Having savoured without attachment",
+"exzh": "愿无贪执而受用",
+"src": "Freedom from All Adversity A Sur Offering to Harmful Influences, Obstacle-Makers and Elemental Spirits / ❜✕仪轨",
+"bo": "འདོད་ཆགས།",
+"skt": "rāga"
+},
+{
+"id": "cv1-0145",
+"rank": 145,
+"zh": "嗔",
+"en": "anger",
+"alt": [
+"aversion",
+"hatred"
+],
+"say": "ANG·ger",
+"ipa": "/ˈæŋɡɚ/",
+"tts": true,
+"note": "对不喜之境的厌恨。",
+"ex": "While driven by desire, hatred and ignorance,",
+"exzh": "皆由无始贪嗔痴",
+"src": "gyagar ké du arya bhadratsarya pranidhana radza In the language of India: Ārya-Bhadracaryā-Praṇidhāna-Rāja / 普贤七支供",
+"bo": "ཁྲོ་བ།",
+"skt": "dveṣa"
+},
+{
+"id": "cv1-0146",
+"rank": 146,
+"zh": "痴",
+"en": "ignorance",
+"alt": [
+"delusion",
+"bewilderment"
+],
+"say": "IG·ner·uns",
+"ipa": "/ˈɪɡnɚəns/",
+"tts": true,
+"note": "不明实相的愚昧。 区分：「痴」是三毒、烦恼之一的说法；「无明」是轮回的根本、十二缘起第一支。",
+"ex": "While driven by desire, hatred and ignorance,",
+"exzh": "皆由无始贪嗔痴",
+"src": "gyagar ké du arya bhadratsarya pranidhana radza In the language of India: Ārya-Bhadracaryā-Praṇidhāna-Rāja / 普贤七支供",
+"bo": "གཏི་མུག",
+"skt": "moha"
+},
+{
+"id": "cv1-0147",
+"rank": 147,
+"zh": "无明",
+"en": "ignorance",
+"alt": [
+"unawareness",
+"delusion"
+],
+"say": "IG·ner·uns",
+"ipa": "/ˈɪɡnɚəns/",
+"tts": true,
+"note": "不了知实相，轮回之根本。 区分：「无明」是轮回根本、十二缘起第一支；作为三毒、烦恼之一时多说「痴」。",
+"ex": "enshrouded by the thick darkness of ignorance and tormented by suffering,",
+"exzh": "尊Ra玛热 门腾德尔吉热沃 无明暗蔽 苦逼有情众",
+"src": "The Praise to Mañjuśrī: Glorious Wisdom’s Excellent Qualities / 文殊礼赞",
+"bo": "མ་རིག་པ།",
+"skt": "avidyā"
+},
+{
+"id": "cv1-0148",
+"rank": 148,
+"zh": "慢",
+"en": "pride",
+"alt": [
+"arrogance"
+],
+"say": "PRYD",
+"ipa": "/praɪd/",
+"tts": true,
+"note": "自以为高于他人。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ང་རྒྱལ།",
+"skt": "māna"
+},
+{
+"id": "cv1-0149",
+"rank": 149,
+"zh": "嫉妒",
+"en": "jealousy",
+"alt": [
+"envy"
+],
+"say": "JEL·uh·see",
+"ipa": "/ˈdʒɛləsi/",
+"tts": true,
+"note": "见他人好而不悦。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཕྲག་དོག",
+"skt": "īrṣyā"
+},
+{
+"id": "cv1-0150",
+"rank": 150,
+"zh": "五毒",
+"en": "five poisons",
+"alt": [
+"five afflictions"
+],
+"say": "FYV POY·zunz",
+"ipa": "/faɪv ˈpɔɪzənz/",
+"tts": true,
+"note": "贪、嗔、痴、慢、嫉。",
+"ex": "And the great redness of the liberated five poisons,",
+"exzh": "降伏五毒之血肉",
+"src": "The Prayer and Offering to Ekajaṭī / п护法供",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0151",
+"rank": 151,
+"zh": "障碍",
+"en": "obstacles",
+"alt": [
+"hindrances",
+"obstructions"
+],
+"say": "OB·stuh·kulz",
+"ipa": "/ˈɑbstəkəlz/",
+"tts": true,
+"note": "修行与生活中出现的阻难。",
+"ex": "Grant us — without impediment or obstacles arising —",
+"exzh": "违缘障碍悉不生",
+"src": "The Prayer to Guru Rinpoche / 祈祷ф咒䈣",
+"bo": "སྒྲིབ་པ།",
+"skt": "nīvaraṇa"
+},
+{
+"id": "cv1-0152",
+"rank": 152,
+"zh": "二障",
+"en": "two obscurations",
+"alt": [
+"two veils"
+],
+"say": "TOO ob·skyoo·RAY·shunz",
+"ipa": "/tu ˌɑbskjʊˈreɪʃənz/",
+"tts": true,
+"note": "烦恼障与所知障。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "āvaraṇadvaya"
+},
+{
+"id": "cv1-0153",
+"rank": 153,
+"zh": "烦恼障",
+"en": "afflictive obscurations",
+"alt": [
+"obscurations of afflictions"
+],
+"say": "uh·FLIK·tiv ob·skyoo·RAY·shunz",
+"ipa": "/əˈflɪktɪv ˌɑbskjʊˈreɪʃənz/",
+"tts": true,
+"note": "障碍解脱的烦恼。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "kleśāvaraṇa"
+},
+{
+"id": "cv1-0154",
+"rank": 154,
+"zh": "所知障",
+"en": "cognitive obscurations",
+"alt": [
+"obscurations to knowledge"
+],
+"say": "KOG·nih·tiv ob·skyoo·RAY·shunz",
+"ipa": "/ˈkɑɡnɪtɪv ˌɑbskjʊˈreɪʃənz/",
+"tts": true,
+"note": "障碍一切智的微细二取习气。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "jñeyāvaraṇa"
+},
+{
+"id": "cv1-0155",
+"rank": 155,
+"zh": "习气",
+"en": "habitual tendencies",
+"alt": [
+"habitual patterns",
+"imprints"
+],
+"say": "huh·BICH·oo·ul TEN·dun·seez",
+"ipa": "/həˈbɪtʃuəl ˈtɛndənsiz/",
+"tts": true,
+"note": "过去行为留在心中的惯性。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "བག་ཆགས།",
+"skt": "vāsanā"
+},
+{
+"id": "cv1-0156",
+"rank": 156,
+"zh": "轮回",
+"en": "saṃsāra",
+"alt": [
+"samsara",
+"cyclic existence"
+],
+"say": "sum·SAH·ruh",
+"ipa": "/səmˈsɑrə/",
+"tts": false,
+"note": "因业与烦恼在六道中不断生死流转。",
+"ex": "When making the separation of samsara and nirvana,",
+"exzh": "区分轮回涅槃时",
+"src": "The Prayer and Offering to Ekajaṭī / п护法供",
+"bo": "འཁོར་བ།",
+"skt": "saṃsāra"
+},
+{
+"id": "cv1-0157",
+"rank": 157,
+"zh": "涅槃",
+"en": "nirvāṇa",
+"alt": [
+"nirvana",
+"beyond suffering"
+],
+"say": "neer·VAH·nuh",
+"ipa": "/nɪrˈvɑnə/",
+"tts": false,
+"note": "烦恼与痛苦彻底止息的寂灭。",
+"ex": "Whose domain is the peace of nirvāṇa.",
+"exzh": "寂灭涅槃行境性",
+"src": "The Praise to Tārā / 二十一度母赞",
+"bo": "མྱ་ངན་ལས་འདས་པ།",
+"skt": "nirvāṇa"
+},
+{
+"id": "cv1-0158",
+"rank": 158,
+"zh": "解脱",
+"en": "liberation",
+"alt": [
+"freedom",
+"emancipation"
+],
+"say": "lib·uh·RAY·shun",
+"ipa": "/ˌlɪbəˈreɪʃən/",
+"tts": true,
+"note": "从轮回束缚中出离。",
+"ex": "Liberation from saṃsāra and nirvāṇa, the two extremes.",
+"exzh": "赐予解脱吉祥之大乐",
+"src": "The Treasury of Blessings: A Practice of Buddha Śākyamuni / 释迦佛修法仪轨",
+"bo": "རྣམ་པར་ཐར་པ།",
+"skt": "mokṣa"
+},
+{
+"id": "cv1-0159",
+"rank": 159,
+"zh": "六道",
+"en": "six realms",
+"alt": [
+"six classes of beings",
+"six realms of existence"
+],
+"say": "SIKS RELMZ",
+"ipa": "/sɪks rɛlmz/",
+"tts": true,
+"note": "天、阿修罗、人、畜生、饿鬼、地狱。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "འགྲོ་བ་དྲུག",
+"skt": "ṣaḍgati"
+},
+{
+"id": "cv1-0160",
+"rank": 160,
+"zh": "天人",
+"en": "gods",
+"alt": [
+"god realm",
+"devas"
+],
+"say": "GODZ",
+"ipa": "/ɡɑdz/",
+"tts": true,
+"note": "享乐长寿却仍在轮回的天道众生。",
+"ex": "Humans and gods pay homage,",
+"exzh": "一切天人与非天",
+"src": "The Praise to Tārā / ਚ萨䠂修法",
+"bo": "ལྷ།",
+"skt": "deva"
+},
+{
+"id": "cv1-0161",
+"rank": 161,
+"zh": "阿修罗",
+"en": "demigods",
+"alt": [
+"asuras",
+"jealous gods"
+],
+"say": "DEM·ee·godz",
+"ipa": "/ˈdɛmiˌɡɑdz/",
+"tts": true,
+"note": "好斗嫉妒的非天道众生。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "asura"
+},
+{
+"id": "cv1-0162",
+"rank": 162,
+"zh": "人道",
+"en": "human realm",
+"alt": [
+"humans"
+],
+"say": "HYOO·mun RELM",
+"ipa": "/ˈhjumən rɛlm/",
+"tts": true,
+"note": "最适合修行的一道。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "manuṣya"
+},
+{
+"id": "cv1-0163",
+"rank": 163,
+"zh": "畜生",
+"en": "animals",
+"alt": [
+"animal realm"
+],
+"say": "AN·ih·mulz",
+"ipa": "/ˈænɪməlz/",
+"tts": true,
+"note": "受愚痴与互相残害之苦。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "དུད་འགྲོ།",
+"skt": "tiryak"
+},
+{
+"id": "cv1-0164",
+"rank": 164,
+"zh": "饿鬼",
+"en": "preta",
+"alt": [
+"hungry ghost"
+],
+"say": "PRAY·tuh",
+"ipa": "/ˈpreɪtə/",
+"tts": false,
+"note": "受饥渴之苦的众生。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཡི་དགས།",
+"skt": "preta"
+},
+{
+"id": "cv1-0165",
+"rank": 165,
+"zh": "地狱",
+"en": "hell",
+"alt": [
+"hell realms"
+],
+"say": "HEL",
+"ipa": "/hɛl/",
+"tts": true,
+"note": "受极苦的众生，因嗔恨等重业感得。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སེམས་ཅན་དམྱལ་བ།",
+"skt": "naraka"
+},
+{
+"id": "cv1-0166",
+"rank": 166,
+"zh": "三恶趣",
+"en": "lower realms",
+"alt": [
+"three lower realms",
+"unfortunate states"
+],
+"say": "LOH·er RELMZ",
+"ipa": "/ˈloʊɚ rɛlmz/",
+"tts": true,
+"note": "地狱、饿鬼、畜生。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ངན་འགྲོ།",
+"skt": "durgati"
+},
+{
+"id": "cv1-0167",
+"rank": 167,
+"zh": "善趣",
+"en": "higher realms",
+"alt": [
+"higher states of rebirth"
+],
+"say": "HY·er RELMZ",
+"ipa": "/ˈhaɪɚ rɛlmz/",
+"tts": true,
+"note": "人、天、阿修罗。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "མཐོ་རིས།",
+"skt": "sugati"
+},
+{
+"id": "cv1-0168",
+"rank": 168,
+"zh": "投生",
+"en": "rebirth",
+"alt": [
+"to be reborn"
+],
+"say": "ree·BURTH",
+"ipa": "/riˈbɝθ/",
+"tts": true,
+"note": "死后随业力受生于某一道。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སྐྱེ་བ་ལེན་པ།",
+"skt": ""
+},
+{
+"id": "cv1-0169",
+"rank": 169,
+"zh": "中阴",
+"en": "bardo",
+"alt": [
+"intermediate state"
+],
+"say": "BAR·doh",
+"ipa": "/ˈbɑrdoʊ/",
+"tts": false,
+"note": "死亡与再生之间的过渡阶段。",
+"ex": "Gandharvas and beings of the intermediate state,",
+"exzh": "寻香中阴之众生",
+"src": "Freedom from All Adversity A Sur Offering to Harmful Influences, Obstacle-Makers and Elemental Spirits / ❜✕仪轨",
+"bo": "བར་དོ།",
+"skt": "antarābhava"
+},
+{
+"id": "cv1-0170",
+"rank": 170,
+"zh": "临终",
+"en": "time of death",
+"alt": [
+"dying",
+"moment of death"
+],
+"say": "TYM uv DETH",
+"ipa": "/taɪm əv dɛθ/",
+"tts": true,
+"note": "死亡来临之时，修行的关键时刻。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0171",
+"rank": 171,
+"zh": "颇瓦",
+"en": "phowa",
+"alt": [
+"transference of consciousness"
+],
+"say": "POH·wah",
+"ipa": "/ˈpoʊwɑ/",
+"tts": false,
+"note": "临终把神识迁往净土的修法。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "འཕོ་བ།",
+"skt": "saṃkrānti"
+},
+{
+"id": "cv1-0172",
+"rank": 172,
+"zh": "净土",
+"en": "pure land",
+"alt": [
+"buddha field",
+"pure realm"
+],
+"say": "PYOOR LAND",
+"ipa": "/pjʊr lænd/",
+"tts": true,
+"note": "佛的愿力所成、利于修行的清净刹土。",
+"ex": "May I miraculously take birth in that pure realm of Sukhāvatī,",
+"exzh": "化生极乐净土中",
+"src": "Sukhāvatī Aspiration / ⮛ᶷ҆愿文",
+"bo": "སངས་རྒྱས་ཀྱི་ཞིང་།",
+"skt": "buddhakṣetra"
+},
+{
+"id": "cv1-0173",
+"rank": 173,
+"zh": "极乐世界",
+"en": "Sukhāvatī",
+"alt": [
+"Blissful Realm",
+"Land of Bliss",
+"Dewachen"
+],
+"say": "soo·KAH·vuh·tee",
+"ipa": "/suˈkɑvəti/",
+"tts": false,
+"note": "阿弥陀佛的净土。",
+"ex": "Within the western pure land of Sukhāvatī,",
+"exzh": "极乐世界佛尊前",
+"src": "Sukhāvatī Aspiration / ⮛ᶷ҆愿文",
+"bo": "བདེ་བ་ཅན།",
+"skt": "sukhāvatī"
+},
+{
+"id": "cv1-0174",
+"rank": 174,
+"zh": "往生",
+"en": "rebirth in the pure land",
+"alt": [
+"to be reborn in Sukhāvatī"
+],
+"say": "ree·BURTH in thuh PYOOR LAND",
+"ipa": "/riˈbɝθ ɪn ðə pjʊr lænd/",
+"tts": true,
+"note": "临终依佛愿力生到净土。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0175",
+"rank": 175,
+"zh": "六度",
+"en": "six perfections",
+"alt": [
+"six pāramitās",
+"six transcendent perfections"
+],
+"say": "SIKS per·FEK·shunz",
+"ipa": "/sɪks pɚˈfɛkʃənz/",
+"tts": true,
+"note": "布施、持戒、安忍、精进、禅定、智慧。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཕ་རོལ་ཏུ་ཕྱིན་པ་དྲུག",
+"skt": "ṣaṭpāramitā"
+},
+{
+"id": "cv1-0176",
+"rank": 176,
+"zh": "波罗蜜多",
+"en": "perfection",
+"alt": [
+"pāramitā",
+"transcendent perfection"
+],
+"say": "per·FEK·shun",
+"ipa": "/pɚˈfɛkʃən/",
+"tts": true,
+"note": "「到彼岸」，以智慧摄持的圆满修行。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཕ་རོལ་ཏུ་ཕྱིན་པ།",
+"skt": "pāramitā"
+},
+{
+"id": "cv1-0177",
+"rank": 177,
+"zh": "布施",
+"en": "generosity",
+"alt": [
+"giving",
+"dāna"
+],
+"say": "jen·uh·ROS·ih·tee",
+"ipa": "/ˌdʒɛnəˈrɑsɪti/",
+"tts": true,
+"note": "以财物、佛法、无畏施予他人。",
+"ex": "You embody generosity, diligence, endurance,",
+"exzh": "布施精进苦行静",
+"src": "The Praise to Tārā / 二十一度母赞",
+"bo": "སྦྱིན་པ།",
+"skt": "dāna"
+},
+{
+"id": "cv1-0178",
+"rank": 178,
+"zh": "持戒",
+"en": "ethical discipline",
+"alt": [
+"discipline",
+"moral conduct",
+"keeping precepts"
+],
+"say": "ETH·ih·kul DIS·uh·plin",
+"ipa": "/ˈɛθɪkəl ˈdɪsəplɪn/",
+"tts": true,
+"note": "守护身口意，不伤害他人。 区分：「持戒」是守持戒律这一修行（六度之一）；「戒」是戒律、誓戒本身。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཚུལ་ཁྲིམས།",
+"skt": "śīla"
+},
+{
+"id": "cv1-0179",
+"rank": 179,
+"zh": "戒",
+"en": "ethical discipline",
+"alt": [
+"discipline",
+"moral conduct",
+"precepts",
+"śīla"
+],
+"say": "ETH·ih·kul DIS·uh·plin",
+"ipa": "/ˈɛθɪkəl ˈdɪsəplɪn/",
+"tts": true,
+"note": "约束身口意的规范与誓戒。 区分：「戒」是戒律、誓戒本身（复数常说 precepts / vows）；守持它的修行叫「持戒」。",
+"ex": "And my moral conduct be taintless and pure,",
+"exzh": "常得出家修净戒",
+"src": "The King of Aspiration Prayers: Samantabhadra’s “Aspiration to Good Actions” / 普贤行愿品",
+"bo": "ཚུལ་ཁྲིམས།",
+"skt": "śīla"
+},
+{
+"id": "cv1-0180",
+"rank": 180,
+"zh": "戒律",
+"en": "precepts",
+"alt": [
+"vows",
+"vinaya rules"
+],
+"say": "PREE·septs",
+"ipa": "/ˈprisɛpts/",
+"tts": true,
+"note": "佛制定的出家在家学处。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "བསླབ་པའི་གནས།",
+"skt": "vinaya"
+},
+{
+"id": "cv1-0181",
+"rank": 181,
+"zh": "别解脱戒",
+"en": "prātimokṣa vows",
+"alt": [
+"vows of individual liberation"
+],
+"say": "prah·tee·MOHK·shuh VOWZ",
+"ipa": "/ˌprɑtiˈmoʊkʃə vaʊz/",
+"tts": false,
+"note": "为个人解脱而受的戒，如五戒、比丘戒。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སོ་སོར་ཐར་པའི་སྡོམ་པ།",
+"skt": "prātimokṣa"
+},
+{
+"id": "cv1-0182",
+"rank": 182,
+"zh": "菩萨戒",
+"en": "bodhisattva vow",
+"alt": [
+"bodhisattva vows",
+"bodhisattva precepts"
+],
+"say": "boh·dee·SAHT·vuh VOW",
+"ipa": "/ˌboʊdiˈsʌtvə vaʊ/",
+"tts": false,
+"note": "以利他为核心的大乘戒。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "bodhisattvasaṃvara"
+},
+{
+"id": "cv1-0183",
+"rank": 183,
+"zh": "密乘戒",
+"en": "tantric vows",
+"alt": [
+"samaya vows",
+"Vajrayāna vows"
+],
+"say": "TAN·trik VOWZ",
+"ipa": "/ˈtæntrɪk vaʊz/",
+"tts": true,
+"note": "金刚乘行者所受的誓言戒。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "དམ་ཚིག",
+"skt": "samaya"
+},
+{
+"id": "cv1-0184",
+"rank": 184,
+"zh": "五戒",
+"en": "five precepts",
+"alt": [
+"five lay precepts"
+],
+"say": "FYV PREE·septs",
+"ipa": "/faɪv ˈprisɛpts/",
+"tts": true,
+"note": "不杀、不盗、不邪淫、不妄语、不饮酒。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "བསླབ་པ་ལྔ།",
+"skt": "pañcaśīla"
+},
+{
+"id": "cv1-0185",
+"rank": 185,
+"zh": "忍辱",
+"en": "patience",
+"alt": [
+"forbearance",
+"kṣānti"
+],
+"say": "PAY·shuns",
+"ipa": "/ˈpeɪʃəns/",
+"tts": true,
+"note": "面对伤害与困难时内心不起嗔恨。 区分：与「安忍」是同一藏文 bzod pa 的两种中译，意思无别；旧译多用「忍辱」。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "བཟོད་པ།",
+"skt": "kṣānti"
+},
+{
+"id": "cv1-0186",
+"rank": 186,
+"zh": "安忍",
+"en": "patience",
+"alt": [
+"forbearance"
+],
+"say": "PAY·shuns",
+"ipa": "/ˈpeɪʃəns/",
+"tts": true,
+"note": "同「忍辱」，六度之一的现代译法。 区分：与「忍辱」是同一藏文 bzod pa 的两种中译，意思无别。",
+"ex": "Serenity, patience and meditation. (3)",
+"exzh": "安忍禅定行境性",
+"src": "The Praise to Tārā / 二十一度母赞",
+"bo": "བཟོད་པ།",
+"skt": "kṣānti"
+},
+{
+"id": "cv1-0187",
+"rank": 187,
+"zh": "精进",
+"en": "diligence",
+"alt": [
+"joyful effort",
+"perseverance",
+"enthusiasm"
+],
+"say": "DIL·ih·juns",
+"ipa": "/ˈdɪlɪdʒəns/",
+"tts": true,
+"note": "对善法欢喜不倦地努力。",
+"ex": "You embody generosity, diligence, endurance,",
+"exzh": "布施精进苦行静",
+"src": "The Praise to Tārā / 二十一度母赞",
+"bo": "བརྩོན་འགྲུས།",
+"skt": "vīrya"
+},
+{
+"id": "cv1-0188",
+"rank": 188,
+"zh": "禅定",
+"en": "meditative concentration",
+"alt": [
+"concentration",
+"dhyāna",
+"meditation"
+],
+"say": "MED·ih·tay·tiv kon·sun·TRAY·shun",
+"ipa": "/ˈmɛdɪˌteɪtɪv ˌkɑnsənˈtreɪʃən/",
+"tts": true,
+"note": "心专一不乱，六度之一。",
+"ex": "Serenity, patience and meditation. (3)",
+"exzh": "安忍禅定行境性",
+"src": "The Praise to Tārā / 二十一度母赞",
+"bo": "བསམ་གཏན།",
+"skt": "dhyāna"
+},
+{
+"id": "cv1-0189",
+"rank": 189,
+"zh": "智慧",
+"en": "wisdom",
+"alt": [
+"prajñā",
+"insight"
+],
+"say": "WIZ·dum",
+"ipa": "/ˈwɪzdəm/",
+"tts": true,
+"note": "如实了知诸法实相的能力。 区分：「智慧」多对藏文 shes rab（般若，辨别了知）；「智」多对 ye shes（本具无分别的智）。",
+"ex": "Realize oceans of wisdom;",
+"exzh": "能甚深入智慧海",
+"src": "The King of Aspiration Prayers: Samantabhadra’s “Aspiration to Good Actions” / 普贤行愿品",
+"bo": "ཤེས་རབ།",
+"skt": "prajñā"
+},
+{
+"id": "cv1-0190",
+"rank": 190,
+"zh": "般若",
+"en": "prajñā",
+"alt": [
+"wisdom",
+"transcendent wisdom"
+],
+"say": "PRAHJ·nyah",
+"ipa": "/ˈprʌdʒnjɑ/",
+"tts": false,
+"note": "「智慧」的音译，特指证悟空性的智慧。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཤེས་རབ།",
+"skt": "prajñā"
+},
+{
+"id": "cv1-0191",
+"rank": 191,
+"zh": "般若波罗蜜多",
+"en": "perfection of wisdom",
+"alt": [
+"prajñāpāramitā",
+"transcendent wisdom"
+],
+"say": "per·FEK·shun uv WIZ·dum",
+"ipa": "/pɚˈfɛkʃən əv ˈwɪzdəm/",
+"tts": true,
+"note": "证悟空性、到达彼岸的智慧。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཤེས་རབ་ཀྱི་ཕ་རོལ་ཏུ་ཕྱིན་པ།",
+"skt": "prajñāpāramitā"
+},
+{
+"id": "cv1-0192",
+"rank": 192,
+"zh": "心经",
+"en": "Heart Sūtra",
+"alt": [
+"Heart of Transcendent Wisdom",
+"Heart of the Perfection of Wisdom"
+],
+"say": "HART SOO·truh",
+"ipa": "/hɑrt ˈsutrə/",
+"tts": false,
+"note": "《般若波罗蜜多心经》，课诵常念。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "prajñāpāramitāhṛdaya"
+},
+{
+"id": "cv1-0193",
+"rank": 193,
+"zh": "方便",
+"en": "skillful means",
+"alt": [
+"method",
+"means"
+],
+"say": "SKIL·ful MEENZ",
+"ipa": "/ˈskɪlfəl minz/",
+"tts": true,
+"note": "以悲心为主、引导众生的种种善巧。",
+"ex": "The powers of knowledge, skilful means and samādhi,",
+"exzh": "定慧方便威神力",
+"src": "The King of Aspiration Prayers: Samantabhadra’s “Aspiration to Good Actions” / 普贤行愿品",
+"bo": "ཐབས།",
+"skt": "upāya"
+},
+{
+"id": "cv1-0194",
+"rank": 194,
+"zh": "方便与智慧",
+"en": "method and wisdom",
+"alt": [
+"means and wisdom"
+],
+"say": "METH·ud and WIZ·dum",
+"ipa": "/ˈmɛθəd ənd ˈwɪzdəm/",
+"tts": true,
+"note": "悲心善巧与空性智慧，缺一不可。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0195",
+"rank": 195,
+"zh": "智",
+"en": "wisdom",
+"alt": [
+"primordial wisdom",
+"pristine awareness",
+"jñāna"
+],
+"say": "WIZ·dum",
+"ipa": "/ˈwɪzdəm/",
+"tts": true,
+"note": "藏文 yeshe，本具、无分别的智慧。 区分：「智」对 ye shes（本具的智），「智慧」对 shes rab（辨别的慧）；英文都可说 wisdom。",
+"ex": "Realize oceans of wisdom;",
+"exzh": "能甚深入智慧海",
+"src": "The King of Aspiration Prayers: Samantabhadra’s “Aspiration to Good Actions” / 普贤行愿品",
+"bo": "ཡེ་ཤེས།",
+"skt": "jñāna"
+},
+{
+"id": "cv1-0196",
+"rank": 196,
+"zh": "本智",
+"en": "primordial wisdom",
+"alt": [
+"wisdom",
+"pristine awareness",
+"yeshe"
+],
+"say": "pry·MOR·dee·ul WIZ·dum",
+"ipa": "/praɪˈmɔrdiəl ˈwɪzdəm/",
+"tts": true,
+"note": "心本具、非造作的智慧。",
+"ex": "The wisdom body of all of the buddhas,",
+"exzh": "成就诸佛本智身",
+"src": "A Prayer of Aspiration for the Flourishing and Spread of the Ancient Translation Tradition entitled / ࢃ䈇ᮏ法ުⴑ愿文",
+"bo": "ཡེ་ཤེས།",
+"skt": "jñāna"
+},
+{
+"id": "cv1-0197",
+"rank": 197,
+"zh": "信心",
+"en": "faith",
+"alt": [
+"devotion",
+"confidence",
+"trust"
+],
+"say": "FAYTH",
+"ipa": "/feɪθ/",
+"tts": true,
+"note": "对三宝、上师、因果的信任，入道之门。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "དད་པ།",
+"skt": "śraddhā"
+},
+{
+"id": "cv1-0198",
+"rank": 198,
+"zh": "恭敬",
+"en": "devotion",
+"alt": [
+"respect",
+"reverence"
+],
+"say": "dih·VOH·shun",
+"ipa": "/dɪˈvoʊʃən/",
+"tts": true,
+"note": "对上师三宝的尊重心。 区分：「恭敬」偏重尊重、礼敬（respect）；「虔诚心」偏重深切的信心与渴仰。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "gaurava"
+},
+{
+"id": "cv1-0199",
+"rank": 199,
+"zh": "虔诚心",
+"en": "devotion",
+"alt": [
+"fervent devotion"
+],
+"say": "dih·VOH·shun",
+"ipa": "/dɪˈvoʊʃən/",
+"tts": true,
+"note": "对上师三宝深切的信敬，加持的入口。 区分：「虔诚心」是深切的信敬与渴仰（fervent devotion）；「恭敬」偏重尊重、礼敬。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "bhakti"
+},
+{
+"id": "cv1-0200",
+"rank": 200,
+"zh": "不放逸",
+"en": "conscientiousness",
+"alt": [
+"carefulness",
+"heedfulness"
+],
+"say": "kon·shee·EN·shus·nis",
+"ipa": "/ˌkɑnʃiˈɛnʃəsnəs/",
+"tts": true,
+"note": "小心守护心，不随烦恼放纵。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "བག་ཡོད་པ། | བག་ཡོད།",
+"skt": "apramāda"
+},
+{
+"id": "cv1-0201",
+"rank": 201,
+"zh": "惭愧",
+"en": "conscience and shame",
+"alt": [
+"sense of shame",
+"decency"
+],
+"say": "KON·shuns and SHAYM",
+"ipa": "/ˈkɑnʃəns ənd ʃeɪm/",
+"tts": true,
+"note": "对自身过失感到羞愧，不敢作恶。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཁྲེལ་ཡོད་པ།",
+"skt": "hrī-apatrāpya"
+},
+{
+"id": "cv1-0202",
+"rank": 202,
+"zh": "知足",
+"en": "contentment",
+"alt": [
+"satisfaction",
+"few desires"
+],
+"say": "kun·TENT·munt",
+"ipa": "/kənˈtɛntmənt/",
+"tts": true,
+"note": "对已有满足，少欲少求。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཆོག་ཤེས་པ།",
+"skt": "saṃtuṣṭi"
+},
+{
+"id": "cv1-0203",
+"rank": 203,
+"zh": "感恩",
+"en": "gratitude",
+"alt": [
+"kindness",
+"to repay kindness"
+],
+"say": "GRAT·ih·tood",
+"ipa": "/ˈɡrætɪˌtud/",
+"tts": true,
+"note": "忆念众生与上师的恩德而想报答。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "དྲིན་དྲན་པ།",
+"skt": ""
+},
+{
+"id": "cv1-0204",
+"rank": 204,
+"zh": "五道",
+"en": "five paths",
+"alt": [
+"five stages of the path"
+],
+"say": "FYV PATHZ",
+"ipa": "/faɪv pæðz/",
+"tts": true,
+"note": "资粮道、加行道、见道、修道、无学道。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "pañcamārga"
+},
+{
+"id": "cv1-0205",
+"rank": 205,
+"zh": "资粮道",
+"en": "path of accumulation",
+"alt": [
+"path of accumulating"
+],
+"say": "PATH uv uh·kyoo·myuh·LAY·shun",
+"ipa": "/pæθ əv əˌkjumjəˈleɪʃən/",
+"tts": true,
+"note": "发心起修、积累资粮的阶段。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཚོགས་ཀྱི་ལམ།",
+"skt": "saṃbhāramārga"
+},
+{
+"id": "cv1-0206",
+"rank": 206,
+"zh": "加行道",
+"en": "path of joining",
+"alt": [
+"path of application",
+"path of preparation"
+],
+"say": "PATH uv JOY·ning",
+"ipa": "/pæθ əv ˈdʒɔɪnɪŋ/",
+"tts": true,
+"note": "接近见道、加强修行的阶段。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སྦྱོར་ལམ།",
+"skt": "prayogamārga"
+},
+{
+"id": "cv1-0207",
+"rank": 207,
+"zh": "见道",
+"en": "path of seeing",
+"alt": [
+"path of insight"
+],
+"say": "PATH uv SEE·ing",
+"ipa": "/pæθ əv ˈsiɪŋ/",
+"tts": true,
+"note": "初次现证空性，登初地。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "མཐོང་ལམ།",
+"skt": "darśanamārga"
+},
+{
+"id": "cv1-0208",
+"rank": 208,
+"zh": "修道",
+"en": "path of meditation",
+"alt": [
+"path of cultivation"
+],
+"say": "PATH uv med·ih·TAY·shun",
+"ipa": "/pæθ əv ˌmɛdɪˈteɪʃən/",
+"tts": true,
+"note": "反复修习所证，逐地断障。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "བསྒོམ་པའི་ལམ།",
+"skt": "bhāvanāmārga"
+},
+{
+"id": "cv1-0209",
+"rank": 209,
+"zh": "无学道",
+"en": "path of no more learning",
+"alt": [
+"path beyond training"
+],
+"say": "PATH uv NOH MOR LUR·ning",
+"ipa": "/pæθ əv noʊ mɔr ˈlɝnɪŋ/",
+"tts": true,
+"note": "圆满成佛，无须再学。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "aśaikṣamārga"
+},
+{
+"id": "cv1-0210",
+"rank": 210,
+"zh": "十地",
+"en": "ten bhūmis",
+"alt": [
+"ten levels",
+"ten grounds"
+],
+"say": "TEN BOO·meez",
+"ipa": "/tɛn ˈbumiz/",
+"tts": false,
+"note": "菩萨证悟后的十个阶位。",
+"ex": "tang all you great bodhisattvas on the ten levels,",
+"exzh": "香确森华森华钦波南当 十地菩萨摩诃萨众",
+"src": "The Ritual for the Bodhisattva Vow / 普贤七支供",
+"bo": "ས་བཅུ།",
+"skt": "daśabhūmi"
+},
+{
+"id": "cv1-0211",
+"rank": 211,
+"zh": "地",
+"en": "bhūmi",
+"alt": [
+"level",
+"ground",
+"stage"
+],
+"say": "BOO·mee",
+"ipa": "/ˈbumi/",
+"tts": false,
+"note": "菩萨修证的阶位。",
+"ex": "tang all you great bodhisattvas on the ten levels,",
+"exzh": "香确森华森华钦波南当 十地菩萨摩诃萨众",
+"src": "The Ritual for the Bodhisattva Vow / 普贤七支供",
+"bo": "ས།",
+"skt": "bhūmi"
+},
+{
+"id": "cv1-0212",
+"rank": 212,
+"zh": "成佛",
+"en": "attaining buddhahood",
+"alt": [
+"attain enlightenment",
+"become a buddha"
+],
+"say": "uh·TAY·ning BOO·duh·hood",
+"ipa": "/əˈteɪnɪŋ ˈbudəˌhʊd/",
+"tts": true,
+"note": "圆满断证，成为佛陀。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0213",
+"rank": 213,
+"zh": "佛果",
+"en": "buddhahood",
+"alt": [
+"state of buddhahood",
+"fruition"
+],
+"say": "BOO·duh·hood",
+"ipa": "/ˈbudəˌhʊd/",
+"tts": true,
+"note": "修行的究竟果位。",
+"ex": "And reach the ultimate state of buddhahood. (24)",
+"exzh": "至究竟佛果",
+"src": "The Praise to Tārā / 二十一度母赞",
+"bo": "སངས་རྒྱས་ཉིད།",
+"skt": "buddhatva"
+},
+{
+"id": "cv1-0214",
+"rank": 214,
+"zh": "菩提",
+"en": "enlightenment",
+"alt": [
+"awakening",
+"bodhi"
+],
+"say": "en·LY·tun·munt",
+"ipa": "/ɛnˈlaɪtənmənt/",
+"tts": true,
+"note": "觉悟，断尽一切过失的智慧。",
+"ex": "Until awakening, I take refuge",
+"exzh": "乃至菩提间",
+"src": "Taking Refuge and Generating Bodhicitta (2) / 䠇ࡐ萨ห修法仪轨",
+"bo": "བྱང་ཆུབ།",
+"skt": "bodhi"
+},
+{
+"id": "cv1-0215",
+"rank": 215,
+"zh": "觉悟",
+"en": "awakening",
+"alt": [
+"enlightenment",
+"realization"
+],
+"say": "uh·WAY·kuh·ning",
+"ipa": "/əˈweɪkənɪŋ/",
+"tts": true,
+"note": "从迷惑中醒来，见到实相。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "བྱང་ཆུབ།",
+"skt": "bodhi"
+},
+{
+"id": "cv1-0216",
+"rank": 216,
+"zh": "证悟",
+"en": "realization",
+"alt": [
+"realisation",
+"to realize"
+],
+"say": "ree·uh·lih·ZAY·shun",
+"ipa": "/ˌriələˈzeɪʃən/",
+"tts": true,
+"note": "亲身体证法义，不仅是理解。",
+"ex": "Inspire me with your blessings: transmit the realization of the wisdom-mind lineage!",
+"exzh": "意传加持得证悟",
+"src": "The Swift Bestowal of Blessings: A Guru Yoga / 上师瑜伽",
+"bo": "",
+"skt": "adhigama"
+},
+{
+"id": "cv1-0217",
+"rank": 217,
+"zh": "一切智",
+"en": "omniscience",
+"alt": [
+"all-knowing wisdom",
+"omniscient one"
+],
+"say": "om·NISH·uns",
+"ipa": "/ɑmˈnɪʃəns/",
+"tts": true,
+"note": "佛了知一切的智慧。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཐམས་ཅད་མཁྱེན་པ།",
+"skt": "sarvajñatā"
+},
+{
+"id": "cv1-0218",
+"rank": 218,
+"zh": "三身",
+"en": "three kāyas",
+"alt": [
+"three bodies of the Buddha"
+],
+"say": "THREE KAH·yuhz",
+"ipa": "/θri ˈkɑjəz/",
+"tts": false,
+"note": "法身、报身、化身。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སྐུ་གསུམ།",
+"skt": "trikāya"
+},
+{
+"id": "cv1-0219",
+"rank": 219,
+"zh": "法身",
+"en": "dharmakāya",
+"alt": [
+"truth body",
+"body of reality"
+],
+"say": "dar·muh·KAH·yuh",
+"ipa": "/ˌdɑrməˈkɑjə/",
+"tts": false,
+"note": "佛离一切戏论的真实身。",
+"ex": "May we capture the domain of dharmakāya expanse!",
+"exzh": "愿得法身佛果位 后四句再念两遍、最后一句再念两遍 舍”、三遍“ཧིཀོ༔吼”：",
+"src": "Transference: Enlightenment Without Meditation from The Heart-Essence / 嗏䫜ᗹ儉䎻度法",
+"bo": "ཆོས་ཀྱི་སྐུ།",
+"skt": "dharmakāya"
+},
+{
+"id": "cv1-0220",
+"rank": 220,
+"zh": "报身",
+"en": "sambhogakāya",
+"alt": [
+"enjoyment body"
+],
+"say": "sum·boh·guh·KAH·yuh",
+"ipa": "/ˌsʌmboʊɡəˈkɑjə/",
+"tts": false,
+"note": "为登地菩萨显现的圆满庄严身。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ལོངས་སྤྱོད་རྫོགས་པའི་སྐུ།",
+"skt": "saṃbhogakāya"
+},
+{
+"id": "cv1-0221",
+"rank": 221,
+"zh": "化身",
+"en": "nirmāṇakāya",
+"alt": [
+"emanation body"
+],
+"say": "neer·mah·nuh·KAH·yuh",
+"ipa": "/ˌnɪrmɑnəˈkɑjə/",
+"tts": false,
+"note": "为凡夫众生示现的身，如释迦牟尼佛。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སྤྲུལ་པའི་སྐུ།",
+"skt": "nirmāṇakāya"
+},
+{
+"id": "cv1-0222",
+"rank": 222,
+"zh": "化现",
+"en": "emanation",
+"alt": [
+"manifestation"
+],
+"say": "em·uh·NAY·shun",
+"ipa": "/ˌɛməˈneɪʃən/",
+"tts": true,
+"note": "佛菩萨为度众生而显现的形相。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སྤྲུལ་པ།",
+"skt": "nirmāṇa"
+},
+{
+"id": "cv1-0223",
+"rank": 223,
+"zh": "大乘",
+"en": "Mahāyāna",
+"alt": [
+"Great Vehicle"
+],
+"say": "mah·huh·YAH·nuh",
+"ipa": "/ˌmɑhəˈjɑnə/",
+"tts": false,
+"note": "以菩提心度化一切众生为目标的教法。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཐེག་པ་ཆེན་པོ།",
+"skt": "mahāyāna"
+},
+{
+"id": "cv1-0224",
+"rank": 224,
+"zh": "小乘",
+"en": "Hīnayāna",
+"alt": [
+"Lesser Vehicle",
+"Foundational Vehicle",
+"Śrāvakayāna"
+],
+"say": "hee·nuh·YAH·nuh",
+"ipa": "/ˌhinəˈjɑnə/",
+"tts": false,
+"note": "以个人解脱为主的教法（今多称基础乘）。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཐེག་པ་དམན་པ།",
+"skt": "hīnayāna"
+},
+{
+"id": "cv1-0225",
+"rank": 225,
+"zh": "金刚乘",
+"en": "Vajrayāna",
+"alt": [
+"Diamond Vehicle",
+"Secret Mantra"
+],
+"say": "vahj·ruh·YAH·nuh",
+"ipa": "/ˌvɑdʒrəˈjɑnə/",
+"tts": false,
+"note": "以果为道、方便殊胜的密法。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "གསང་སྔགས།",
+"skt": "vajrayāna"
+},
+{
+"id": "cv1-0226",
+"rank": 226,
+"zh": "密乘",
+"en": "Secret Mantra",
+"alt": [
+"Mantrayāna",
+"Vajrayāna"
+],
+"say": "SEE·krit MAN·truh",
+"ipa": "/ˈsikrɪt ˈmæntrə/",
+"tts": true,
+"note": "金刚乘的别称。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "གསང་སྔགས།",
+"skt": "guhyamantra"
+},
+{
+"id": "cv1-0227",
+"rank": 227,
+"zh": "显宗",
+"en": "sūtra tradition",
+"alt": [
+"Sūtrayāna",
+"causal vehicle"
+],
+"say": "SOO·truh truh·DISH·un",
+"ipa": "/ˈsutrə trəˈdɪʃən/",
+"tts": false,
+"note": "以经教为主、从因修果的教法。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0228",
+"rank": 228,
+"zh": "大圆满",
+"en": "Great Perfection",
+"alt": [
+"Dzogchen",
+"Atiyoga"
+],
+"say": "GRAYT per·FEK·shun",
+"ipa": "/ɡreɪt pɚˈfɛkʃən/",
+"tts": true,
+"note": "宁玛派最高法门，直指心性本来圆满。",
+"ex": "So Great Perfection is utterly beyond the conceptual minds of dull meditators:",
+"exzh": "超盲修心大圆满",
+"src": "A Prayer of Aspiration for the Flourishing and Spread of the Ancient Translation Tradition entitled / ࢃ䈇ᮏ法ުⴑ愿文",
+"bo": "རྫོགས་པ་ཆེན་པོ།",
+"skt": "atiyoga"
+},
+{
+"id": "cv1-0229",
+"rank": 229,
+"zh": "大手印",
+"en": "Mahāmudrā",
+"alt": [
+"great seal"
+],
+"say": "mah·hah·MOO·drah",
+"ipa": "/ˌmɑhɑˈmudrɑ/",
+"tts": false,
+"note": "噶举等传承直指心性的法门。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཕྱག་རྒྱ་ཆེན་པོ།",
+"skt": "mahāmudrā"
+},
+{
+"id": "cv1-0230",
+"rank": 230,
+"zh": "中观",
+"en": "Madhyamaka",
+"alt": [
+"Middle Way"
+],
+"say": "mahd·YAH·muh·kuh",
+"ipa": "/mɑdˈjɑməkə/",
+"tts": false,
+"note": "离常断二边、阐明空性的见解。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "དབུ་མ།",
+"skt": "madhyamaka"
+},
+{
+"id": "cv1-0231",
+"rank": 231,
+"zh": "唯识",
+"en": "Yogācāra",
+"alt": [
+"Mind Only",
+"Cittamātra"
+],
+"say": "yoh·gah·CHAH·ruh",
+"ipa": "/ˌjoʊɡɑˈtʃɑrə/",
+"tts": false,
+"note": "主张万法唯心所现的宗派。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རྣལ་འབྱོར་སྤྱོད་པ།",
+"skt": "yogācāra"
+},
+{
+"id": "cv1-0232",
+"rank": 232,
+"zh": "见",
+"en": "view",
+"alt": [
+"outlook",
+"philosophical view"
+],
+"say": "VYOO",
+"ipa": "/vju/",
+"tts": true,
+"note": "对实相的认识，修行的方向。",
+"ex": "To focus on anything only poisons the view,",
+"exzh": "一切所缘即为见解毒",
+"src": "The Self-Radiance of Indestructible Awareness and Emptiness : An Aspiration towards the Meaning of / 文殊ཝ഼┗愿文",
+"bo": "ལྟ་བ།",
+"skt": "dṛṣṭi"
+},
+{
+"id": "cv1-0233",
+"rank": 233,
+"zh": "见修行果",
+"en": "view, meditation, conduct and fruition",
+"alt": [
+"view, meditation, action and result"
+],
+"say": "VYOO med·ih·TAY·shun KON·dukt and froo·ISH·un",
+"ipa": "/vju ˌmɛdɪˈteɪʃən ˈkɑndʌkt ənd fruˈɪʃən/",
+"tts": true,
+"note": "修行四要：见解、修持、行为、果位。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0234",
+"rank": 234,
+"zh": "声闻",
+"en": "śrāvaka",
+"alt": [
+"hearer",
+"disciple"
+],
+"say": "SHRAH·vuh·kuh",
+"ipa": "/ˈʃrɑvəkə/",
+"tts": false,
+"note": "听闻佛语、以四谛求解脱的修行者。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཉན་ཐོས།",
+"skt": "śrāvaka"
+},
+{
+"id": "cv1-0235",
+"rank": 235,
+"zh": "缘觉",
+"en": "pratyekabuddha",
+"alt": [
+"solitary realizer",
+"solitary buddha"
+],
+"say": "prut·yay·kuh·BOO·duh",
+"ipa": "/prʌtˌjeɪkəˈbudə/",
+"tts": false,
+"note": "独自观十二缘起而证果者。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རང་སངས་རྒྱས།",
+"skt": "pratyekabuddha"
+},
+{
+"id": "cv1-0236",
+"rank": 236,
+"zh": "菩萨",
+"en": "bodhisattva",
+"alt": [
+"bodhisattva mahāsattva"
+],
+"say": "boh·dee·SAHT·vuh",
+"ipa": "/ˌboʊdiˈsʌtvə/",
+"tts": false,
+"note": "发菩提心、行六度利他的修行者。",
+"ex": "The eight great bodhisattvas,",
+"exzh": "八大菩萨近佛子",
+"src": "The Prayer which is / 普获悉地祈祷文",
+"bo": "བྱང་ཆུབ་སེམས་དཔའ།",
+"skt": "bodhisattva"
+},
+{
+"id": "cv1-0237",
+"rank": 237,
+"zh": "菩萨摩诃萨",
+"en": "bodhisattva mahāsattva",
+"alt": [
+"great bodhisattva"
+],
+"say": "boh·dee·SAHT·vuh mah·hah·SAHT·vuh",
+"ipa": "/ˌboʊdiˈsʌtvə ˌmɑhɑˈsʌtvə/",
+"tts": false,
+"note": "证悟甚深的大菩萨。",
+"ex": "tang all you great bodhisattvas on the ten levels,",
+"exzh": "香确森华森华钦波南当 十地菩萨摩诃萨众",
+"src": "The Ritual for the Bodhisattva Vow / 普贤七支供",
+"bo": "བྱང་ཆུབ་སེམས་དཔའ་སེམས་དཔའ་ཆེན་པོ།",
+"skt": "bodhisattva mahāsattva"
+},
+{
+"id": "cv1-0238",
+"rank": 238,
+"zh": "阿罗汉",
+"en": "arhat",
+"alt": [
+"worthy one",
+"foe destroyer"
+],
+"say": "AR·hut",
+"ipa": "/ˈɑrhət/",
+"tts": false,
+"note": "断尽烦恼、出离轮回的圣者。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "དགྲ་བཅོམ་པ།",
+"skt": "arhat"
+},
+{
+"id": "cv1-0239",
+"rank": 239,
+"zh": "如来",
+"en": "tathāgata",
+"alt": [
+"Thus-Gone One"
+],
+"say": "tuh·TAH·guh·tuh",
+"ipa": "/təˈtɑɡətə/",
+"tts": false,
+"note": "佛的十号之一，如实而来去者。",
+"ex": "Homage to the tathāgata Unbounded Body.",
+"exzh": "南无广博身如来",
+"src": "Freedom from All Adversity A Sur Offering to Harmful Influences, Obstacle-Makers and Elemental Spirits / ❜✕仪轨",
+"bo": "དེ་བཞིན་གཤེགས་པ།",
+"skt": "tathāgata"
+},
+{
+"id": "cv1-0240",
+"rank": 240,
+"zh": "世尊",
+"en": "Blessed One",
+"alt": [
+"Bhagavān",
+"Lord"
+],
+"say": "BLES·id WUN",
+"ipa": "/ˈblɛsɪd wʌn/",
+"tts": true,
+"note": "对佛的尊称。",
+"ex": "dzokpé sangye gönpo ö pak tu mepa la chaktsal lo chö do kyab su chi o Bhagavān,",
+"exzh": "样达巴 作波桑吉 衮 秋多 嘉森切哦 正遍知 明行足 善 天人师 佛 世尊",
+"src": "The Name of Amitābha Buddha / 嗏䫜ᗹ儉䎻度法",
+"bo": "བཅོམ་ལྡན་འདས།",
+"skt": "bhagavān"
+},
+{
+"id": "cv1-0241",
+"rank": 241,
+"zh": "善逝",
+"en": "sugata",
+"alt": [
+"Well-Gone One"
+],
+"say": "SOO·guh·tuh",
+"ipa": "/ˈsuɡətə/",
+"tts": false,
+"note": "佛的称号，安乐地去往究竟。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "བདེ་བར་གཤེགས་པ།",
+"skt": "sugata"
+},
+{
+"id": "cv1-0242",
+"rank": 242,
+"zh": "胜者",
+"en": "Victorious One",
+"alt": [
+"Conqueror",
+"Jina"
+],
+"say": "vik·TOR·ee·us WUN",
+"ipa": "/vɪkˈtɔriəs wʌn/",
+"tts": true,
+"note": "佛的称号，战胜四魔者。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རྒྱལ་བ།",
+"skt": "jina"
+},
+{
+"id": "cv1-0243",
+"rank": 243,
+"zh": "佛子",
+"en": "heirs of the buddhas",
+"alt": [
+"children of the buddhas",
+"bodhisattvas"
+],
+"say": "AIRZ uv thuh BOO·duhz",
+"ipa": "/ɛrz əv ðə ˈbudəz/",
+"tts": true,
+"note": "菩萨的别称。",
+"ex": "The eight great bodhisattvas,",
+"exzh": "八大菩萨近佛子",
+"src": "The Prayer which is / 普获悉地祈祷文",
+"bo": "",
+"skt": "jinaputra"
+},
+{
+"id": "cv1-0244",
+"rank": 244,
+"zh": "圣者",
+"en": "noble one",
+"alt": [
+"ārya",
+"noble being"
+],
+"say": "NOH·bul WUN",
+"ipa": "/ˈnoʊbəl wʌn/",
+"tts": true,
+"note": "已现证空性的修行者。",
+"ex": "In all virtuous actions, of the noble ones and ordinary beings,",
+"exzh": "于诸圣者以及凡夫众",
+"src": "The Treasury of Blessings: A Practice of Buddha Śākyamuni / 释迦佛修法仪轨",
+"bo": "འཕགས་པ།",
+"skt": "ārya"
+},
+{
+"id": "cv1-0245",
+"rank": 245,
+"zh": "凡夫",
+"en": "ordinary being",
+"alt": [
+"ordinary person"
+],
+"say": "OR·dih·nair·ee BEE·ing",
+"ipa": "/ˈɔrdəˌnɛri ˈbiɪŋ/",
+"tts": true,
+"note": "尚未证悟实相的众生。",
+"ex": "In all virtuous actions, of the noble ones and ordinary beings,",
+"exzh": "于诸圣者以及凡夫众",
+"src": "The Treasury of Blessings: A Practice of Buddha Śākyamuni / 释迦佛修法仪轨",
+"bo": "སོ་སོའི་སྐྱེ་བོ།",
+"skt": "pṛthagjana"
+},
+{
+"id": "cv1-0246",
+"rank": 246,
+"zh": "灌顶",
+"en": "empowerment",
+"alt": [
+"initiation",
+"abhiṣeka",
+"wang"
+],
+"say": "em·POW·er·munt",
+"ipa": "/ɛmˈpaʊɚmənt/",
+"tts": true,
+"note": "上师授权弟子修持密法的仪式。",
+"ex": "Will swiftly confer empowerment upon them,",
+"exzh": "迅速赐灌顶",
+"src": "The Praise to Tārā / 二十一度母赞",
+"bo": "དབང་།",
+"skt": "abhiṣeka"
+},
+{
+"id": "cv1-0247",
+"rank": 247,
+"zh": "口传",
+"en": "reading transmission",
+"alt": [
+"oral transmission",
+"lung"
+],
+"say": "REE·ding tranz·MISH·un",
+"ipa": "/ˈridɪŋ trænzˈmɪʃən/",
+"tts": true,
+"note": "上师念诵法本使传承相续。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ལུང་།",
+"skt": ""
+},
+{
+"id": "cv1-0248",
+"rank": 248,
+"zh": "窍诀",
+"en": "pith instructions",
+"alt": [
+"key instructions",
+"oral instructions"
+],
+"say": "PITH in·STRUK·shunz",
+"ipa": "/pɪθ ɪnˈstrʌkʃənz/",
+"tts": true,
+"note": "上师直接传授的修行要诀。",
+"ex": "The uncommon pith instructions; their supreme and secret path leads",
+"exzh": "不共窍诀胜密道",
+"src": "A Prayer of Aspiration for the Flourishing and Spread of the Ancient Translation Tradition entitled / ࢃ䈇ᮏ法ުⴑ愿文",
+"bo": "མན་ངག",
+"skt": "upadeśa"
+},
+{
+"id": "cv1-0249",
+"rank": 249,
+"zh": "引导",
+"en": "instruction",
+"alt": [
+"guidance",
+"practical instruction"
+],
+"say": "in·STRUK·shun",
+"ipa": "/ɪnˈstrʌkʃən/",
+"tts": true,
+"note": "上师按次第引导弟子实修。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཁྲིད།",
+"skt": ""
+},
+{
+"id": "cv1-0250",
+"rank": 250,
+"zh": "传承",
+"en": "lineage",
+"alt": [
+"transmission"
+],
+"say": "LIN·ee·ij",
+"ipa": "/ˈlɪniɪdʒ/",
+"tts": true,
+"note": "从佛陀到上师一代代相续的教法。",
+"ex": "Root and lineage gurus, guide me along the path.",
+"exzh": "根本传承师引道",
+"src": "Transference: Enlightenment Without Meditation from The Heart-Essence / 嗏䫜ᗹ儉䎻度法",
+"bo": "བརྒྱུད་པ།",
+"skt": "paraṃparā"
+},
+{
+"id": "cv1-0251",
+"rank": 251,
+"zh": "传承上师",
+"en": "lineage masters",
+"alt": [
+"lineage gurus"
+],
+"say": "LIN·ee·ij MAS·terz",
+"ipa": "/ˈlɪniɪdʒ ˈmæstɚz/",
+"tts": true,
+"note": "法脉中历代祖师。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0252",
+"rank": 252,
+"zh": "誓言",
+"en": "samaya",
+"alt": [
+"commitment",
+"sacred commitment"
+],
+"say": "SAH·muh·yah",
+"ipa": "/ˈsɑməjɑ/",
+"tts": false,
+"note": "金刚乘师徒间、与本尊间的神圣承诺。",
+"ex": "All impairments and breakages of samaya, I confess.",
+"exzh": "一切违失誓言发露忏",
+"src": "The Concise Feast Offering / 七句祈祷文Ր供仪轨",
+"bo": "དམ་ཚིག",
+"skt": "samaya"
+},
+{
+"id": "cv1-0253",
+"rank": 253,
+"zh": "本尊",
+"en": "yidam",
+"alt": [
+"meditational deity",
+"deity"
+],
+"say": "YEE·dahm",
+"ipa": "/ˈjidɑm/",
+"tts": false,
+"note": "修行者观修、依止的佛菩萨形象。",
+"ex": "May I be cared for by the guru and supreme deity,",
+"exzh": "上师本尊予摄受",
+"src": "The Great Treasure of a Hundred Blessings: A Prayer for the Long Life of Ḍākinī Muntso Rinpoche / 祈祷ф咒䈣",
+"bo": "ཡི་དམ།",
+"skt": "iṣṭadevatā"
+},
+{
+"id": "cv1-0254",
+"rank": 254,
+"zh": "空行母",
+"en": "ḍākinī",
+"alt": [
+"dakini",
+"khandro"
+],
+"say": "DAH·kee·nee",
+"ipa": "/ˈdɑkini/",
+"tts": false,
+"note": "象征智慧的女性本尊或修行者。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "མཁའ་འགྲོ་མ།",
+"skt": "ḍākinī"
+},
+{
+"id": "cv1-0255",
+"rank": 255,
+"zh": "护法",
+"en": "Dharma protector",
+"alt": [
+"protector",
+"dharmapāla"
+],
+"say": "DAR·muh pruh·TEK·ter",
+"ipa": "/ˈdɑrmə prəˈtɛktɚ/",
+"tts": true,
+"note": "护持佛法与修行者的护法神。",
+"ex": "Together with your assembly of protectors, dralas and wermas,",
+"exzh": "偕同护法战神眷",
+"src": "Brief Prayer to Gesar / Ṳ萨ቊ王ㅿ护法供",
+"bo": "ཆོས་སྐྱོང་།",
+"skt": "dharmapāla"
+},
+{
+"id": "cv1-0256",
+"rank": 256,
+"zh": "三根本",
+"en": "three roots",
+"alt": [
+"three roots: guru, deva, ḍākinī"
+],
+"say": "THREE ROOTS",
+"ipa": "/θri ruts/",
+"tts": true,
+"note": "上师、本尊、空行。",
+"ex": "To the countless Three Roots, deities of magnetizing activity,",
+"exzh": "众三根本怀尊前",
+"src": "Wang Dü: ‘The Great Cloud of Blessings’ — The Prayer which Magnetizes All that Appears and All that Exists / 怀业祈祷文",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0257",
+"rank": 257,
+"zh": "生起次第",
+"en": "development stage",
+"alt": [
+"generation stage",
+"kyerim"
+],
+"say": "dih·VEL·up·munt STAYJ",
+"ipa": "/dɪˈvɛləpmənt steɪdʒ/",
+"tts": true,
+"note": "观想本尊坛城的修持。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "བསྐྱེད་རིམ།",
+"skt": "utpattikrama"
+},
+{
+"id": "cv1-0258",
+"rank": 258,
+"zh": "圆满次第",
+"en": "completion stage",
+"alt": [
+"perfection stage",
+"dzogrim"
+],
+"say": "kum·PLEE·shun STAYJ",
+"ipa": "/kəmˈpliʃən steɪdʒ/",
+"tts": true,
+"note": "观想融入空性、修气脉明点。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རྫོགས་པའི་རིམ་པ།",
+"skt": "sampannakrama"
+},
+{
+"id": "cv1-0259",
+"rank": 259,
+"zh": "观想",
+"en": "visualization",
+"alt": [
+"visualize",
+"to visualize"
+],
+"say": "vizh·oo·uh·lih·ZAY·shun",
+"ipa": "/ˌvɪʒuələˈzeɪʃən/",
+"tts": true,
+"note": "在心中清晰地生起本尊或景象。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0260",
+"rank": 260,
+"zh": "咒",
+"en": "mantra",
+"alt": [
+"mantras",
+"secret mantra"
+],
+"say": "MAN·truh",
+"ipa": "/ˈmæntrə/",
+"tts": true,
+"note": "佛菩萨的真言，护心并带来加持。",
+"ex": "And display each of your mantra’s ten syllables. (16)",
+"exzh": "十字庄严明咒吽",
+"src": "The Praise to Tārā / 二十一度母赞",
+"bo": "གསང་སྔགས།",
+"skt": "mantra"
+},
+{
+"id": "cv1-0261",
+"rank": 261,
+"zh": "心咒",
+"en": "heart mantra",
+"alt": [
+"essence mantra"
+],
+"say": "HART MAN·truh",
+"ipa": "/hɑrt ˈmæntrə/",
+"tts": true,
+"note": "本尊最精要的咒语。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སྙིང་པོ།",
+"skt": "hṛdaya"
+},
+{
+"id": "cv1-0262",
+"rank": 262,
+"zh": "陀罗尼",
+"en": "dhāraṇī",
+"alt": [
+"incantation",
+"retention"
+],
+"say": "DAH·ruh·nee",
+"ipa": "/ˈdɑrəni/",
+"tts": false,
+"note": "长咒，也指总持不忘的能力。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "གཟུངས།",
+"skt": "dhāraṇī"
+},
+{
+"id": "cv1-0263",
+"rank": 263,
+"zh": "六字大明咒",
+"en": "six-syllable mantra",
+"alt": [
+"Om Mani Padme Hum",
+"maṇi mantra"
+],
+"say": "SIKS·SIL·uh·bul MAN·truh",
+"ipa": "/sɪks ˈsɪləbəl ˈmæntrə/",
+"tts": true,
+"note": "观音心咒「嗡嘛呢叭咪吽」。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཡི་གེ་དྲུག་པ།",
+"skt": "ṣaḍakṣarī"
+},
+{
+"id": "cv1-0264",
+"rank": 264,
+"zh": "持咒",
+"en": "mantra recitation",
+"alt": [
+"recite mantras",
+"recitation"
+],
+"say": "MAN·truh res·ih·TAY·shun",
+"ipa": "/ˈmæntrə ˌrɛsɪˈteɪʃən/",
+"tts": true,
+"note": "专注念诵咒语。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "བཟླས་པ།",
+"skt": "japa"
+},
+{
+"id": "cv1-0265",
+"rank": 265,
+"zh": "念诵",
+"en": "recitation",
+"alt": [
+"chanting",
+"to recite"
+],
+"say": "res·ih·TAY·shun",
+"ipa": "/ˌrɛsɪˈteɪʃən/",
+"tts": true,
+"note": "出声或默念经文、仪轨、咒语。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཁ་འདོན།",
+"skt": ""
+},
+{
+"id": "cv1-0266",
+"rank": 266,
+"zh": "坛城",
+"en": "mandala",
+"alt": [
+"maṇḍala"
+],
+"say": "MAN·duh·luh",
+"ipa": "/ˈmændələ/",
+"tts": true,
+"note": "本尊与眷属所在的清净宫殿与世界。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "དཀྱིལ་འཁོར།",
+"skt": "maṇḍala"
+},
+{
+"id": "cv1-0267",
+"rank": 267,
+"zh": "手印",
+"en": "mudrā",
+"alt": [
+"hand gesture",
+"seal"
+],
+"say": "MOO·drah",
+"ipa": "/ˈmudrɑ/",
+"tts": false,
+"note": "修法时的手势，也指印契。",
+"ex": "His right hand gracefully poised in the earth-touching mudrā,",
+"exzh": "右手压地手印妙舒展",
+"src": "The Treasury of Blessings: A Practice of Buddha Śākyamuni / 释迦佛修法仪轨",
+"bo": "ཕྱག་རྒྱ།",
+"skt": "mudrā"
+},
+{
+"id": "cv1-0268",
+"rank": 268,
+"zh": "种子字",
+"en": "seed syllable",
+"alt": [
+"bīja"
+],
+"say": "SEED SIL·uh·bul",
+"ipa": "/sid ˈsɪləbəl/",
+"tts": true,
+"note": "代表本尊的梵字，如「吽」「舍」。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "bīja"
+},
+{
+"id": "cv1-0269",
+"rank": 269,
+"zh": "气脉明点",
+"en": "channels, winds and essences",
+"alt": [
+"nāḍī, prāṇa and bindu"
+],
+"say": "CHAN·ulz WINDZ and ES·un·siz",
+"ipa": "/ˈtʃænəlz wɪndz ənd ˈɛsənsɪz/",
+"tts": true,
+"note": "密法中身体的微细结构。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0270",
+"rank": 270,
+"zh": "悉地",
+"en": "siddhi",
+"alt": [
+"accomplishment",
+"attainment"
+],
+"say": "SID·dee",
+"ipa": "/ˈsɪdi/",
+"tts": false,
+"note": "修行成就，分共同与殊胜。",
+"ex": "And attainments, ordinary and supreme.",
+"exzh": "祈赐胜共诸悉地",
+"src": "The Prayer to Guru Rinpoche / 祈祷ф咒䈣",
+"bo": "དངོས་གྲུབ།",
+"skt": "siddhi"
+},
+{
+"id": "cv1-0271",
+"rank": 271,
+"zh": "成就者",
+"en": "siddha",
+"alt": [
+"accomplished master",
+"mahāsiddha"
+],
+"say": "SID·duh",
+"ipa": "/ˈsɪdə/",
+"tts": false,
+"note": "获得修行成就的大师。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "གྲུབ་པ།",
+"skt": "siddha"
+},
+{
+"id": "cv1-0272",
+"rank": 272,
+"zh": "持明",
+"en": "vidyādhara",
+"alt": [
+"awareness-holder",
+"rigdzin"
+],
+"say": "vid·yah·DAH·ruh",
+"ipa": "/ˌvɪdjɑˈdɑrə/",
+"tts": false,
+"note": "持有本觉智慧的成就者。",
+"ex": "The eight great accomplished vidyādharas,",
+"exzh": "八大成就持明者",
+"src": "The Prayer which is / 普获悉地祈祷文",
+"bo": "རིག་འཛིན།",
+"skt": "vidyādhara"
+},
+{
+"id": "cv1-0273",
+"rank": 273,
+"zh": "仪轨",
+"en": "sādhana",
+"alt": [
+"practice text",
+"liturgy",
+"ritual"
+],
+"say": "SAH·duh·nuh",
+"ipa": "/ˈsɑdənə/",
+"tts": false,
+"note": "按次第修持本尊的法本。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སྒྲུབ་ཐབས།",
+"skt": "sādhana"
+},
+{
+"id": "cv1-0274",
+"rank": 274,
+"zh": "会供",
+"en": "feast offering",
+"alt": [
+"gaṇacakra",
+"tsok"
+],
+"say": "FEEST AW·fer·ing",
+"ipa": "/fist ˈɔfɚɪŋ/",
+"tts": true,
+"note": "集会供养以积资净障的密法。",
+"ex": "Gurus, devas, ḍākinīs all: come now to this tsok feast.",
+"exzh": "迎请三根本众临会供",
+"src": "The Concise Feast Offering / 七句祈祷文Ր供仪轨",
+"bo": "ཚོགས།",
+"skt": "gaṇacakra"
+},
+{
+"id": "cv1-0275",
+"rank": 275,
+"zh": "闭关",
+"en": "retreat",
+"alt": [
+"to do retreat"
+],
+"say": "rih·TREET",
+"ipa": "/rɪˈtrit/",
+"tts": true,
+"note": "离开俗务，专心实修一段时间。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "མཚམས།",
+"skt": ""
+},
+{
+"id": "cv1-0276",
+"rank": 276,
+"zh": "释迦牟尼佛",
+"en": "Buddha Śākyamuni",
+"alt": [
+"Śākyamuni",
+"the Buddha",
+"Shakyamuni"
+],
+"say": "BOO·duh SHAH·kyuh·moo·nee",
+"ipa": "/ˈbudə ˈʃɑkjəˌmuni/",
+"tts": false,
+"note": "本师，此世界的教主。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "śākyamuni"
+},
+{
+"id": "cv1-0277",
+"rank": 277,
+"zh": "本师",
+"en": "Teacher",
+"alt": [
+"the Teacher (the Buddha)"
+],
+"say": "TEE·cher",
+"ipa": "/ˈtitʃɚ/",
+"tts": true,
+"note": "对释迦牟尼佛的尊称。",
+"ex": "The incomparable teacher, Lion of the Śākyas.",
+"exzh": "无等本师释迦牟尼佛",
+"src": "The Treasury of Blessings: A Practice of Buddha Śākyamuni / 释迦佛修法仪轨",
+"bo": "སྟོན་པ།",
+"skt": "śāstṛ"
+},
+{
+"id": "cv1-0278",
+"rank": 278,
+"zh": "阿弥陀佛",
+"en": "Amitābha",
+"alt": [
+"Buddha Amitābha",
+"Amitabha"
+],
+"say": "ah·mee·TAH·buh",
+"ipa": "/ˌɑmiˈtɑbə/",
+"tts": false,
+"note": "极乐世界的佛，以无量光、无量寿著称。",
+"ex": "you should focus one-pointedly on the form of Buddha Amitābha,",
+"exzh": "每日持诵七遍阿弥陀佛名号……",
+"src": "Sukhāvatī Aspiration / 嗏䫜ᗹ儉䎻度法",
+"bo": "",
+"skt": "amitābha"
+},
+{
+"id": "cv1-0279",
+"rank": 279,
+"zh": "无量寿佛",
+"en": "Amitāyus",
+"alt": [
+"Buddha of Boundless Life"
+],
+"say": "ah·mee·TAH·yoos",
+"ipa": "/ˌɑmiˈtɑjus/",
+"tts": false,
+"note": "长寿佛，常修以祈求长寿。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "amitāyus"
+},
+{
+"id": "cv1-0280",
+"rank": 280,
+"zh": "观世音菩萨",
+"en": "Avalokiteśvara",
+"alt": [
+"Chenrezig",
+"Lord of Compassion"
+],
+"say": "ah·vah·loh·ki·TESH·vah·rah",
+"ipa": "/ˌɑvəˌloʊkɪˈteɪʃvərə/",
+"tts": false,
+"note": "大悲的化身，持六字大明咒。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "avalokiteśvara"
+},
+{
+"id": "cv1-0281",
+"rank": 281,
+"zh": "文殊菩萨",
+"en": "Mañjuśrī",
+"alt": [
+"Manjushri",
+"Jampal Yang"
+],
+"say": "mahn·joo·SHREE",
+"ipa": "/ˌmɑndʒuˈʃri/",
+"tts": false,
+"note": "智慧的化身，课诵常念文殊礼赞。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "འཇམ་དཔལ།",
+"skt": "mañjuśrī"
+},
+{
+"id": "cv1-0282",
+"rank": 282,
+"zh": "普贤菩萨",
+"en": "Samantabhadra",
+"alt": [
+"Kuntuzangpo (bodhisattva)"
+],
+"say": "suh·mun·tuh·BAH·druh",
+"ipa": "/səˌmʌntəˈbɑdrə/",
+"tts": false,
+"note": "大行的代表，《普贤行愿品》主角。 区分：八大菩萨之一；宁玛派的法身本初佛是「普贤王如来」，英文同名 Samantabhadra。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཀུན་ཏུ་བཟང་པོ།",
+"skt": "samantabhadra"
+},
+{
+"id": "cv1-0283",
+"rank": 283,
+"zh": "普贤王如来",
+"en": "Samantabhadra",
+"alt": [
+"primordial buddha Samantabhadra",
+"Kuntuzangpo"
+],
+"say": "suh·mun·tuh·BAH·druh",
+"ipa": "/səˌmʌntəˈbɑdrə/",
+"tts": false,
+"note": "宁玛派的法身本初佛。 区分：法身本初佛；不要与八大菩萨之一的「普贤菩萨」混淆，英文同名 Samantabhadra。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཀུན་ཏུ་བཟང་པོ།",
+"skt": "samantabhadra"
+},
+{
+"id": "cv1-0284",
+"rank": 284,
+"zh": "弥勒菩萨",
+"en": "Maitreya",
+"alt": [
+"Buddha Maitreya",
+"Jampa"
+],
+"say": "my·TRAY·uh",
+"ipa": "/maɪˈtreɪə/",
+"tts": false,
+"note": "未来佛，慈心的代表。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "མེ་ཏྲེ་ཡ།",
+"skt": "maitreya"
+},
+{
+"id": "cv1-0285",
+"rank": 285,
+"zh": "金刚手菩萨",
+"en": "Vajrapāṇi",
+"alt": [
+"Lord of Secrets"
+],
+"say": "vahj·ruh·PAH·nee",
+"ipa": "/ˌvɑdʒrəˈpɑni/",
+"tts": false,
+"note": "力量的化身，密法的结集者。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ལག་ན་རྡོ་རྗེ།",
+"skt": "vajrapāṇi"
+},
+{
+"id": "cv1-0286",
+"rank": 286,
+"zh": "地藏菩萨",
+"en": "Kṣitigarbha",
+"alt": [
+"Ksitigarbha"
+],
+"say": "kshi·tee·GAR·buh",
+"ipa": "/ˌkʃɪtiˈɡɑrbə/",
+"tts": false,
+"note": "大愿救度恶趣众生的菩萨。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "kṣitigarbha"
+},
+{
+"id": "cv1-0287",
+"rank": 287,
+"zh": "药师佛",
+"en": "Medicine Buddha",
+"alt": [
+"Bhaiṣajyaguru"
+],
+"say": "MED·ih·sin BOO·duh",
+"ipa": "/ˈmɛdɪsən ˈbudə/",
+"tts": true,
+"note": "治愈身心疾病的佛。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "bhaiṣajyaguru"
+},
+{
+"id": "cv1-0288",
+"rank": 288,
+"zh": "度母",
+"en": "Tārā",
+"alt": [
+"Noble Tārā",
+"Drölma"
+],
+"say": "TAH·rah",
+"ipa": "/ˈtɑrɑ/",
+"tts": false,
+"note": "迅速救度的女性佛，课诵念《二十一度母赞》。",
+"ex": "Homage to Tārā, swift and gallant,",
+"exzh": "顶礼奋迅救度母",
+"src": "The Praise to Tārā / ਚ萨䠂修法",
+"bo": "སྒྲོལ་མ།",
+"skt": "tārā"
+},
+{
+"id": "cv1-0289",
+"rank": 289,
+"zh": "绿度母",
+"en": "Green Tārā",
+"alt": [
+"Tārā"
+],
+"say": "GREEN TAH·rah",
+"ipa": "/ɡrin ˈtɑrɑ/",
+"tts": false,
+"note": "度母的主要形象，消除恐怖。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སྒྲོལ་མ།",
+"skt": "śyāmatārā"
+},
+{
+"id": "cv1-0290",
+"rank": 290,
+"zh": "白度母",
+"en": "White Tārā",
+"alt": [
+"Tārā of long life"
+],
+"say": "WYT TAH·rah",
+"ipa": "/waɪt ˈtɑrɑ/",
+"tts": false,
+"note": "长寿与智慧的度母。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "sitatārā"
+},
+{
+"id": "cv1-0291",
+"rank": 291,
+"zh": "莲花生大士",
+"en": "Guru Rinpoche",
+"alt": [
+"Padmasambhava",
+"Lotus-Born",
+"Guru Padmasambhava"
+],
+"say": "GOO·roo RIN·poh·chay",
+"ipa": "/ˈɡuru ˈrɪnpoʊˌtʃeɪ/",
+"tts": false,
+"note": "将密法传入西藏的大成就者。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "padmasambhava"
+},
+{
+"id": "cv1-0292",
+"rank": 292,
+"zh": "龙钦巴",
+"en": "Longchenpa",
+"alt": [
+"Longchen Rabjam",
+"the Omniscient Longchenpa"
+],
+"say": "long·CHEN·pah",
+"ipa": "/lɔŋˈtʃɛnpə/",
+"tts": false,
+"note": "龙-钦-巴 /ˈlɒŋtʃɛnpə/",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0293",
+"rank": 293,
+"zh": "麦彭仁波切",
+"en": "Mipham Rinpoche",
+"alt": [
+"Jamgön Mipham",
+"Ju Mipham"
+],
+"say": "MEE·pahm RIN·poh·chay",
+"ipa": "/ˈmipɑm ˈrɪnpoʊˌtʃeɪ/",
+"tts": false,
+"note": "米-庞 仁-波-切 /ˈmiːpʌm ˈrɪnpoʊtʃeɪ/",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0294",
+"rank": 294,
+"zh": "晋美彭措法王",
+"en": "Jigme Phuntsok Rinpoche",
+"alt": [
+"His Holiness Jigme Phuntsok",
+"Khenchen Jigme Phuntsok"
+],
+"say": "JIG·may POON·tsok RIN·poh·chay",
+"ipa": "/ˈdʒɪɡmeɪ ˈpuntsɔk ˈrɪnpoʊˌtʃeɪ/",
+"tts": false,
+"note": "吉-美 彭-措 /ˈdʒɪɡmeɪ ˈpʊntsɒk/",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0295",
+"rank": 295,
+"zh": "法王如意宝",
+"en": "His Holiness the Wish-Fulfilling Jewel",
+"alt": [
+"Jigme Phuntsok Rinpoche"
+],
+"say": "hiz HOH·lee·nis thuh WISH·ful·FIL·ing JOO·ul",
+"ipa": "/hɪz ˈhoʊlinəs ðə ˈwɪʃ fʊlˌfɪlɪŋ ˈdʒuəl/",
+"tts": true,
+"note": "（英文为意译）",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0296",
+"rank": 296,
+"zh": "门措上师",
+"en": "Muntso Rinpoche",
+"alt": [
+"Ḍākinī Muntso",
+"Khandro Muntso"
+],
+"say": "MOON·tsoh RIN·poh·chay",
+"ipa": "/ˈmuntsoʊ ˈrɪnpoʊˌtʃeɪ/",
+"tts": false,
+"note": "门-措 /ˈmʊntsoʊ/",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0297",
+"rank": 297,
+"zh": "无垢光尊者",
+"en": "Vimalamitra",
+"alt": [
+"Vimalamitra"
+],
+"say": "vih·muh·luh·MEE·truh",
+"ipa": "/ˌvɪmələˈmitrə/",
+"tts": false,
+"note": "将大圆满心滴传入西藏的大班智达。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "vimalamitra"
+},
+{
+"id": "cv1-0298",
+"rank": 298,
+"zh": "智悲光尊者",
+"en": "Jigme Lingpa",
+"alt": [
+"Rigdzin Jigme Lingpa"
+],
+"say": "JIG·may LING·pah",
+"ipa": "/ˈdʒɪɡmeɪ ˈlɪŋpə/",
+"tts": false,
+"note": "吉-美 林-巴 /ˈdʒɪɡmeɪ ˈlɪŋpə/",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0299",
+"rank": 299,
+"zh": "华智仁波切",
+"en": "Patrul Rinpoche",
+"alt": [
+"Dza Patrul Rinpoche"
+],
+"say": "PAH·trool RIN·poh·chay",
+"ipa": "/ˈpɑtrul ˈrɪnpoʊˌtʃeɪ/",
+"tts": false,
+"note": "巴-珠 仁-波-切 /ˈpɑːtruːl ˈrɪnpoʊtʃeɪ/",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0300",
+"rank": 300,
+"zh": "寂天菩萨",
+"en": "Śāntideva",
+"alt": [
+"Shantideva"
+],
+"say": "shahn·tee·DAY·vuh",
+"ipa": "/ˌʃɑntiˈdeɪvə/",
+"tts": false,
+"note": "《入菩萨行论》作者。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "śāntideva"
+},
+{
+"id": "cv1-0301",
+"rank": 301,
+"zh": "龙树菩萨",
+"en": "Nāgārjuna",
+"alt": [
+"Nagarjuna"
+],
+"say": "nah·GAR·juh·nuh",
+"ipa": "/nɑˈɡɑrdʒənə/",
+"tts": false,
+"note": "中观派创立者。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "nāgārjuna"
+},
+{
+"id": "cv1-0302",
+"rank": 302,
+"zh": "阿底峡尊者",
+"en": "Atiśa",
+"alt": [
+"Atisha",
+"Jowo Atiśa"
+],
+"say": "ah·TEE·shuh",
+"ipa": "/ɑˈtiʃə/",
+"tts": false,
+"note": "噶当派祖师，修心法的传播者。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "atiśa"
+},
+{
+"id": "cv1-0303",
+"rank": 303,
+"zh": "格萨尔王",
+"en": "Gesar",
+"alt": [
+"King Gesar",
+"Gesar of Ling"
+],
+"say": "GAY·sar",
+"ipa": "/ˈɡeɪsɑr/",
+"tts": false,
+"note": "格-萨尔 /ˈɡɛsɑːr/",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0304",
+"rank": 304,
+"zh": "一髻佛母",
+"en": "Ekajaṭī",
+"alt": [
+"Ekajati"
+],
+"say": "ay·kuh·JAH·tee",
+"ipa": "/ˌeɪkəˈdʒɑti/",
+"tts": false,
+"note": "宁玛派密咒护法。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "ekajaṭī"
+},
+{
+"id": "cv1-0305",
+"rank": 305,
+"zh": "仁波切",
+"en": "Rinpoche",
+"alt": [
+"precious one"
+],
+"say": "RIN·poh·chay",
+"ipa": "/ˈrɪnpoʊˌtʃeɪ/",
+"tts": false,
+"note": "仁-波-切（重读「仁」）/ˈrɪnpoʊtʃeɪ/",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རིན་པོ་ཆེ།",
+"skt": ""
+},
+{
+"id": "cv1-0306",
+"rank": 306,
+"zh": "堪布",
+"en": "Khenpo",
+"alt": [
+"abbot",
+"learned teacher"
+],
+"say": "KEN·poh",
+"ipa": "/ˈkɛnpoʊ/",
+"tts": false,
+"note": "佛学院的教授学位，也指住持。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "མཁན་པོ།",
+"skt": "upādhyāya"
+},
+{
+"id": "cv1-0307",
+"rank": 307,
+"zh": "活佛",
+"en": "tulku",
+"alt": [
+"incarnate lama",
+"reincarnated teacher"
+],
+"say": "TOOL·koo",
+"ipa": "/ˈtulku/",
+"tts": false,
+"note": "被认定为前世上师转世的修行者。",
+"ex": "Tulku Rigzin Chenpo extracted this as terma from the western red copper treasure-chamber.",
+"exzh": "活佛๓持明者（果吉登彻）于西方红色铜宝藏ะ开取伏藏。愿吉祥！",
+"src": "The Wish-Fulfilling Jewel A Daily Sādhana of Noble Avalokiteśvara, / 观音修法",
+"bo": "སྤྲུལ་སྐུ།",
+"skt": "nirmāṇakāya"
+},
+{
+"id": "cv1-0308",
+"rank": 308,
+"zh": "法王",
+"en": "Dharma king",
+"alt": [
+"His Holiness"
+],
+"say": "DAR·muh KING",
+"ipa": "/ˈdɑrmə kɪŋ/",
+"tts": true,
+"note": "对大成就上师的尊称。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཆོས་ཀྱི་རྒྱལ་པོ།",
+"skt": "dharmarāja"
+},
+{
+"id": "cv1-0309",
+"rank": 309,
+"zh": "弟子",
+"en": "disciple",
+"alt": [
+"student"
+],
+"say": "dih·SY·pul",
+"ipa": "/dɪˈsaɪpəl/",
+"tts": true,
+"note": "依止上师学法的人。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཉན་ཐོས།",
+"skt": "śiṣya"
+},
+{
+"id": "cv1-0310",
+"rank": 310,
+"zh": "道友",
+"en": "Dharma friend",
+"alt": [
+"fellow practitioner",
+"vajra brother or sister"
+],
+"say": "DAR·muh FREND",
+"ipa": "/ˈdɑrmə frɛnd/",
+"tts": true,
+"note": "一同学佛修行的同伴。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0311",
+"rank": 311,
+"zh": "金刚道友",
+"en": "vajra brothers and sisters",
+"alt": [
+"vajra siblings",
+"vajra kin"
+],
+"say": "VAHJ·ruh BRUH·therz and SIS·terz",
+"ipa": "/ˈvɑdʒrə ˈbrʌðɚz ənd ˈsɪstɚz/",
+"tts": false,
+"note": "同一上师座下受灌顶的道友。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0312",
+"rank": 312,
+"zh": "出家人",
+"en": "monastic",
+"alt": [
+"ordained person",
+"renunciant"
+],
+"say": "muh·NAS·tik",
+"ipa": "/məˈnæstɪk/",
+"tts": true,
+"note": "舍俗出家、守持出家戒的人。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རབ་ཏུ་བྱུང་བ།",
+"skt": "pravrajita"
+},
+{
+"id": "cv1-0313",
+"rank": 313,
+"zh": "出家",
+"en": "ordination",
+"alt": [
+"going forth",
+"to become a monastic"
+],
+"say": "or·dih·NAY·shun",
+"ipa": "/ˌɔrdəˈneɪʃən/",
+"tts": true,
+"note": "离开家庭、受戒成为出家人。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རབ་ཏུ་འབྱུང་བ།",
+"skt": "pravrajyā"
+},
+{
+"id": "cv1-0314",
+"rank": 314,
+"zh": "比丘",
+"en": "monk",
+"alt": [
+"bhikṣu",
+"fully ordained monk",
+"gelong"
+],
+"say": "MUNK",
+"ipa": "/mʌŋk/",
+"tts": true,
+"note": "受具足戒的出家男众。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "དགེ་སློང་།",
+"skt": "bhikṣu"
+},
+{
+"id": "cv1-0315",
+"rank": 315,
+"zh": "比丘尼",
+"en": "nun",
+"alt": [
+"bhikṣuṇī",
+"fully ordained nun"
+],
+"say": "NUN",
+"ipa": "/nʌn/",
+"tts": true,
+"note": "受具足戒的出家女众。 区分：特指受具足戒的女众（bhikṣuṇī）；「觉姆」是藏地对出家女众的通称，不一定受具足戒。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "དགེ་སློང་མ།",
+"skt": "bhikṣuṇī"
+},
+{
+"id": "cv1-0316",
+"rank": 316,
+"zh": "觉姆",
+"en": "nun",
+"alt": [
+"ani",
+"Tibetan nun"
+],
+"say": "NUN",
+"ipa": "/nʌn/",
+"tts": true,
+"note": "藏地对出家女众的称呼。 区分：藏地对出家女众的通称，不一定受具足戒；受具足戒的称「比丘尼」。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཇོ་མོ།",
+"skt": ""
+},
+{
+"id": "cv1-0317",
+"rank": 317,
+"zh": "居士",
+"en": "lay practitioner",
+"alt": [
+"layperson",
+"upāsaka"
+],
+"say": "LAY prak·TISH·uh·ner",
+"ipa": "/leɪ prækˈtɪʃənɚ/",
+"tts": true,
+"note": "在家受持五戒、皈依三宝的佛弟子。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "དགེ་བསྙེན།",
+"skt": "upāsaka"
+},
+{
+"id": "cv1-0318",
+"rank": 318,
+"zh": "修行人",
+"en": "practitioner",
+"alt": [
+"Dharma practitioner",
+"yogi"
+],
+"say": "prak·TISH·uh·ner",
+"ipa": "/prækˈtɪʃənɚ/",
+"tts": true,
+"note": "认真把佛法用于生活的人。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སྒྲུབ་པ་པོ།",
+"skt": "yogin"
+},
+{
+"id": "cv1-0319",
+"rank": 319,
+"zh": "瑜伽士",
+"en": "yogi",
+"alt": [
+"yogin",
+"yoginī (female)"
+],
+"say": "YOH·gee",
+"ipa": "/ˈjoʊɡi/",
+"tts": true,
+"note": "专注实修的修行者。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རྣལ་འབྱོར་པ།",
+"skt": "yogin"
+},
+{
+"id": "cv1-0320",
+"rank": 320,
+"zh": "班智达",
+"en": "paṇḍita",
+"alt": [
+"pandita",
+"scholar"
+],
+"say": "PUN·dih·tuh",
+"ipa": "/ˈpʌndɪtə/",
+"tts": false,
+"note": "精通五明的大学者。",
+"ex": "Brilliant white, with a radiant smile and paṇḍita’s attire,",
+"exzh": "白明美悦班智达装束",
+"src": "The Swift Bestowal of Blessings: A Guru Yoga / 上师瑜伽",
+"bo": "མཁས་པ།",
+"skt": "paṇḍita"
+},
+{
+"id": "cv1-0321",
+"rank": 321,
+"zh": "佛学院",
+"en": "Buddhist academy",
+"alt": [
+"Buddhist institute",
+"monastic college"
+],
+"say": "BOO·dist uh·KAD·uh·mee",
+"ipa": "/ˈbudɪst əˈkædəmi/",
+"tts": true,
+"note": "闻思修佛法的学院，如喇荣五明佛学院。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0322",
+"rank": 322,
+"zh": "寺院",
+"en": "monastery",
+"alt": [
+"temple",
+"gompa"
+],
+"say": "MON·uh·stair·ee",
+"ipa": "/ˈmɑnəˌstɛri/",
+"tts": true,
+"note": "出家人修行与弘法的处所。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "གཙུག་ལག་ཁང་།",
+"skt": "vihāra"
+},
+{
+"id": "cv1-0323",
+"rank": 323,
+"zh": "经堂",
+"en": "assembly hall",
+"alt": [
+"shrine hall",
+"prayer hall"
+],
+"say": "uh·SEM·blee HAWL",
+"ipa": "/əˈsɛmbli hɔl/",
+"tts": true,
+"note": "大众集体诵经、听法的殿堂。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རིམ་གྲོའི་གནས།",
+"skt": "upasthānaśālā"
+},
+{
+"id": "cv1-0324",
+"rank": 324,
+"zh": "佛像",
+"en": "buddha statue",
+"alt": [
+"statue of the Buddha",
+"image"
+],
+"say": "BOO·duh STACH·oo",
+"ipa": "/ˈbudə ˈstætʃu/",
+"tts": true,
+"note": "代表佛身的所依。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "གཟུགས་བརྙན།",
+"skt": "pratimā"
+},
+{
+"id": "cv1-0325",
+"rank": 325,
+"zh": "佛塔",
+"en": "stūpa",
+"alt": [
+"stupa",
+"chörten"
+],
+"say": "STOO·puh",
+"ipa": "/ˈstupə/",
+"tts": false,
+"note": "代表佛意的建筑，绕塔积累功德。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "མཆོད་རྟེན།",
+"skt": "stūpa"
+},
+{
+"id": "cv1-0326",
+"rank": 326,
+"zh": "唐卡",
+"en": "thangka",
+"alt": [
+"scroll painting"
+],
+"say": "TAHNG·kah",
+"ipa": "/ˈtɑŋkə/",
+"tts": false,
+"note": "唐-卡 /ˈtɑːŋkɑː/",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཐང་ཀ",
+"skt": ""
+},
+{
+"id": "cv1-0327",
+"rank": 327,
+"zh": "法本",
+"en": "practice text",
+"alt": [
+"pecha",
+"liturgy text"
+],
+"say": "PRAK·tis TEKST",
+"ipa": "/ˈpræktɪs tɛkst/",
+"tts": true,
+"note": "记载仪轨或经论的书本。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "དཔེ་ཆ།",
+"skt": ""
+},
+{
+"id": "cv1-0328",
+"rank": 328,
+"zh": "金刚杵",
+"en": "vajra",
+"alt": [
+"dorje",
+"diamond scepter"
+],
+"say": "VAHJ·ruh",
+"ipa": "/ˈvɑdʒrə/",
+"tts": false,
+"note": "象征方便与不坏的法器。 区分：「金刚杵」指手持的法器实物；「金刚」是坚固不坏的性质，也常作前缀（金刚乘、金刚萨埵）。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རྡོ་རྗེ།",
+"skt": "vajra"
+},
+{
+"id": "cv1-0329",
+"rank": 329,
+"zh": "金刚铃",
+"en": "bell",
+"alt": [
+"vajra bell",
+"drilbu"
+],
+"say": "BEL",
+"ipa": "/bɛl/",
+"tts": true,
+"note": "象征智慧的法器，与金刚杵合用。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རྡོ་རྗེ་དྲིལ་བུ།",
+"skt": "ghaṇṭā"
+},
+{
+"id": "cv1-0330",
+"rank": 330,
+"zh": "念珠",
+"en": "mala",
+"alt": [
+"prayer beads",
+"rosary"
+],
+"say": "MAH·luh",
+"ipa": "/ˈmɑlə/",
+"tts": true,
+"note": "持咒计数用的珠串。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "mālā"
+},
+{
+"id": "cv1-0331",
+"rank": 331,
+"zh": "转经轮",
+"en": "prayer wheel",
+"alt": [
+"mani wheel"
+],
+"say": "PRAIR WEEL",
+"ipa": "/prɛr wil/",
+"tts": true,
+"note": "内装经咒，转动等同念诵。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "མ་ཎི་འཁོར་ལོ།",
+"skt": ""
+},
+{
+"id": "cv1-0332",
+"rank": 332,
+"zh": "经幡",
+"en": "prayer flag",
+"alt": [
+"prayer flags",
+"wind horse flags"
+],
+"say": "PRAIR FLAG",
+"ipa": "/prɛr flæɡ/",
+"tts": true,
+"note": "印有经咒的布幡，随风传送加持。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "དར་ལྕོག",
+"skt": ""
+},
+{
+"id": "cv1-0333",
+"rank": 333,
+"zh": "转经",
+"en": "circumambulation",
+"alt": [
+"to circumambulate",
+"kora"
+],
+"say": "sur·kum·am·byuh·LAY·shun",
+"ipa": "/ˌsɝkəmˌæmbjəˈleɪʃən/",
+"tts": true,
+"note": "顺时针绕行圣地、佛塔以积累功德。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སྐོར་བ།",
+"skt": "pradakṣiṇa"
+},
+{
+"id": "cv1-0334",
+"rank": 334,
+"zh": "供灯",
+"en": "butter lamp offering",
+"alt": [
+"light offering",
+"lamp offering"
+],
+"say": "BUT·er LAMP AW·fer·ing",
+"ipa": "/ˈbʌtɚ læmp ˈɔfɚɪŋ/",
+"tts": true,
+"note": "以灯供养，象征驱除无明。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "dīpa"
+},
+{
+"id": "cv1-0335",
+"rank": 335,
+"zh": "供水",
+"en": "water offering",
+"alt": [
+"offering bowls"
+],
+"say": "WAH·ter AW·fer·ing",
+"ipa": "/ˈwɔtɚ ˈɔfɚɪŋ/",
+"tts": true,
+"note": "每日以净水供佛，简便的供养。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0336",
+"rank": 336,
+"zh": "放生",
+"en": "liberating lives",
+"alt": [
+"life release",
+"saving lives"
+],
+"say": "LIB·uh·ray·ting LYVZ",
+"ipa": "/ˈlɪbəˌreɪtɪŋ laɪvz/",
+"tts": true,
+"note": "赎救将被宰杀的生命，长养悲心。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0337",
+"rank": 337,
+"zh": "大礼拜",
+"en": "full prostration",
+"alt": [
+"full-length prostration"
+],
+"say": "FUL pro·STRAY·shun",
+"ipa": "/fʊl prɑˈstreɪʃən/",
+"tts": true,
+"note": "全身伏地的礼拜，前行的一部分。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0338",
+"rank": 338,
+"zh": "三门",
+"en": "body, speech and mind",
+"alt": [
+"three doors"
+],
+"say": "BAH·dee SPEECH and MYND",
+"ipa": "/ˈbɑdi spitʃ ənd maɪnd/",
+"tts": true,
+"note": "身、语、意。 区分：「三门」是总称（three doors）；把三者直接列出来就是「身口意」。",
+"ex": "All my own and others’ virtues of body, speech and mind, together with all our possessions",
+"exzh": "自他三门善根及受用",
+"src": "The Treasury of Blessings: A Practice of Buddha Śākyamuni / 释迦佛修法仪轨",
+"bo": "སྒོ་གསུམ།",
+"skt": "trimukha"
+},
+{
+"id": "cv1-0339",
+"rank": 339,
+"zh": "身口意",
+"en": "body, speech and mind",
+"alt": [
+"three doors"
+],
+"say": "BAH·dee SPEECH and MYND",
+"ipa": "/ˈbɑdi spitʃ ənd maɪnd/",
+"tts": true,
+"note": "修行要守护的三方面。 区分：直接列出身、口、意三者；总称为「三门」（three doors）。",
+"ex": "And in body, speech and mind as well,",
+"exzh": "身口意业皆同等",
+"src": "The King of Aspiration Prayers: Samantabhadra’s “Aspiration to Good Actions” / 普贤行愿品",
+"bo": "སྒོ་གསུམ།",
+"skt": "kāyavākcitta"
+},
+{
+"id": "cv1-0340",
+"rank": 340,
+"zh": "闻思修",
+"en": "study, reflection and meditation",
+"alt": [
+"hearing, contemplation and meditation"
+],
+"say": "STUH·dee rih·FLEK·shun and med·ih·TAY·shun",
+"ipa": "/ˈstʌdi rɪˈflɛkʃən ənd ˌmɛdɪˈteɪʃən/",
+"tts": true,
+"note": "学法的三步：听闻、思维、实修。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "śrutacintābhāvanā"
+},
+{
+"id": "cv1-0341",
+"rank": 341,
+"zh": "闻法",
+"en": "listening to the Dharma",
+"alt": [
+"receiving teachings"
+],
+"say": "LIS·uh·ning tuh thuh DAR·muh",
+"ipa": "/ˈlɪsənɪŋ tə ðə ˈdɑrmə/",
+"tts": true,
+"note": "恭敬专注地听受佛法。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0342",
+"rank": 342,
+"zh": "讲经",
+"en": "giving Dharma teachings",
+"alt": [
+"teaching the Dharma"
+],
+"say": "GIV·ing DAR·muh TEE·chingz",
+"ipa": "/ˈɡɪvɪŋ ˈdɑrmə ˈtitʃɪŋz/",
+"tts": true,
+"note": "为众说法。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0343",
+"rank": 343,
+"zh": "法会",
+"en": "Dharma assembly",
+"alt": [
+"puja",
+"gathering"
+],
+"say": "DAR·muh uh·SEM·blee",
+"ipa": "/ˈdɑrmə əˈsɛmbli/",
+"tts": true,
+"note": "大众集体修法、诵经的活动。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0344",
+"rank": 344,
+"zh": "法缘",
+"en": "connection with the Dharma",
+"alt": [
+"Dharma connection"
+],
+"say": "kuh·NEK·shun with thuh DAR·muh",
+"ipa": "/kəˈnɛkʃən wɪð ðə ˈdɑrmə/",
+"tts": true,
+"note": "与佛法或上师结下的善缘。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0345",
+"rank": 345,
+"zh": "缘起好",
+"en": "auspicious connection",
+"alt": [
+"tendrel",
+"auspicious coincidence"
+],
+"say": "aw·SPISH·us kuh·NEK·shun",
+"ipa": "/ɔˈspɪʃəs kəˈnɛkʃən/",
+"tts": true,
+"note": "藏传常说「缘起」，指吉祥的因缘。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0346",
+"rank": 346,
+"zh": "吉祥",
+"en": "auspiciousness",
+"alt": [
+"auspicious",
+"good fortune"
+],
+"say": "aw·SPISH·us·nis",
+"ipa": "/ɔˈspɪʃəsnəs/",
+"tts": true,
+"note": "顺利圆满之兆，课诵常以「愿吉祥」结尾。",
+"ex": "May everything be auspicious for us all!",
+"exzh": "愿赐我等诸吉祥",
+"src": "The Verses of the Eight Noble Auspicious Ones / ൙ޡ吉祥亸",
+"bo": "",
+"skt": "maṅgala"
+},
+{
+"id": "cv1-0347",
+"rank": 347,
+"zh": "经",
+"en": "sūtra",
+"alt": [
+"sutra",
+"scripture"
+],
+"say": "SOO·truh",
+"ipa": "/ˈsutrə/",
+"tts": false,
+"note": "佛陀亲口所说的教言。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "མདོ།",
+"skt": "sūtra"
+},
+{
+"id": "cv1-0348",
+"rank": 348,
+"zh": "论",
+"en": "treatise",
+"alt": [
+"śāstra",
+"commentary"
+],
+"say": "TREE·tis",
+"ipa": "/ˈtritɪs/",
+"tts": true,
+"note": "祖师解释经义的著作。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "བསྟན་བཅོས།",
+"skt": "śāstra"
+},
+{
+"id": "cv1-0349",
+"rank": 349,
+"zh": "续",
+"en": "tantra",
+"alt": [
+"tantras"
+],
+"say": "TAN·truh",
+"ipa": "/ˈtæntrə/",
+"tts": true,
+"note": "密法的根本经典。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རྒྱུད།",
+"skt": "tantra"
+},
+{
+"id": "cv1-0350",
+"rank": 350,
+"zh": "甘珠尔",
+"en": "Kangyur",
+"alt": [
+"Translated Words of the Buddha"
+],
+"say": "KAHN·gyoor",
+"ipa": "/ˈkɑnɡjʊr/",
+"tts": false,
+"note": "甘-珠尔 /ˈkɑːnjʊr/",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0351",
+"rank": 351,
+"zh": "丹珠尔",
+"en": "Tengyur",
+"alt": [
+"Translated Treatises"
+],
+"say": "TEN·gyoor",
+"ipa": "/ˈtɛnɡjʊr/",
+"tts": false,
+"note": "丹-珠尔 /ˈtɛnjʊr/",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "བསྟན་འགྱུར།",
+"skt": ""
+},
+{
+"id": "cv1-0352",
+"rank": 352,
+"zh": "入菩萨行论",
+"en": "The Way of the Bodhisattva",
+"alt": [
+"Bodhicaryāvatāra",
+"Guide to the Bodhisattva's Way of Life"
+],
+"say": "thuh WAY uv thuh boh·dee·SAHT·vuh",
+"ipa": "/ðə weɪ əv ðə ˌboʊdiˈsʌtvə/",
+"tts": false,
+"note": "寂天菩萨所著，大乘修心名著。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "bodhicaryāvatāra"
+},
+{
+"id": "cv1-0353",
+"rank": 353,
+"zh": "普贤行愿品",
+"en": "King of Aspiration Prayers",
+"alt": [
+"Aspiration to Good Actions",
+"Samantabhadra's Aspiration"
+],
+"say": "KING uv as·puh·RAY·shun PRAIRZ",
+"ipa": "/kɪŋ əv ˌæspəˈreɪʃən prɛrz/",
+"tts": true,
+"note": "普贤菩萨十大愿王，课诵常念。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "bhadracaryāpraṇidhāna"
+},
+{
+"id": "cv1-0354",
+"rank": 354,
+"zh": "三摩地",
+"en": "samādhi",
+"alt": [
+"meditative absorption",
+"concentration"
+],
+"say": "suh·MAH·dee",
+"ipa": "/səˈmɑdi/",
+"tts": false,
+"note": "心专注一境的甚深定。 区分：「三摩地」是梵文音译，「等持」是意译，指同一种定。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཏིང་ངེ་འཛིན།",
+"skt": "samādhi"
+},
+{
+"id": "cv1-0355",
+"rank": 355,
+"zh": "等持",
+"en": "samādhi",
+"alt": [
+"meditative stabilization",
+"absorption"
+],
+"say": "suh·MAH·dee",
+"ipa": "/səˈmɑdi/",
+"tts": false,
+"note": "区分：「等持」是意译，「三摩地」是梵文音译，指同一种定。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཏིང་ངེ་འཛིན།",
+"skt": "samādhi"
+},
+{
+"id": "cv1-0356",
+"rank": 356,
+"zh": "神通",
+"en": "miraculous powers",
+"alt": [
+"supernatural powers",
+"clairvoyance"
+],
+"say": "mih·RAK·yuh·lus POW·erz",
+"ipa": "/mɪˈrækjələs ˈpaʊɚz/",
+"tts": true,
+"note": "修行附带的超常能力，不应执着。",
+"ex": "May I accomplish all the miraculous powers of enlightenment! Extent of the Aspiration",
+"exzh": "了达一切神通力",
+"src": "The King of Aspiration Prayers: Samantabhadra’s “Aspiration to Good Actions” / 普贤行愿品",
+"bo": "མངོན་པར་ཤེས་པ།",
+"skt": "abhijñā"
+},
+{
+"id": "cv1-0357",
+"rank": 357,
+"zh": "四魔",
+"en": "four māras",
+"alt": [
+"four demons"
+],
+"say": "FOR MAH·ruhz",
+"ipa": "/fɔr ˈmɑrəz/",
+"tts": false,
+"note": "蕴魔、烦恼魔、死魔、天子魔。",
+"ex": "You are the one who dispels all fear of the four māras!",
+"exzh": "遣除四魔诸怖畏",
+"src": "The Prayer and Offering to ‘The Great Lion, Gesar the Jewel’, / Ṳ萨ቊ王ㅿ护法供",
+"bo": "བདུད་བཞི།",
+"skt": "caturmāra"
+},
+{
+"id": "cv1-0358",
+"rank": 358,
+"zh": "魔",
+"en": "Māra",
+"alt": [
+"demon",
+"obstructing force"
+],
+"say": "MAH·ruh",
+"ipa": "/ˈmɑrə/",
+"tts": false,
+"note": "障碍修行的力量，内外皆有。",
+"ex": "Destroyer of the most powerful demons.",
+"exzh": "摧毁一切凶猛魔",
+"src": "The Praise to Tārā / 二十一度母赞",
+"bo": "བདུད།",
+"skt": "māra"
+},
+{
+"id": "cv1-0359",
+"rank": 359,
+"zh": "劫",
+"en": "kalpa",
+"alt": [
+"eon",
+"age"
+],
+"say": "KUL·puh",
+"ipa": "/ˈkʌlpə/",
+"tts": false,
+"note": "极长的时间单位。",
+"ex": "And practise these in every age to come! 10. Aspiration to Acquire Inexhaustible Treasure",
+"exzh": "尽未来劫常修习",
+"src": "The King of Aspiration Prayers: Samantabhadra’s “Aspiration to Good Actions” / 普贤行愿品",
+"bo": "བསྐལ་པ།",
+"skt": "kalpa"
+},
+{
+"id": "cv1-0360",
+"rank": 360,
+"zh": "须弥山",
+"en": "Mount Meru",
+"alt": [
+"Sumeru"
+],
+"say": "MOWNT MAY·roo",
+"ipa": "/maʊnt ˈmeɪru/",
+"tts": false,
+"note": "佛教宇宙观中世界中心的大山。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "meru"
+},
+{
+"id": "cv1-0361",
+"rank": 361,
+"zh": "佛刹",
+"en": "buddha field",
+"alt": [
+"buddha realm",
+"pure realm"
+],
+"say": "BOO·duh FEELD",
+"ipa": "/ˈbudə fild/",
+"tts": true,
+"note": "佛所教化的世界。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "སངས་རྒྱས་ཀྱི་ཞིང་།",
+"skt": "buddhakṣetra"
+},
+{
+"id": "cv1-0362",
+"rank": 362,
+"zh": "十方",
+"en": "ten directions",
+"alt": [
+"all directions"
+],
+"say": "TEN duh·REK·shunz",
+"ipa": "/tɛn dəˈrɛkʃənz/",
+"tts": true,
+"note": "东西南北、四维、上下，指一切处。",
+"ex": "All you Buddhas who dwell in the ten directions",
+"exzh": "桑吉炯丹第 檀嘉当 祈请十方一切出有坏正等觉",
+"src": "The Ritual for the Bodhisattva Vow / 普贤七支供",
+"bo": "ཕྱོགས་བཅུ།",
+"skt": "daśadiś"
+},
+{
+"id": "cv1-0363",
+"rank": 363,
+"zh": "三世",
+"en": "three times",
+"alt": [
+"past, present and future"
+],
+"say": "THREE TYMZ",
+"ipa": "/θri taɪmz/",
+"tts": true,
+"note": "过去、现在、未来。",
+"ex": "All the victorious buddhas of past, present and future",
+"exzh": "三世一切善逝佛",
+"src": "Aspiration to be Cared For in Every Lifetime / 生生世世᩺਍愿文",
+"bo": "དུས་གསུམ།",
+"skt": "tryadhvan"
+},
+{
+"id": "cv1-0364",
+"rank": 364,
+"zh": "三界",
+"en": "three realms",
+"alt": [
+"three worlds"
+],
+"say": "THREE RELMZ",
+"ipa": "/θri rɛlmz/",
+"tts": true,
+"note": "欲界、色界、无色界。",
+"ex": "The sounds of laughter of your unimpeded speech reaches the three worlds.",
+"exzh": "无灭笑声召三界",
+"src": "Wang Dü: ‘The Great Cloud of Blessings’ — The Prayer which Magnetizes All that Appears and All that Exists / 怀业祈祷文",
+"bo": "ཁམས་གསུམ།",
+"skt": "tridhātu"
+},
+{
+"id": "cv1-0365",
+"rank": 365,
+"zh": "世间",
+"en": "world",
+"alt": [
+"worldly",
+"saṃsāric world"
+],
+"say": "WURLD",
+"ipa": "/wɝld/",
+"tts": true,
+"note": "有烦恼、会坏灭的世界；也指世俗。",
+"ex": "And act for all beings in the world,",
+"exzh": "世间道中得解脱",
+"src": "The King of Aspiration Prayers: Samantabhadra’s “Aspiration to Good Actions” / 普贤行愿品",
+"bo": "འཇིག་རྟེན། | འཇིག་རྟེན་གྱི་ཁམས།",
+"skt": "loka"
+},
+{
+"id": "cv1-0366",
+"rank": 366,
+"zh": "出世间",
+"en": "transcendent",
+"alt": [
+"beyond the world",
+"supramundane"
+],
+"say": "tran·SEN·dunt",
+"ipa": "/trænˈsɛndənt/",
+"tts": true,
+"note": "超出轮回世间的。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "འཇིག་རྟེན་ལས་འདས་པ།",
+"skt": "lokottara"
+},
+{
+"id": "cv1-0367",
+"rank": 367,
+"zh": "八风",
+"en": "eight worldly concerns",
+"alt": [
+"eight worldly dharmas"
+],
+"say": "AYT WURLD·lee kun·SURNZ",
+"ipa": "/eɪt ˈwɝldli kənˈsɝnz/",
+"tts": true,
+"note": "利衰、毁誉、称讥、苦乐。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རླུང་བརྒྱད།",
+"skt": "aṣṭalokadharma"
+},
+{
+"id": "cv1-0368",
+"rank": 368,
+"zh": "甘露",
+"en": "nectar",
+"alt": [
+"amṛta",
+"ambrosia"
+],
+"say": "NEK·ter",
+"ipa": "/ˈnɛktɚ/",
+"tts": true,
+"note": "象征加持与智慧的妙药。",
+"ex": "And accept these offerings of samaya substances, amṛta and torma;",
+"exzh": "享誓言物甘露食",
+"src": "Brief Prayer to Gesar / Ṳ萨ቊ王ㅿ护法供",
+"bo": "བདུད་རྩི།",
+"skt": "amṛta"
+},
+{
+"id": "cv1-0369",
+"rank": 369,
+"zh": "莲花",
+"en": "lotus",
+"alt": [
+"padma"
+],
+"say": "LOH·tus",
+"ipa": "/ˈloʊtəs/",
+"tts": true,
+"note": "出淤泥而不染，象征清净。",
+"ex": "In the heart of a lotus flower,",
+"exzh": "莲花蕊茎上",
+"src": "The Seven Line Prayer / 七句祈祷文",
+"bo": "པད་མ།",
+"skt": "padma"
+},
+{
+"id": "cv1-0370",
+"rank": 370,
+"zh": "月轮",
+"en": "moon disc",
+"alt": [
+"moon seat"
+],
+"say": "MOON DISK",
+"ipa": "/mun dɪsk/",
+"tts": true,
+"note": "观想本尊时的座垫，象征菩提心。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": "candramaṇḍala"
+},
+{
+"id": "cv1-0371",
+"rank": 371,
+"zh": "众生无边誓愿度",
+"en": "vowing to free all beings",
+"alt": [
+"liberate all beings"
+],
+"say": "VOW·ing tuh FREE AWL BEE·ingz",
+"ipa": "/ˈvaʊɪŋ tə fri ɔl ˈbiɪŋz/",
+"tts": true,
+"note": "菩萨四弘誓愿之首，发心的核心。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0372",
+"rank": 372,
+"zh": "愿一切众生具乐",
+"en": "may all beings have happiness",
+"alt": [
+"may all sentient beings have happiness and its causes"
+],
+"say": "MAY AWL BEE·ingz HAV HAP·ee·nis",
+"ipa": "/meɪ ɔl ˈbiɪŋz hæv ˈhæpinəs/",
+"tts": true,
+"note": "四无量心偈的第一句，修慈心。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0373",
+"rank": 373,
+"zh": "三殊胜",
+"en": "three excellences",
+"alt": [
+"three noble principles",
+"three supreme methods"
+],
+"say": "THREE EK·suh·lun·siz",
+"ipa": "/θri ˈɛksələnsɪz/",
+"tts": true,
+"note": "前行发心、正行无缘、后行回向，每座修法的框架。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "དམ་པ་གསུམ།",
+"skt": ""
+},
+{
+"id": "cv1-0374",
+"rank": 374,
+"zh": "正行",
+"en": "main practice",
+"alt": [
+"actual practice",
+"main part"
+],
+"say": "MAYN PRAK·tis",
+"ipa": "/meɪn ˈpræktɪs/",
+"tts": true,
+"note": "一座修法的主体部分。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0375",
+"rank": 375,
+"zh": "无缘",
+"en": "non-referential",
+"alt": [
+"without reference",
+"non-conceptual"
+],
+"say": "non·ref·uh·REN·shul",
+"ipa": "/ˌnɑnˌrɛfəˈrɛnʃəl/",
+"tts": true,
+"note": "不执着能所，安住空性而修。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རྣམ་པར་མི་རྟོག་པ།",
+"skt": "anālambana"
+},
+{
+"id": "cv1-0376",
+"rank": 376,
+"zh": "三轮体空",
+"en": "purity of the three spheres",
+"alt": [
+"threefold purity",
+"three spheres"
+],
+"say": "PYOOR·ih·tee uv thuh THREE SFEERZ",
+"ipa": "/ˈpjʊrɪti əv ðə θri sfɪrz/",
+"tts": true,
+"note": "不执施者、受者、所施物为实有。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "འཁོར་གསུམ།",
+"skt": "trimaṇḍalapariśuddhi"
+},
+{
+"id": "cv1-0377",
+"rank": 377,
+"zh": "有为",
+"en": "compounded",
+"alt": [
+"conditioned",
+"composite"
+],
+"say": "kum·POWN·did",
+"ipa": "/kəmˈpaʊndɪd/",
+"tts": true,
+"note": "因缘和合而生、会变灭的法。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "འདུས་བྱས།",
+"skt": "saṃskṛta"
+},
+{
+"id": "cv1-0378",
+"rank": 378,
+"zh": "无为",
+"en": "uncompounded",
+"alt": [
+"unconditioned",
+"non-composite"
+],
+"say": "un·kum·POWN·did",
+"ipa": "/ˌʌnkəmˈpaʊndɪd/",
+"tts": true,
+"note": "不依因缘造作、不生不灭的法。",
+"ex": "In the nature, which is uncompounded and uncontrived,",
+"exzh": "不改法性本来无为法",
+"src": "The Self-Radiance of Indestructible Awareness and Emptiness : An Aspiration towards the Meaning of / 文殊ཝ഼┗愿文",
+"bo": "འདུས་མ་བྱས།",
+"skt": "asaṃskṛta"
+},
+{
+"id": "cv1-0379",
+"rank": 379,
+"zh": "刹那",
+"en": "moment",
+"alt": [
+"instant",
+"kṣaṇa"
+],
+"say": "MOH·munt",
+"ipa": "/ˈmoʊmənt/",
+"tts": true,
+"note": "极短的时间单位。",
+"ex": "Bless me so that I do not develop wrong views even for an instant",
+"exzh": "刹那邪见亦不生",
+"src": "Aspiration to be Cared For in Every Lifetime / 生生世世᩺਍愿文",
+"bo": "སྐད་ཅིག་མ།",
+"skt": "kṣaṇa"
+},
+{
+"id": "cv1-0380",
+"rank": 380,
+"zh": "如幻",
+"en": "illusion-like",
+"alt": [
+"like an illusion",
+"illusory"
+],
+"say": "ih·LOO·zhun·lyk",
+"ipa": "/ɪˈluʒən laɪk/",
+"tts": true,
+"note": "显现而无实，如魔术幻相。",
+"ex": "where all is realized as like an illusion!",
+"exzh": "如幻解脱及威力",
+"src": "The King of Aspiration Prayers: Samantabhadra’s “Aspiration to Good Actions” / 普贤行愿品",
+"bo": "",
+"skt": "māyopama"
+},
+{
+"id": "cv1-0381",
+"rank": 381,
+"zh": "幻",
+"en": "illusion",
+"alt": [
+"magical illusion"
+],
+"say": "ih·LOO·zhun",
+"ipa": "/ɪˈluʒən/",
+"tts": true,
+"note": "显现却不真实，用来比喻诸法。",
+"ex": "As a dancer in a boundless web of illusions,",
+"exzh": "无量幻网游舞尊",
+"src": "Wang Dü: ‘The Great Cloud of Blessings’ — The Prayer which Magnetizes All that Appears and All that Exists / 怀业祈祷文",
+"bo": "སྒྱུ་མ།",
+"skt": "māyā"
+},
+{
+"id": "cv1-0382",
+"rank": 382,
+"zh": "假立",
+"en": "designation",
+"alt": [
+"imputation",
+"label"
+],
+"say": "dez·ig·NAY·shun",
+"ipa": "/ˌdɛzɪɡˈneɪʃən/",
+"tts": true,
+"note": "依名言安立，并无实体。",
+"ex": "Although we might label a ground to be known,",
+"exzh": "假立所知本基能行道",
+"src": "The Self-Radiance of Indestructible Awareness and Emptiness : An Aspiration towards the Meaning of / 文殊ཝ഼┗愿文",
+"bo": "བཏགས་པ། | གདགས་པ།",
+"skt": "prajñapti"
+},
+{
+"id": "cv1-0383",
+"rank": 383,
+"zh": "平等性",
+"en": "equality",
+"alt": [
+"sameness",
+"evenness"
+],
+"say": "ih·KWOL·ih·tee",
+"ipa": "/ɪˈkwɑlɪti/",
+"tts": true,
+"note": "诸法本性平等无二。",
+"ex": "In the state of great equality of appearance and emptiness,",
+"exzh": "现空广大平等性",
+"src": "Wang Dü: ‘The Great Cloud of Blessings’ — The Prayer which Magnetizes All that Appears and All that Exists / 怀业祈祷文",
+"bo": "མཉམ་པ་ཉིད།",
+"skt": "samatā"
+},
+{
+"id": "cv1-0384",
+"rank": 384,
+"zh": "虚空",
+"en": "space",
+"alt": [
+"sky",
+"open space"
+],
+"say": "SPAYS",
+"ipa": "/speɪs/",
+"tts": true,
+"note": "无碍无边，常比喻心性与法身。",
+"ex": "Your wisdom body is like space,",
+"exzh": "犹如虚空汝之智慧身",
+"src": "The Treasury of Blessings: A Practice of Buddha Śākyamuni / 释迦佛修法仪轨",
+"bo": "ནམ་མཁའ།",
+"skt": "ākāśa"
+},
+{
+"id": "cv1-0385",
+"rank": 385,
+"zh": "安乐",
+"en": "happiness",
+"alt": [
+"bliss",
+"well-being"
+],
+"say": "HAP·ee·nis",
+"ipa": "/ˈhæpinəs/",
+"tts": true,
+"note": "身心的快乐与安稳。",
+"ex": "In the place of wonder and boundless joy and happiness",
+"exzh": "稀有无量之安乐",
+"src": "Brief Sukhāvatī Aspiration / ⮛ᶷ҆愿文",
+"bo": "བདེ་བ།",
+"skt": "sukha"
+},
+{
+"id": "cv1-0386",
+"rank": 386,
+"zh": "果",
+"en": "fruition",
+"alt": [
+"result",
+"fruit"
+],
+"say": "froo·ISH·un",
+"ipa": "/fruˈɪʃən/",
+"tts": true,
+"note": "修行或业因所得的结果。",
+"ex": "Path to be followed, or fruition to be attained,",
+"exzh": "以及所得果位之诸法",
+"src": "The Self-Radiance of Indestructible Awareness and Emptiness : An Aspiration towards the Meaning of / 文殊ཝ഼┗愿文",
+"bo": "འབྲས་བུ།",
+"skt": "phala"
+},
+{
+"id": "cv1-0387",
+"rank": 387,
+"zh": "授记",
+"en": "prophecy",
+"alt": [
+"prediction",
+"to prophesy"
+],
+"say": "PROF·uh·see",
+"ipa": "/ˈprɑfəsi/",
+"tts": true,
+"note": "佛预言某人未来成佛等事。",
+"ex": "And having received a prophecy from the Guide of Limitless Light,",
+"exzh": "获得弥陀授记已",
+"src": "Sukhāvatī Aspiration / ⮛ᶷ҆愿文",
+"bo": "ལུང་དུ་བསྟན་པ།",
+"skt": "vyākaraṇa"
+},
+{
+"id": "cv1-0388",
+"rank": 388,
+"zh": "十力",
+"en": "ten powers",
+"alt": [
+"ten strengths of a buddha"
+],
+"say": "TEN POW·erz",
+"ipa": "/tɛn ˈpaʊɚz/",
+"tts": true,
+"note": "佛具有的十种智慧力量。",
+"ex": "And your enlightened mind is perfectly replete with the qualities of the ten powers —",
+"exzh": "十力功德圆满意",
+"src": "The Sun of Samantabhadra’s Realm The Quintessence of Oceanic Prayers / 文殊ཝ഼┗愿文",
+"bo": "སྟོབས་བཅུ།",
+"skt": "daśabala"
+},
+{
+"id": "cv1-0389",
+"rank": 389,
+"zh": "牟尼",
+"en": "Sage",
+"alt": [
+"Muni",
+"Thubpa"
+],
+"say": "SAYJ",
+"ipa": "/seɪdʒ/",
+"tts": true,
+"note": "「能仁」，对佛的称呼。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཐུབ་པ།",
+"skt": "muni"
+},
+{
+"id": "cv1-0390",
+"rank": 390,
+"zh": "瑜伽",
+"en": "yoga",
+"alt": [
+"practice",
+"union"
+],
+"say": "YOH·guh",
+"ipa": "/ˈjoʊɡə/",
+"tts": true,
+"note": "藏传意为「相应」，指修持本身。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "རྣལ་འབྱོར།",
+"skt": "yoga"
+},
+{
+"id": "cv1-0391",
+"rank": 391,
+"zh": "金刚",
+"en": "vajra",
+"alt": [
+"adamantine",
+"diamond"
+],
+"say": "VAHJ·ruh",
+"ipa": "/ˈvɑdʒrə/",
+"tts": false,
+"note": "坚固不坏，象征空性与方便。 区分：「金刚」是性质，也作前缀（金刚乘、金刚萨埵）；手持的法器叫「金刚杵」。",
+"ex": "Your steed, the supreme vajra horse, beneath its hooves",
+"exzh": "乘骑金刚骏马舞",
+"src": "The Prayer and Offering to ‘The Great Lion, Gesar the Jewel’, / Ṳ萨ቊ王ㅿ护法供",
+"bo": "རྡོ་རྗེ།",
+"skt": "vajra"
+},
+{
+"id": "cv1-0392",
+"rank": 392,
+"zh": "胜幢",
+"en": "victory banner",
+"alt": [
+"banner of victory",
+"dhvaja"
+],
+"say": "VIK·tuh·ree BAN·er",
+"ipa": "/ˈvɪktəri ˈbænɚ/",
+"tts": true,
+"note": "八吉祥之一，象征战胜烦恼魔。",
+"ex": "The eternal banner of victory and the all-powerful wheel:",
+"exzh": "不没胜幢法轮宝",
+"src": "The Verses of the Eight Noble Auspicious Ones / ൙ޡ吉祥亸",
+"bo": "རྒྱལ་མཚན།",
+"skt": "dhvaja"
+},
+{
+"id": "cv1-0393",
+"rank": 393,
+"zh": "八吉祥",
+"en": "eight auspicious symbols",
+"alt": [
+"eight auspicious signs"
+],
+"say": "AYT aw·SPISH·us SIM·bulz",
+"ipa": "/eɪt ɔˈspɪʃəs ˈsɪmbəlz/",
+"tts": true,
+"note": "宝伞、金鱼、宝瓶、莲花、白海螺、吉祥结、胜幢、法轮。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "བཀྲ་ཤིས་རྟགས་བརྒྱད།",
+"skt": "aṣṭamaṅgala"
+},
+{
+"id": "cv1-0394",
+"rank": 394,
+"zh": "三学",
+"en": "three trainings",
+"alt": [
+"three higher trainings"
+],
+"say": "THREE TRAY·ningz",
+"ipa": "/θri ˈtreɪnɪŋz/",
+"tts": true,
+"note": "戒学、定学、慧学。",
+"ex": "With all the qualities of the three trainings perfectly complete,",
+"exzh": "圆满具足三学之功德",
+"src": "Prayer to His Holiness Jigme Phuntsok Rinpoche / 全知麦彭仁波切祈祷文",
+"bo": "བསླབ་པ་གསུམ།",
+"skt": "triśikṣā"
+},
+{
+"id": "cv1-0395",
+"rank": 395,
+"zh": "命",
+"en": "life force",
+"alt": [
+"life",
+"vitality"
+],
+"say": "LYF FORS",
+"ipa": "/laɪf fɔrs/",
+"tts": true,
+"note": "维持生命的力量，常与长寿修法相关。",
+"ex": "As soon as I depart from this life,",
+"exzh": "愿此生临命终时",
+"src": "Sukhāvatī Aspiration / ⮛ᶷ҆愿文",
+"bo": "སྲོག",
+"skt": "jīvita"
+},
+{
+"id": "cv1-0396",
+"rank": 396,
+"zh": "正见",
+"en": "right view",
+"alt": [
+"correct view"
+],
+"say": "RYT VYOO",
+"ipa": "/raɪt vju/",
+"tts": true,
+"note": "对因果与空性的正确认识。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཡང་དག་པའི་ལྟ་བ།",
+"skt": "samyagdṛṣṭi"
+},
+{
+"id": "cv1-0397",
+"rank": 397,
+"zh": "邪见",
+"en": "wrong views",
+"alt": [
+"false views"
+],
+"say": "RAWNG VYOOZ",
+"ipa": "/rɔŋ vjuz/",
+"tts": true,
+"note": "否认因果、三宝等错误见解。",
+"ex": "Bless me so that I do not develop wrong views even for an instant",
+"exzh": "刹那邪见亦不生",
+"src": "Aspiration to be Cared For in Every Lifetime / 生生世世᩺਍愿文",
+"bo": "ལོག་པར་ལྟ་བ།",
+"skt": "mithyādṛṣṭi"
+},
+{
+"id": "cv1-0398",
+"rank": 398,
+"zh": "疑",
+"en": "doubt",
+"alt": [
+"doubts",
+"indecision"
+],
+"say": "DOWT",
+"ipa": "/daʊt/",
+"tts": true,
+"note": "对法义犹豫不定，需靠闻思解决。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ཐེ་ཚོམ།",
+"skt": "vicikitsā"
+},
+{
+"id": "cv1-0399",
+"rank": 399,
+"zh": "懈怠",
+"en": "laziness",
+"alt": [
+"sloth",
+"indolence"
+],
+"say": "LAY·zee·nis",
+"ipa": "/ˈleɪzinəs/",
+"tts": true,
+"note": "对善法提不起劲，精进的反面。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "ལེ་ལོ།",
+"skt": "kausīdya"
+},
+{
+"id": "cv1-0400",
+"rank": 400,
+"zh": "四弘誓愿",
+"en": "four great vows",
+"alt": [
+"four bodhisattva vows"
+],
+"say": "FOR GRAYT VOWZ",
+"ipa": "/fɔr ɡreɪt vaʊz/",
+"tts": true,
+"note": "众生无边誓愿度等四句大愿。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0401",
+"rank": 401,
+"zh": "修心七要",
+"en": "seven points of mind training",
+"alt": [
+"Seven-Point Mind Training"
+],
+"say": "SEV·un POYNTS uv MYND TRAY·ning",
+"ipa": "/ˈsɛvən pɔɪnts əv maɪnd ˈtreɪnɪŋ/",
+"tts": true,
+"note": "阿底峡传承的修心法要。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv1-0402",
+"rank": 402,
+"zh": "道",
+"en": "path",
+"alt": [
+"the path",
+"spiritual path"
+],
+"say": "PATH",
+"ipa": "/pæθ/",
+"tts": true,
+"note": "从凡夫到成佛的修行次第与方法。",
+"ex": "Root and lineage gurus, guide me along the path.",
+"exzh": "根本传承师引道",
+"src": "Transference: Enlightenment Without Meditation from The Heart-Essence / 嗏䫜ᗹ儉䎻度法",
+"bo": "ལམ།",
+"skt": "mārga"
+}
+]
 }
