@@ -5,15 +5,16 @@
   'use strict';
 
   var F = window.FSRS;
-  var scheduler = F.fsrs(F.generatorParameters({ request_retention: 0.9, maximum_interval: 3650, enable_fuzz: true }));
+  // 不用分钟级的学习步：本轮里没记住的靠「本轮再来」练熟，FSRS 只记每个词当天第一次的结果
+  var scheduler = F.fsrs(F.generatorParameters({ request_retention: 0.9, maximum_interval: 3650, enable_fuzz: true, learning_steps: [], relearning_steps: [] }));
   var Rating = F.Rating;
-  var GRADES = [Rating.Again, Rating.Hard, Rating.Good, Rating.Easy];
-  var GRADE_LABELS = ['忘了', '难', '记得', '很熟'];
+  var GRADES = [Rating.Again, Rating.Good];
+  var GRADE_LABELS = ['不记得', '记得'];
+  var GROUP = 5;                   // 新词每组 5 个：先逐个认识，再打乱考
   var USERS = ['w', '同修'];
   var KEY = 'dv1:';
   var DAY_START_HOUR = 4;          // 早上 4 点换日，晚课后学的仍算当天
   var MATURE_DAYS = 21;            // 间隔满 21 天算「已熟」
-  var REQUEUE_WITHIN_MIN = 20;     // 20 分钟内到期的卡，本轮稍后再出
   var PAGE = 60;
   var DEFAULTS = { newPerDay: 10, reviewLimit: 40, slowRate: 0.6, swipe: false };
 
@@ -156,17 +157,19 @@
         if (!U.cards[WORDS[i].id]) newIds.push(WORDS[i].id);
       }
     }
-    // 先复习，新词每隔几张插一个，学习中的放最前
-    var q = learn.map(function (x) { return x[0]; });
-    var r = rev.map(function (x) { return x[0]; });
-    var gap = newIds.length ? Math.max(1, Math.floor(r.length / newIds.length)) : 0;
-    var ri = 0;
-    newIds.forEach(function (id) {
-      for (var k = 0; k < gap && ri < r.length; k++) q.push(r[ri++]);
-      q.push(id);
-    });
-    while (ri < r.length) q.push(r[ri++]);
+    // 先复习（到期的），再学新词：每组先逐个认识（i），整组看完后打乱顺序考（q）
+    var q = learn.concat(rev).map(function (x) { return { id: x[0], m: 't' }; });
+    for (var g = 0; g < newIds.length; g += GROUP) {
+      var grp = newIds.slice(g, g + GROUP);
+      grp.forEach(function (id) { q.push({ id: id, m: 'i' }); });
+      shuffle(grp.slice()).forEach(function (id) { q.push({ id: id, m: 'q' }); });
+    }
     return q;
+  }
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
   }
 
   /* ---------- 读音 ---------- */
@@ -209,64 +212,6 @@
     speak(w.en, rate);
     if (w.tts === false) toast('手机语音读梵藏词不准，请以拼读为准');
   }
-  function humanUrl(w) {
-    var q = encodeURIComponent(w.en.replace(/^the\s+/i, ''));
-    return w.tts === false ? 'https://youglish.com/pronounce/' + q + '/english' : 'https://www.merriam-webster.com/dictionary/' + q;
-  }
-
-  /* ---------- 录我读 ---------- */
-  var rec = { stream: null, mr: null, chunks: [], url: null, state: 0, wantStop: false };
-  function recSupported() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
-  function recStart() {
-    if (!recSupported()) { toast('这个浏览器不支持录音'); return; }
-    stopAudio();
-    rec.state = 1; rec.wantStop = false; paintRec();
-    var go = function (stream) {
-      rec.stream = stream;
-      var mime = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].filter(function (m) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m); })[0];
-      try { rec.mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
-      catch (e) { rec.state = 0; paintRec(); toast('录音启动失败'); return; }
-      rec.chunks = [];
-      rec.mr.ondataavailable = function (e) { if (e.data && e.data.size) rec.chunks.push(e.data); };
-      rec.mr.onstop = function () {
-        if (rec.url) URL.revokeObjectURL(rec.url);
-        var blob = new Blob(rec.chunks, { type: rec.mr.mimeType || 'audio/mp4' });
-        rec.url = blob.size ? URL.createObjectURL(blob) : null;
-        rec.state = rec.url ? 2 : 0; paintRec();
-        if (rec.url) playMine();
-      };
-      rec.mr.start();
-      if (rec.wantStop) recStop();
-    };
-    if (rec.stream && rec.stream.active) go(rec.stream);
-    else navigator.mediaDevices.getUserMedia({ audio: true }).then(go).catch(function () {
-      rec.state = 0; paintRec(); toast('没有麦克风权限：请在设置里允许');
-    });
-  }
-  function recStop() {
-    if (rec.state !== 1) return;
-    if (!rec.mr || rec.mr.state !== 'recording') { rec.wantStop = true; return; }
-    rec.mr.stop();
-  }
-  function recReset() {
-    if (rec.mr && rec.mr.state === 'recording') { try { rec.mr.stop(); } catch (e) {} }
-    if (rec.url) URL.revokeObjectURL(rec.url);
-    rec.url = null; rec.state = 0; rec.mr = null;
-  }
-  function recRelease() {
-    recReset();
-    if (rec.stream) { rec.stream.getTracks().forEach(function (t) { t.stop(); }); rec.stream = null; }
-  }
-  function playMine() { if (!rec.url) return; stopAudio(); var a = new Audio(rec.url); curAudio = a; a.play().catch(function () {}); }
-  function paintRec() {
-    var b = document.querySelector('.rec');
-    if (!b) return;
-    b.classList.toggle('on', rec.state === 1);
-    b.textContent = rec.state === 1 ? '松开结束' : (rec.state === 2 ? '按住重录' : '按住 录我读');
-    var mine = document.getElementById('recLinks');
-    if (mine) mine.hidden = rec.state !== 2;
-  }
-
   /* ---------- 界面状态 ---------- */
   var S = {
     screen: 'home', queue: [], total: 0, done: 0, cur: null, hist: [], missed: [], played: '',
@@ -309,15 +254,16 @@
     }).join('');
   }
   function render() {
-    var studying = S.screen === 'front' || S.screen === 'back' || S.screen === 'done';
+    var studying = S.screen === 'front' || S.screen === 'back' || S.screen === 'intro' || S.screen === 'done';
     $app.classList.toggle('studying', studying);
     document.getElementById('tabbar').innerHTML = navHtml();
     document.getElementById('topnav').innerHTML = navHtml() + '<span class="sp"></span><span class="who">' + esc(G.user) + '</span>';
     var h = '';
     switch (S.screen) {
       case 'front': h = frontHtml(); break;
-      case 'back': h = answerHtml(BY_ID[S.cur], true); break;
-      case 'word': h = answerHtml(BY_ID[S.wordId], false); break;
+      case 'intro': h = answerHtml(BY_ID[S.cur], 'intro'); break;
+      case 'back': h = answerHtml(BY_ID[S.cur], 'rate'); break;
+      case 'word': h = answerHtml(BY_ID[S.wordId], ''); break;
       case 'done': h = doneHtml(); break;
       case 'library': h = libraryHtml(); break;
       case 'settings': h = settingsHtml(); break;
@@ -326,7 +272,6 @@
     }
     $main.innerHTML = h;
     $main.scrollTop = 0;
-    paintRec();
   }
 
   function homeHtml() {
@@ -354,35 +299,41 @@
   function studyTop() {
     var pos = Math.min(S.done + 1, S.total);
     var pct = S.total ? Math.min(100, (S.done + (S.screen === 'back' ? 1 : 0.5)) / S.total * 100) : 0;
+    var m = S.item ? S.item.m : 't';
+    var lab = m === 'i' ? '认识新词' : m === 'q' ? '考新词' : (S.item.drill ? '再来一次' : '复习');
     return '<div class="progress"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
-      '<div class="studybar"><button data-act="end">结束</button><span>' + pos + ' / ' + S.total + '</span>' +
+      '<div class="studybar"><button data-act="end">结束</button><span>' + lab + ' · ' + pos + ' / ' + S.total + '</span>' +
       '<button data-act="undo"' + (S.hist.length ? '' : ' disabled') + '>撤销</button></div>';
   }
 
   function frontHtml() {
     var w = BY_ID[S.cur];
-    var isNew = !U.cards[S.cur];
     return '<div class="stack">' + studyTop() +
       '<div class="page front">' +
       '<button class="hit" data-act="flip" aria-label="翻开"><span class="zh">' + esc(w.zh) + '</span>' +
       (w.note ? '<span class="gloss">' + esc(w.note) + '</span>' : '') +
       '<span class="hint">先说出英文，点任意处翻开</span></button>' +
       '<button class="btn-main" data-act="flip">翻开</button>' +
-      (isNew ? '<button class="skip" data-act="known">已会，跳过</button>' : '') +
       '</div></div>';
   }
 
-  function answerHtml(w, rating) {
+  var SPK = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.5 9.2v5.6h3.8L12 18.6V5.4L7.3 9.2z" fill="currentColor"/><path d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  function answerHtml(w, mode) {
     if (!w) return homeHtml();
-    var h = '<div class="stack">' + (rating ? studyTop() : '');
-    h += '<div class="page answer' + (rating ? '' : ' word') + '" id="answer">';
-    if (!rating) h += '<button class="back" data-act="tab" data-v="' + (S.from || 'library') + '">返回' + (S.from === 'done' ? '' : '词库') + '</button>';
+    var rating = mode === 'rate';
+    var h = '<div class="stack">' + (mode ? studyTop() : '');
+    h += '<div class="page answer' + (mode ? '' : ' word') + '" id="answer">';
+    if (!mode) h += '<button class="back" data-act="tab" data-v="' + (S.from || 'library') + '">返回' + (S.from === 'done' ? '' : '词库') + '</button>';
     h += '<div class="cols"><div class="col">';
     h += '<div class="zh">' + esc(w.zh) + '</div>';
     h += '<div class="word-en">' + esc(w.en) + '</div>';
+    var bN = '<button class="ico' + (S.played === 'n' ? ' on' : '') + '" data-act="play" aria-label="朗读">' + SPK + '</button>';
+    var bS = '<button class="ico' + (S.played === 's' ? ' on' : '') + '" data-act="slow" aria-label="慢读">' + SPK + '<span>慢</span></button>';
     h += '<div class="say">';
-    if (w.say) h += '<span class="k">拼读</span><span class="v">' + sayHtml(w.say) + '</span>';
-    if (w.ipa) h += '<span class="k">音标</span><span class="v ipa">' + esc(w.ipa) + '</span>';
+    if (w.say) h += '<span class="k">拼读</span><span class="v">' + sayHtml(w.say) + '</span>' + bN;
+    if (w.ipa) h += '<span class="k">音标</span><span class="v ipa">' + esc(w.ipa) + '</span>' + bS;
+    if (!w.say && !w.ipa) h += '<span></span><span></span><span>' + bN + bS + '</span>';
+    else if (!w.say || !w.ipa) h += '<span></span><span></span>' + (w.say ? bS : bN);
     h += '</div>';
     var norm = function (x) { return String(x).toLowerCase().replace(/^(the|a|an)\s+/, '').trim(); };
     var alts = (w.alt || []).filter(function (a, k, arr) {
@@ -400,21 +351,16 @@
     if (w.bo || w.skt) h += '<div class="bo">' + (w.bo ? '<span class="t" lang="bo">' + esc(w.bo) + '</span>' : '') + (w.bo && w.skt ? '　' : '') + (w.skt ? '<i>' + esc(w.skt) + '</i>' : '') + '</div>';
     h += '</div></div><div class="spacer" style="min-height:12px"></div>';
     h += '<div class="actions">';
-    var std = w.tts === false && w.audio ? '标准读音' : '正常读';
-    h += '<div class="plays"><button class="pb' + (S.played === 'n' ? ' on' : '') + '" data-act="play">' + std + '</button>' +
-      '<button class="pb' + (S.played === 's' ? ' on' : '') + '" data-act="slow">慢读</button>' +
-      '<a href="' + esc(humanUrl(w)) + '" target="_blank" rel="noopener">听真人</a></div>';
-    if (recSupported()) {
-      h += '<div class="recrow"><button class="rec" data-rec="1">按住 录我读</button>' +
-        '<span id="recLinks" hidden><button class="lnk" data-act="mine">我的</button><button class="lnk" data-act="std">标准</button></span></div>';
-    }
-    if (rating) {
-      var now = new Date(), card = getCard(S.cur) || F.createEmptyCard(now), prev = scheduler.repeat(card, now);
+    if (mode === 'intro') {
+      h += '<button class="btn-main" data-act="gotit">记住了</button><button class="skip" data-act="known">早就会了，不用学</button>';
+    } else if (rating) {
+      var drill = S.item && S.item.drill, now = new Date(), card = getCard(S.cur) || F.createEmptyCard(now);
+      var prev = drill ? null : scheduler.repeat(card, now);
       h += '<div class="rates">' + GRADES.map(function (g, i) {
-        var due = new Date(prev[g].card.due);
-        return '<button data-act="rate" data-v="' + i + '"><b>' + GRADE_LABELS[i] + '</b><small>' + fmtInterval(due - now) + '</small></button>';
+        var sub = drill ? (i ? '这轮过了' : '稍后再来') : (i ? fmtInterval(new Date(prev[g].card.due) - now) : '稍后再来');
+        return '<button data-act="rate" data-v="' + i + '"><b>' + GRADE_LABELS[i] + '</b><small>' + sub + '</small></button>';
       }).join('') + '</div>';
-      if (U.settings.swipe) h += '<div class="swipehint">← 左滑 忘了　·　右滑 记得 →</div>';
+      if (U.settings.swipe) h += '<div class="swipehint">← 左滑 不记得　·　右滑 记得 →</div>';
     }
     h += '</div></div></div>';
     return h;
@@ -423,10 +369,10 @@
   function doneHtml() {
     var h = '<div class="page done"><h1>今日已毕</h1><div class="sub">复习 ' + Object.keys(S.words || {}).length + ' 词</div>';
     if (S.missed.length) {
-      h += '<div class="lab">今天忘了的，稍后会再出现</div><div class="list">';
+      h += '<div class="lab">今天没记住的，明天会再出现</div><div class="list">';
       S.missed.forEach(function (id) {
         var w = BY_ID[id]; if (!w) return;
-        h += '<div class="li"><button class="main-hit" data-act="open" data-v="' + esc(id) + '" data-from="done"><span class="z">' + esc(w.zh) + '</span><span class="en-col"><b>' + esc(w.en) + '</b></span></button><button class="read" data-act="read" data-v="' + esc(id) + '">读</button></div>';
+        h += '<div class="li"><button class="main-hit" data-act="open" data-v="' + esc(id) + '" data-from="done"><span class="z">' + esc(w.zh) + '</span><span class="en-col"><b>' + esc(w.en) + '</b></span></button><button class="read" data-act="read" data-v="' + esc(id) + '" aria-label="朗读">' + SPK + '</button></div>';
       });
       h += '</div>';
     }
@@ -458,7 +404,7 @@
       h += '<div class="li"><button class="main-hit" data-act="open" data-v="' + esc(w.id) + '" data-from="library">' +
         '<span class="sdot ' + st + '" role="img" aria-label="' + STATUS_ZH[st] + '"></span>' +
         '<span class="z">' + esc(w.zh) + '</span><span class="en-col"><b>' + esc(w.en) + '</b>' + (w.say ? '<small>' + esc(w.say) + '</small>' : '') + '</span></button>' +
-        '<button class="read" data-act="read" data-v="' + esc(w.id) + '">读</button></div>';
+        '<button class="read" data-act="read" data-v="' + esc(w.id) + '" aria-label="朗读">' + SPK + '</button></div>';
     });
     h += '</div>';
     if (list.length > S.shown) h += '<button class="more" data-act="more">显示更多（还有 ' + (list.length - S.shown) + ' 词）</button>';
@@ -505,40 +451,45 @@
     next();
   }
   function next() {
-    recReset();
     S.played = '';
-    if (!S.queue.length) { S.screen = 'done'; S.cur = null; recRelease(); render(); return; }
-    S.cur = S.queue.shift();
-    S.screen = 'front';
+    if (!S.queue.length) { S.screen = 'done'; S.cur = null; S.item = null; render(); return; }
+    S.item = S.queue.shift();
+    S.cur = S.item.id;
+    S.screen = S.item.m === 'i' ? 'intro' : 'front';
     render();
   }
   function snapshot() {
     var t = today();
     return {
-      id: S.cur, prev: U.cards[S.cur] ? JSON.parse(JSON.stringify(U.cards[S.cur])) : null,
-      day: { n: t.n, r: t.r }, queue: S.queue.slice(), total: S.total, done: S.done, missed: S.missed.slice(), words: Object.assign({}, S.words)
+      id: S.cur, item: S.item, prev: U.cards[S.cur] ? JSON.parse(JSON.stringify(U.cards[S.cur])) : null,
+      day: { n: t.n, r: t.r }, queue: S.queue.map(function (x) { return Object.assign({}, x); }), total: S.total, done: S.done, missed: S.missed.slice(), words: Object.assign({}, S.words)
     };
   }
   function rate(i) {
-    var id = S.cur, now = new Date(), t = today();
+    var it = S.item, id = it.id, now = new Date(), t = today();
     var snap = snapshot();
-    var existing = getCard(id);
-    var card = existing || F.createEmptyCard(now);
-    var wasReview = existing && existing.state === 2;
-    var res = scheduler.next(card, now, GRADES[i]);
-    U.cards[id] = { c: res.card };
-    if (!existing) t.n++; else if (wasReview) t.r++;
-    if (i === 0 && S.missed.indexOf(id) < 0) S.missed.push(id);
+    if (!it.drill) {
+      // 每个词每轮只把第一次的结果交给 FSRS
+      var existing = getCard(id);
+      var res = scheduler.next(existing || F.createEmptyCard(now), now, GRADES[i]);
+      U.cards[id] = { c: res.card };
+      if (!existing) t.n++; else t.r++;
+    }
+    if (i === 0) {
+      if (S.missed.indexOf(id) < 0) S.missed.push(id);
+      // 没记住：隔几张再考，直到这轮记得为止
+      S.queue.splice(Math.min(3, S.queue.length), 0, { id: id, m: it.m === 'i' ? 'q' : it.m, drill: true });
+      S.total++;
+    }
     S.hist.push(snap);
     S.done++;
     S.words[id] = 1;
-    var dueIn = new Date(res.card.due) - now;
-    // 只有「忘了」的本轮稍后再出现；其他学习中的卡留到下一轮，进度分母不跳
-    if (i === 0 && dueIn <= REQUEUE_WITHIN_MIN * 60e3 && S.queue.length) {
-      S.queue.splice(Math.min(3, S.queue.length), 0, id);
-      S.total++;
-    }
     saveUser();
+    next();
+  }
+  function gotIt() {
+    S.hist.push(snapshot());
+    S.done++;
     next();
   }
   function markKnown() {
@@ -546,17 +497,12 @@
     var snap = snapshot();
     var res = scheduler.next(F.createEmptyCard(now), now, Rating.Easy);
     U.cards[id] = { c: res.card, known: true };
+    var before = S.queue.length;
+    S.queue = S.queue.filter(function (x) { return x.id !== id; });
+    S.total -= before - S.queue.length;
     S.hist.push(snap);
     S.done++;
     S.words[id] = 1;
-    // 不占当天新词名额：补一个新词进来
-    var t = today();
-    if (!counts().backlog && t.n < U.settings.newPerDay) {
-      for (var k = 0; k < WORDS.length; k++) {
-        var nid = WORDS[k].id;
-        if (!U.cards[nid] && S.queue.indexOf(nid) < 0) { S.queue.push(nid); S.total++; break; }
-      }
-    }
     saveUser();
     next();
   }
@@ -566,9 +512,8 @@
     if (s.prev) U.cards[s.id] = s.prev; else delete U.cards[s.id];
     var t = today(); t.n = s.day.n; t.r = s.day.r;
     S.queue = s.queue; S.total = s.total; S.done = s.done; S.missed = s.missed; S.words = s.words;
-    S.cur = s.id; S.screen = 'back'; S.played = '';
+    S.cur = s.id; S.item = s.item; S.screen = s.item.m === 'i' ? 'intro' : 'back'; S.played = '';
     saveUser();
-    recReset();
     render();
   }
 
@@ -625,20 +570,19 @@
     if (!b || b.disabled) return;
     var act = b.getAttribute('data-act'), v = b.getAttribute('data-v');
     switch (act) {
-      case 'tab': if (S.screen === 'front' || S.screen === 'back') recRelease(); S.screen = v; S.shown = PAGE; render(); break;
+      case 'tab': stopAudio(); S.screen = v; S.shown = PAGE; render(); break;
       case 'start': startSession(); break;
       case 'flip': S.screen = 'back'; S.played = ''; render(); break;
       case 'known': markKnown(); break;
+      case 'gotit': gotIt(); break;
       case 'rate': rate(Number(v)); break;
       case 'undo': undo(); break;
-      case 'end': recRelease(); stopAudio(); S.screen = S.done ? 'done' : 'home'; render(); break;
+      case 'end': stopAudio(); S.screen = S.done ? 'done' : 'home'; render(); break;
       case 'play': S.played = 'n'; markPlayed(); playWord(curWord(), false); break;
       case 'slow': S.played = 's'; markPlayed(); playWord(curWord(), true); break;
-      case 'std': playWord(curWord(), false); break;
-      case 'mine': playMine(); break;
       case 'playEx': var w = curWord(); if (w && w.ex) speak(w.ex, 0.85); break;
       case 'read': if (BY_ID[v]) playWord(BY_ID[v], false); break;
-      case 'open': S.wordId = v; S.from = b.getAttribute('data-from') || 'library'; S.screen = 'word'; S.played = ''; recReset(); render(); break;
+      case 'open': S.wordId = v; S.from = b.getAttribute('data-from') || 'library'; S.screen = 'word'; S.played = ''; render(); break;
       case 'filter': S.filter = v; S.shown = PAGE; refreshLib(); markFilters(); break;
       case 'more': S.shown += PAGE; refreshLib(); break;
       case 'user': if (G.user !== v) { G.user = v; saveGlobal(); U = userData(v); toast('已切换到 ' + v); } render(); break;
@@ -652,7 +596,7 @@
   });
   function curWord() { return BY_ID[S.screen === 'word' ? S.wordId : S.cur]; }
   function markPlayed() {
-    var bs = document.querySelectorAll('.plays .pb');
+    var bs = document.querySelectorAll('.say .ico');
     if (bs[0]) bs[0].classList.toggle('on', S.played === 'n');
     if (bs[1]) bs[1].classList.toggle('on', S.played === 's');
   }
@@ -676,24 +620,18 @@
     e.target.value = '';
   });
 
-  // 按住录音
+  // 左右滑评分
+  var swipeX = null, swipeY = null;
   document.addEventListener('pointerdown', function (e) {
-    var b = e.target.closest('[data-rec]');
-    if (b) { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) {} recStart(); return; }
     if (S.screen === 'back' && U.settings.swipe && e.target.closest('#answer') && !e.target.closest('button,a')) { swipeX = e.clientX; swipeY = e.clientY; }
   });
-  var swipeX = null, swipeY = null;
-  function endRec(e) { if (e.target.closest && e.target.closest('[data-rec]')) recStop(); else if (rec.state === 1) recStop(); }
   document.addEventListener('pointerup', function (e) {
-    endRec(e);
     if (swipeX != null && S.screen === 'back') {
       var dx = e.clientX - swipeX, dy = Math.abs(e.clientY - swipeY);
       swipeX = null;
-      if (Math.abs(dx) > 70 && dy < 60) rate(dx > 0 ? 2 : 0);
+      if (Math.abs(dx) > 70 && dy < 60) rate(dx > 0 ? 1 : 0);
     }
   });
-  document.addEventListener('pointercancel', endRec);
-  document.addEventListener('contextmenu', function (e) { if (e.target.closest('[data-rec]')) e.preventDefault(); });
 
   // 回到前台时换日刷新首页
   document.addEventListener('visibilitychange', function () {

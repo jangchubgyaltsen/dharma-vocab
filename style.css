@@ -70,8 +70,8 @@ a { color: inherit; }
 .front .zh { font-size: 40px; font-weight: 700; letter-spacing: 8px; }
 .front .gloss { margin-top: 20px; font-size: 16px; color: var(--muted); line-height: 1.9; max-width: 420px; }
 .front .hint { margin-top: 40px; font-size: 13px; color: var(--muted); }
-.front .btn-main { width: 100%; max-width: 320px; height: 52px; font-size: 17px; letter-spacing: 4px; }
-.front .skip { margin-top: 4px; height: 44px; padding: 0 12px; font-size: 14px; color: var(--muted); }
+.front .btn-main, .actions .btn-main { width: 100%; max-width: 320px; height: 52px; font-size: 17px; letter-spacing: 4px; }
+.front .skip, .actions .skip { margin-top: 4px; height: 44px; padding: 0 12px; font-size: 14px; color: var(--muted); }
 
 /* 答案页 / 词条 */
 .answer { padding: 0 28px; }
@@ -82,7 +82,10 @@ a { color: inherit; }
 .col2 { justify-content: center; }
 .answer .zh { margin-top: 24px; font-size: 28px; font-weight: 700; letter-spacing: 6px; }
 .answer .word-en { margin-top: 10px; font-family: var(--en); font-size: 34px; line-height: 1.2; }
-.say { margin-top: 10px; display: grid; grid-template-columns: auto auto; column-gap: 14px; row-gap: 6px; align-items: baseline; text-align: left; }
+.ico { width: 48px; height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 1px; color: var(--accent); border-radius: 20px; }
+.ico span { font-size: 12px; }
+.ico.on { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.say { margin-top: 10px; display: grid; grid-template-columns: auto auto auto; column-gap: 12px; row-gap: 0; align-items: center; text-align: left; }
 .say .k { font-size: 13px; color: var(--muted); }
 .say .v { font-family: var(--en); font-size: 20px; }
 .say .v.ipa { font-size: 17px; color: var(--muted); }
@@ -101,16 +104,7 @@ a { color: inherit; }
 .gloss2 { margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 420px; }
 
 .actions { align-self: center; width: 100%; max-width: 480px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-bottom: calc(16px + var(--safe-b)); }
-.plays { display: flex; gap: 14px; align-items: center; }
-.plays .pb { border: 1px solid var(--accent); color: var(--accent); width: 112px; height: 44px; font-size: 16px; letter-spacing: 2px; }
-.plays .pb.on { background: var(--accent); color: var(--bg); }
-.plays a { font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; line-height: 44px; }
-.recrow { display: flex; gap: 12px; align-items: center; justify-content: center; width: 100%; min-height: 44px; }
-.rec { border: 1px dashed var(--muted); width: 160px; height: 44px; font-size: 15px; letter-spacing: 2px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-.rec.on { border-color: var(--accent); background: var(--accent); color: var(--bg); }
-.recrow .lnk { height: 44px; padding: 0 6px; font-size: 15px; color: var(--accent); }
-.recmsg { font-size: 12px; color: var(--muted); }
-.rates { width: 100%; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rates { width: 100%; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .rates button { height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
 .rates b { font-weight: 400; font-size: 17px; }
 .rates small { font-size: 11px; color: var(--muted); }
@@ -131,7 +125,7 @@ a { color: inherit; }
 .li .en-col { display: flex; flex-direction: column; gap: 1px; font-family: var(--en); min-width: 0; }
 .li .en-col b { font-weight: 400; font-size: 16px; overflow-wrap: anywhere; }
 .li .en-col small { font-size: 13px; color: var(--muted); }
-.li .read { height: 44px; padding: 0 0 0 12px; font-size: 14px; color: var(--accent); flex-shrink: 0; }
+.li .read { height: 44px; width: 44px; display: inline-flex; align-items: center; justify-content: center; color: var(--accent); flex-shrink: 0; }
 .sdot { width: 8px; height: 8px; border-radius: 4px; flex-shrink: 0; align-self: center; border: 1.5px solid var(--muted); }
 .sdot.learning { border-color: var(--accent); background: var(--accent); }
 .sdot.mature { background: var(--muted); }
