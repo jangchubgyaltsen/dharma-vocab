@@ -26,6 +26,28 @@ def load_counts():
     p = os.path.join(HERE, 'book_spellings.json')
     return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
 
+def load_examples():
+    rows = {}
+    p = os.path.join(HERE, 'book_examples.tsv')
+    if os.path.exists(p):
+        for line in open(p, encoding='utf-8'):
+            if line.strip() and not line.startswith('#'):
+                i, book, ex, zh, flag = line.rstrip('\n').split('\t')
+                rows[i] = (book, ex, zh, flag)
+    return rows
+
+def apply_examples(words):
+    """书中例句替换课诵本例句：一词最多一句，注明书名；中文不是书中原文的标「参考译文」。"""
+    exs, n = load_examples(), 0
+    for w in words:
+        e = exs.get(w['id'])
+        if e:
+            book, ex, zh, flag = e
+            w['ex'], w['exzh'] = ex, zh
+            w['src'] = '慈诚罗珠堪布《' + book + '》' + ('' if flag == 'o' else '，中文为参考译文')
+            n += 1
+    return n
+
 def apply(words):
     terms, counts = load_terms(), load_counts()
     n1 = n2 = 0
@@ -42,11 +64,11 @@ def apply(words):
         if w['en'] != old:
             alt = [x for x in w.get('alt', []) if x.lower() != w['en'].lower() and x.lower() != old.lower()]
             w['alt'] = [old] + alt
-    return n1, n2
+    return n1, n2, apply_examples(words)
 
 if __name__ == '__main__':
     path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'data', 'words.json')
     d = json.load(open(path, encoding='utf-8'))
-    n1, n2 = apply(d['words'])
+    n1, n2, n3 = apply(d['words'])
     json.dump(d, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
-    print(f'书中译法 {n1} 个，去变音符号 {n2} 个', file=sys.stderr)
+    print(f'书中译法 {n1} 个，去变音符号 {n2} 个，书中例句 {n3} 条', file=sys.stderr)

@@ -233,7 +233,7 @@ a { color: inherit; }
 .set.danger span:first-child { color: var(--accent); }
 
 /* 反馈：角落浮着的按钮。平时在右下（底部导航上方）；学习时在右上角空白处，不挡卡片和按钮 */
-.fab { position: fixed; right: 14px; bottom: calc(54px + var(--safe-b) + 14px); z-index: 15; width: 42px; height: 42px; border-radius: 21px;
+.fab { position: fixed; right: 14px; bottom: calc(54px + var(--safe-b) + 64px); z-index: 15; width: 42px; height: 42px; border-radius: 21px;
   display: flex; align-items: center; justify-content: center; color: var(--muted); background: var(--card); border: 1px solid var(--line);
   box-shadow: 0 2px 10px rgba(0,0,0,.10); opacity: .9; }
 .app.studying ~ .fab { bottom: auto; top: calc(var(--safe-t) + 4px); width: 36px; height: 36px; box-shadow: none; }
