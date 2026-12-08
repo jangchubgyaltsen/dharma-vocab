@@ -8,7 +8,32 @@ PRON_TSV：每个词的英文拼读（列：id, say, ipa, tts），say 用「·�
           tts=0 表示手机语音读不准（梵藏词）。
 只输出 App 要用的字段；不放 84000 的定义原文、威利转写或来源明细。
 """
-import argparse, csv, json, sys, datetime
+import argparse, csv, json, os, sys, datetime
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+def load_titles():
+    rows = []
+    path = os.path.join(HERE, 'src_titles.tsv')
+    if os.path.exists(path):
+        for line in open(path, encoding='utf-8'):
+            if line.startswith('#') or '\t' not in line:
+                continue
+            en, zh = line.rstrip('\n').split('\t', 1)
+            rows.append((en.strip(), zh.strip()))
+    rows.sort(key=lambda r: -len(r[0]))
+    return rows
+
+def clean_src(src, titles):
+    """课诵集例句的出处：按英文篇名换成干净的中文篇名；对不上的只留英文篇名。"""
+    if not src:
+        return ''
+    en = src.split(' / ')[0].strip()
+    for key, zh in titles:
+        if en.startswith(key):
+            return '喇荣课诵 · ' + zh
+    short = en.split(':')[0].strip()
+    return '喇荣课诵 · ' + (short if len(short) <= 40 else short[:38] + '…')
 
 def split_alt(s):
     if not s:
@@ -23,6 +48,7 @@ def main():
     ap.add_argument('core'); ap.add_argument('pron'); ap.add_argument('out')
     ap.add_argument('--version', default='v1')
     a = ap.parse_args()
+    titles = load_titles()
     pron = {}
     with open(a.pron, encoding='utf-8', newline='') as f:
         for r in csv.DictReader(f, delimiter='\t'):
@@ -44,7 +70,7 @@ def main():
                 'tts': (p.get('tts') or '1').strip() not in ('0', 'false', 'no'),
                 'note': (r.get('gloss_zh') or '').strip(),
                 'ex': (r.get('ex_en') or '').strip(), 'exzh': (r.get('ex_zh') or '').strip(),
-                'src': (r.get('ex_src') or '').strip(),
+                'src': clean_src((r.get('ex_src') or '').strip(), titles),
                 'bo': (r.get('bo') or '').strip(), 'skt': (r.get('skt') or '').strip(),
             })
     words.sort(key=lambda w: w['rank'])

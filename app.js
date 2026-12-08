@@ -384,7 +384,11 @@
     if (w.say) h += '<span class="k">拼读</span><span class="v">' + sayHtml(w.say) + '</span>';
     if (w.ipa) h += '<span class="k">音标</span><span class="v ipa">' + esc(w.ipa) + '</span>';
     h += '</div>';
-    var tip = w.tip || (w.alt && w.alt.length ? '也说 ' + w.alt.join(' / ') : '');
+    var norm = function (x) { return String(x).toLowerCase().replace(/^(the|a|an)\s+/, '').trim(); };
+    var alts = (w.alt || []).filter(function (a, k, arr) {
+      return norm(a) !== norm(w.en) && arr.findIndex(function (b) { return norm(b) === norm(a); }) === k;
+    });
+    var tip = w.tip || (alts.length ? '也说 ' + alts.join(' / ') : '');
     if (w.tts === false && !w.audio) tip = (tip ? tip + '；' : '') + '梵藏词，手机读不准，以拼读为准';
     if (tip) h += '<div class="tip">' + esc(tip) + '</div>';
     h += '</div><div class="col col2">';
@@ -529,7 +533,8 @@
     S.done++;
     S.words[id] = 1;
     var dueIn = new Date(res.card.due) - now;
-    if (dueIn <= REQUEUE_WITHIN_MIN * 60e3 && S.queue.length) {
+    // 只有「忘了」的本轮稍后再出现；其他学习中的卡留到下一轮，进度分母不跳
+    if (i === 0 && dueIn <= REQUEUE_WITHIN_MIN * 60e3 && S.queue.length) {
       S.queue.splice(Math.min(3, S.queue.length), 0, id);
       S.total++;
     }
