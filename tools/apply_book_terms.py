@@ -48,6 +48,20 @@ def apply_examples(words):
             n += 1
     return n
 
+def apply_alts(words):
+    p = os.path.join(HERE, 'book_alts.tsv'); n = 0
+    if not os.path.exists(p): return 0
+    m = {}
+    for line in open(p, encoding='utf-8'):
+        if line.strip() and not line.startswith('#'):
+            z, a = line.rstrip('\n').split('\t'); m[z] = a.split('|')
+    for w in words:
+        for a in m.get(w['zh'], []):
+            have = [w['en'].lower()] + [x.lower() for x in w.get('alt', [])]
+            if a.lower() not in have:
+                w.setdefault('alt', []).append(a); n += 1
+    return n
+
 def apply(words):
     terms, counts = load_terms(), load_counts()
     n1 = n2 = 0
@@ -64,6 +78,7 @@ def apply(words):
         if w['en'] != old:
             alt = [x for x in w.get('alt', []) if x.lower() != w['en'].lower() and x.lower() != old.lower()]
             w['alt'] = [old] + alt
+    apply_alts(words)
     return n1, n2, apply_examples(words)
 
 if __name__ == '__main__':

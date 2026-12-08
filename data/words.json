@@ -1444,7 +1444,9 @@
 "en": "cause and effect",
 "alt": [
 "karma",
-"karmic cause and effect"
+"karmic cause and effect",
+"cause and result",
+"causality"
 ],
 "say": "KAWZ and ih·FEKT",
 "ipa": "/kɔz ənd ɪˈfɛkt/",
@@ -1990,7 +1992,8 @@
 "alt": [
 "self-grasping",
 "ego-clinging",
-"clinging to a self"
+"clinging to a self",
+"attachment to self"
 ],
 "say": "SELF·uh·TACH·munt",
 "ipa": "/ˌsɛlfəˈtætʃmənt/",
@@ -2368,7 +2371,8 @@
 "en": "buddha nature",
 "alt": [
 "tathāgatagarbha",
-"sugatagarbha"
+"sugatagarbha",
+"tathagatagarbha"
 ],
 "say": "BOO·duh NAY·cher",
 "ipa": "/ˈbudə ˈneɪtʃɚ/",
@@ -2664,7 +2668,9 @@
 "alt": [
 "disturbing emotions",
 "kleśas",
-"afflictive emotions"
+"afflictive emotions",
+"defilements",
+"negative emotions"
 ],
 "say": "uh·FLIK·shunz",
 "ipa": "/əˈflɪkʃənz/",
@@ -2701,7 +2707,8 @@
 "en": "desire",
 "alt": [
 "attachment",
-"craving"
+"craving",
+"greed"
 ],
 "say": "dih·ZYR",
 "ipa": "/dɪˈzaɪɚ/",
@@ -3433,7 +3440,9 @@
 "en": "tantric vows",
 "alt": [
 "samaya vows",
-"Vajrayāna vows"
+"Vajrayāna vows",
+"tantric precepts",
+"Vajrayana precepts"
 ],
 "say": "TAN·trik VOWZ",
 "ipa": "/ˈtæntrɪk vaʊz/",
@@ -3528,7 +3537,8 @@
 "alt": [
 "concentration",
 "dhyāna",
-"meditation"
+"meditation",
+"samadhi"
 ],
 "say": "MED·ih·tay·tiv kon·sun·TRAY·shun",
 "ipa": "/ˈmɛdɪˌteɪtɪv ˌkɑnsənˈtreɪʃən/",
@@ -3986,7 +3996,8 @@
 "en": "attaining buddhahood",
 "alt": [
 "attain enlightenment",
-"become a buddha"
+"become a buddha",
+"becoming a buddha"
 ],
 "say": "uh·TAY·ning BOO·duh·hood",
 "ipa": "/əˈteɪnɪŋ ˈbudəˌhʊd/",
@@ -5206,7 +5217,8 @@
 "Buddha Śākyamuni",
 "Śākyamuni",
 "the Buddha",
-"Shakyamuni"
+"Shakyamuni",
+"Buddha Shakyamuni"
 ],
 "say": "BOO·duh SHAH·kyuh·moo·nee",
 "ipa": "/ˈbudə ˈʃɑkjəˌmuni/",
