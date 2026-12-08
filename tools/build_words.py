@@ -74,6 +74,10 @@ def main():
                 'bo': (r.get('bo') or '').strip(), 'skt': (r.get('skt') or '').strip(),
             })
     words.sort(key=lambda w: w['rank'])
+    # 以上师英文书的译法为准（见 tools/book_terms.tsv）
+    sys.path.insert(0, HERE)
+    from apply_book_terms import apply
+    apply(words)
     out = {'version': a.version, 'updated': datetime.date.today().isoformat(),
            'note': '词条为自行整理；参考 84000、NTI Reader（佛光山，CC BY-SA 3.0）、喇荣课诵集。',
            'words': words}

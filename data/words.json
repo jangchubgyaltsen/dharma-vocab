@@ -198,12 +198,13 @@
 "id": "cv1-0011",
 "rank": 11,
 "zh": "愿菩提心",
-"en": "aspiring bodhicitta",
+"en": "aspiration bodhicitta",
 "alt": [
+"aspiring bodhicitta",
 "bodhicitta of aspiration"
 ],
-"say": "uh·SPY·ring boh·dee·CHIT·tah",
-"ipa": "/əˈspaɪrɪŋ ˌboʊdiˈtʃɪtə/",
+"say": "as·puh·RAY·shun boh·dee·CHIT·tah",
+"ipa": "/ˌæspəˈreɪʃən ˌboʊdiˈtʃɪtə/",
 "tts": false,
 "note": "发愿为众生成佛的心，如想去某地。",
 "ex": "",
@@ -216,13 +217,13 @@
 "id": "cv1-0012",
 "rank": 12,
 "zh": "行菩提心",
-"en": "engaged bodhicitta",
+"en": "bodhicitta in action",
 "alt": [
-"bodhicitta in action",
+"engaged bodhicitta",
 "applied bodhicitta"
 ],
-"say": "en·GAYJD boh·dee·CHIT·tah",
-"ipa": "/ɛnˈɡeɪdʒd ˌboʊdiˈtʃɪtə/",
+"say": "boh·dee·CHIT·tah in AK·shun",
+"ipa": "/ˌboʊdiˈtʃɪtə ɪn ˈækʃən/",
 "tts": false,
 "note": "真正实践六度去利他，如踏上旅途。",
 "ex": "",
@@ -310,13 +311,13 @@
 "id": "cv1-0017",
 "rank": 17,
 "zh": "加持",
-"en": "blessings",
+"en": "blessing",
 "alt": [
-"blessing",
+"blessings",
 "inspire with blessings"
 ],
-"say": "BLES·ingz",
-"ipa": "/ˈblɛsɪŋz/",
+"say": "BLES·ing",
+"ipa": "/ˈblɛsɪŋ/",
 "tts": true,
 "note": "佛菩萨与上师的力量使心转变。",
 "ex": "The force of the tathāgatas’ blessings,",
@@ -405,13 +406,14 @@
 "id": "cv1-0022",
 "rank": 22,
 "zh": "忏悔",
-"en": "confession",
+"en": "repentance",
 "alt": [
+"confession",
 "purification",
 "to confess"
 ],
-"say": "kun·FESH·un",
-"ipa": "/kənˈfɛʃən/",
+"say": "rih·PEN·tuns",
+"ipa": "/rɪˈpɛntəns/",
 "tts": true,
 "note": "承认过失、发誓不犯，以净除罪障。",
 "ex": "",
@@ -517,8 +519,9 @@
 "id": "cv1-0028",
 "rank": 28,
 "zh": "请佛住世",
-"en": "requesting the buddhas not to pass into nirvāṇa",
+"en": "requesting the buddhas not to pass into nirvana",
 "alt": [
+"requesting the buddhas not to pass into nirvāṇa",
 "request to remain"
 ],
 "say": "rih·KWES·ting thuh BOO·duhz NOT tuh PASS IN·too neer·VAH·nuh",
@@ -704,13 +707,13 @@
 "id": "cv1-0038",
 "rank": 38,
 "zh": "观",
-"en": "special insight",
+"en": "insight",
 "alt": [
-"vipaśyanā",
-"insight"
+"special insight",
+"vipaśyanā"
 ],
-"say": "SPESH·ul IN·syt",
-"ipa": "/ˈspɛʃəl ˈɪnsaɪt/",
+"say": "IN·syt",
+"ipa": "/ˈɪnsaɪt/",
 "tts": true,
 "note": "以智慧观照，看清事物的真实本性。",
 "ex": "",
@@ -951,13 +954,14 @@
 "id": "cv1-0051",
 "rank": 51,
 "zh": "分别念",
-"en": "conceptual thought",
+"en": "discursive thoughts",
 "alt": [
+"conceptual thought",
 "concepts",
 "conceptualization"
 ],
-"say": "kun·SEP·choo·ul THAWT",
-"ipa": "/kənˈsɛptʃuəl θɔt/",
+"say": "dis·KUR·siv THAWTS",
+"ipa": "/dɪˈskɝsɪv θɔts/",
 "tts": true,
 "note": "以概念区分、执取的心理活动。",
 "ex": "",
@@ -1065,14 +1069,14 @@
 "id": "cv1-0057",
 "rank": 57,
 "zh": "慈",
-"en": "loving kindness",
+"en": "loving-kindness",
 "alt": [
+"loving kindness",
 "love",
-"loving-kindness",
 "maitrī"
 ],
-"say": "LUV·ing KYND·nis",
-"ipa": "/ˈlʌvɪŋ ˈkaɪndnəs/",
+"say": "LUV·ing·KYND·nis",
+"ipa": "/ˌlʌvɪŋˈkaɪndnəs/",
 "tts": true,
 "note": "愿一切众生具足安乐及其因。",
 "ex": "The power of loving kindness, all-pervasive,",
@@ -1103,13 +1107,13 @@
 "id": "cv1-0059",
 "rank": 59,
 "zh": "喜",
-"en": "sympathetic joy",
+"en": "joy",
 "alt": [
-"joy",
+"sympathetic joy",
 "rejoicing"
 ],
-"say": "sim·puh·THET·ik JOY",
-"ipa": "/ˌsɪmpəˈθɛtɪk dʒɔɪ/",
+"say": "JOY",
+"ipa": "/dʒɔɪ/",
 "tts": true,
 "note": "愿众生不离无苦之乐，见他人好而欢喜。",
 "ex": "",
@@ -1270,13 +1274,13 @@
 "id": "cv1-0068",
 "rank": 68,
 "zh": "前行",
-"en": "preliminary practices",
+"en": "preliminaries",
 "alt": [
-"preliminaries",
+"preliminary practices",
 "ngöndro"
 ],
-"say": "prih·LIM·ih·nair·ee PRAK·tih·siz",
-"ipa": "/prɪˈlɪməˌnɛri ˈpræktɪsɪz/",
+"say": "prih·LIM·ih·nair·eez",
+"ipa": "/prɪˈlɪməˌnɛriz/",
 "tts": true,
 "note": "正行前打基础的修法，分共同与不共。",
 "ex": "",
@@ -1364,12 +1368,13 @@
 "id": "cv1-0073",
 "rank": 73,
 "zh": "人身难得",
-"en": "precious human life is hard to find",
+"en": "precious human birth is hard to find",
 "alt": [
+"precious human life is hard to find",
 "rarity of a precious human birth"
 ],
-"say": "PRESH·us HYOO·mun LYF iz HARD tuh FYND",
-"ipa": "/ˈprɛʃəs ˈhjumən laɪf ɪz hɑrd tə faɪnd/",
+"say": "PRESH·us HYOO·mun BURTH iz HARD tuh FYND",
+"ipa": "/ˈprɛʃəs ˈhjumən bɝθ ɪz hɑrd tə faɪnd/",
 "tts": true,
 "note": "得到人身且遇佛法，机会稀有。",
 "ex": "",
@@ -1512,13 +1517,14 @@
 "id": "cv1-0081",
 "rank": 81,
 "zh": "恶业",
-"en": "negative action",
+"en": "negative karma",
 "alt": [
+"negative action",
 "non-virtuous action",
 "harmful action"
 ],
-"say": "NEG·uh·tiv AK·shun",
-"ipa": "/ˈnɛɡətɪv ˈækʃən/",
+"say": "NEG·uh·tiv KAR·muh",
+"ipa": "/ˈnɛɡətɪv ˈkɑrmə/",
 "tts": true,
 "note": "带来痛苦果报的行为。",
 "ex": "",
@@ -1531,12 +1537,12 @@
 "id": "cv1-0082",
 "rank": 82,
 "zh": "十善业",
-"en": "ten virtuous actions",
+"en": "ten virtues",
 "alt": [
-"ten virtues"
+"ten virtuous actions"
 ],
-"say": "TEN VUR·choo·us AK·shunz",
-"ipa": "/tɛn ˈvɝtʃuəs ˈækʃənz/",
+"say": "TEN VUR·chooz",
+"ipa": "/tɛn ˈvɝtʃuz/",
 "tts": true,
 "note": "不杀、不盗、不邪淫、不妄语等十种善行。",
 "ex": "",
@@ -1607,13 +1613,13 @@
 "id": "cv1-0086",
 "rank": 86,
 "zh": "四力",
-"en": "four powers",
+"en": "four opponent powers",
 "alt": [
-"four opponent powers",
+"four powers",
 "four strengths"
 ],
-"say": "FOR POW·erz",
-"ipa": "/fɔr ˈpaʊɚz/",
+"say": "FOR uh·POH·nunt POW·erz",
+"ipa": "/fɔr əˈpoʊnənt ˈpaʊɚz/",
 "tts": true,
 "note": "依止力、厌患力、对治力、返回力，忏悔的要点。",
 "ex": "",
@@ -1626,8 +1632,9 @@
 "id": "cv1-0087",
 "rank": 87,
 "zh": "轮回过患",
-"en": "defects of saṃsāra",
+"en": "defects of samsara",
 "alt": [
+"defects of saṃsāra",
 "sufferings of saṃsāra",
 "faults of cyclic existence"
 ],
@@ -1827,8 +1834,9 @@
 "id": "cv1-0098",
 "rank": 98,
 "zh": "厌离",
-"en": "weariness with saṃsāra",
+"en": "weariness with samsara",
 "alt": [
+"weariness with saṃsāra",
 "disenchantment",
 "revulsion"
 ],
@@ -1865,12 +1873,13 @@
 "id": "cv1-0100",
 "rank": 100,
 "zh": "三苦",
-"en": "three kinds of suffering",
+"en": "three types of suffering",
 "alt": [
+"three kinds of suffering",
 "three sufferings"
 ],
-"say": "THREE KYNDZ uv SUF·er·ing",
-"ipa": "/θri kaɪndz əv ˈsʌfɚɪŋ/",
+"say": "THREE TYPS uv SUF·er·ing",
+"ipa": "/θri taɪps əv ˈsʌfɚɪŋ/",
 "tts": true,
 "note": "苦苦、变苦、行苦。",
 "ex": "",
@@ -1919,14 +1928,14 @@
 "id": "cv1-0103",
 "rank": 103,
 "zh": "无我",
-"en": "selflessness",
+"en": "no-self",
 "alt": [
-"no-self",
+"selflessness",
 "non-self",
 "egolessness"
 ],
-"say": "SELF·lis·nis",
-"ipa": "/ˈsɛlfləsnəs/",
+"say": "NOH·SELF",
+"ipa": "/ˌnoʊˈsɛlf/",
 "tts": true,
 "note": "找不到一个常一自主的「我」。",
 "ex": "",
@@ -1939,12 +1948,13 @@
 "id": "cv1-0104",
 "rank": 104,
 "zh": "人无我",
-"en": "selflessness of persons",
+"en": "no-self of person",
 "alt": [
+"selflessness of persons",
 "selflessness of the individual"
 ],
-"say": "SELF·lis·nis uv PUR·sunz",
-"ipa": "/ˈsɛlfləsnəs əv ˈpɝsənz/",
+"say": "NOH·SELF uv PUR·sun",
+"ipa": "/ˌnoʊˈsɛlf əv ˈpɝsən/",
 "tts": true,
 "note": "五蕴中找不到实有的「我」。",
 "ex": "",
@@ -1957,12 +1967,13 @@
 "id": "cv1-0105",
 "rank": 105,
 "zh": "法无我",
-"en": "selflessness of phenomena",
+"en": "no-self of phenomena",
 "alt": [
+"selflessness of phenomena",
 "phenomenal selflessness"
 ],
-"say": "SELF·lis·nis uv fuh·NOM·uh·nuh",
-"ipa": "/ˈsɛlfləsnəs əv fəˈnɑmənə/",
+"say": "NOH·SELF uv fuh·NOM·uh·nuh",
+"ipa": "/ˌnoʊˈsɛlf əv fəˈnɑmənə/",
 "tts": true,
 "note": "一切法也没有实有自性。",
 "ex": "",
@@ -1975,13 +1986,14 @@
 "id": "cv1-0106",
 "rank": 106,
 "zh": "我执",
-"en": "self-grasping",
+"en": "self-attachment",
 "alt": [
+"self-grasping",
 "ego-clinging",
 "clinging to a self"
 ],
-"say": "SELF·GRAS·ping",
-"ipa": "/ˌsɛlfˈɡræspɪŋ/",
+"say": "SELF·uh·TACH·munt",
+"ipa": "/ˌsɛlfəˈtætʃmənt/",
 "tts": true,
 "note": "执着有一个实在的「我」，轮回之根。",
 "ex": "",
@@ -1994,14 +2006,14 @@
 "id": "cv1-0107",
 "rank": 107,
 "zh": "执著",
-"en": "clinging",
+"en": "attachment",
 "alt": [
-"attachment",
+"clinging",
 "grasping",
 "fixation"
 ],
-"say": "KLING·ing",
-"ipa": "/ˈklɪŋɪŋ/",
+"say": "uh·TACH·munt",
+"ipa": "/əˈtætʃmənt/",
 "tts": true,
 "note": "把事物抓得很紧、当作实有。",
 "ex": "And habitual grasping to extreme views is uprooted,",
@@ -2014,13 +2026,13 @@
 "id": "cv1-0108",
 "rank": 108,
 "zh": "缘起",
-"en": "dependent origination",
+"en": "dependent arising",
 "alt": [
-"interdependence",
-"dependent arising"
+"dependent origination",
+"interdependence"
 ],
-"say": "dih·PEN·dunt uh·rij·ih·NAY·shun",
-"ipa": "/dɪˈpɛndənt əˌrɪdʒəˈneɪʃən/",
+"say": "dih·PEN·dunt uh·RY·zing",
+"ipa": "/dɪˈpɛndənt əˈraɪzɪŋ/",
 "tts": true,
 "note": "一切法依因缘和合而生起。",
 "ex": "",
@@ -2124,8 +2136,9 @@
 "id": "cv1-0114",
 "rank": 114,
 "zh": "法性",
-"en": "dharmatā",
+"en": "dharmata",
 "alt": [
+"dharmatā",
 "true nature",
 "nature of phenomena",
 "reality"
@@ -2144,8 +2157,9 @@
 "id": "cv1-0115",
 "rank": 115,
 "zh": "法界",
-"en": "dharmadhātu",
+"en": "dharmadhatu",
 "alt": [
+"dharmadhātu",
 "realm of phenomena",
 "expanse of reality"
 ],
@@ -2201,12 +2215,12 @@
 "id": "cv1-0118",
 "rank": 118,
 "zh": "现空无别",
-"en": "appearance and emptiness inseparable",
+"en": "union of appearance and emptiness",
 "alt": [
-"union of appearance and emptiness"
+"appearance and emptiness inseparable"
 ],
-"say": "uh·PEER·uns and EMP·tee·nis in·SEP·er·uh·bul",
-"ipa": "/əˈpɪrəns ənd ˈɛmptinəs ɪnˈsɛpɚəbəl/",
+"say": "YOON·yun uv uh·PEER·uns and EMP·tee·nis",
+"ipa": "/ˈjunjən əv əˈpɪrəns ənd ˈɛmptinəs/",
 "tts": true,
 "note": "显现即空、空即显现，二者不分。",
 "ex": "",
@@ -2351,14 +2365,14 @@
 "id": "cv1-0126",
 "rank": 126,
 "zh": "如来藏",
-"en": "tathāgatagarbha",
+"en": "buddha nature",
 "alt": [
-"buddha nature",
+"tathāgatagarbha",
 "sugatagarbha"
 ],
-"say": "tuh·tah·guh·tuh·GAR·buh",
-"ipa": "/təˌtɑɡətəˈɡɑrbə/",
-"tts": false,
+"say": "BOO·duh NAY·cher",
+"ipa": "/ˈbudə ˈneɪtʃɚ/",
+"tts": true,
 "note": "众生本具如来功德的心性。",
 "ex": "",
 "exzh": "",
@@ -2424,12 +2438,13 @@
 "id": "cv1-0130",
 "rank": 130,
 "zh": "灭谛",
-"en": "truth of cessation",
+"en": "cessation of suffering",
 "alt": [
+"truth of cessation",
 "cessation"
 ],
-"say": "TROOTH uv seh·SAY·shun",
-"ipa": "/truθ əv sɛˈseɪʃən/",
+"say": "seh·SAY·shun uv SUF·er·ing",
+"ipa": "/sɛˈseɪʃən əv ˈsʌfɚɪŋ/",
 "tts": true,
 "note": "苦的止息：涅槃。",
 "ex": "",
@@ -2478,14 +2493,15 @@
 "id": "cv1-0133",
 "rank": 133,
 "zh": "十二缘起",
-"en": "twelve links of dependent origination",
+"en": "twelve nidanas",
 "alt": [
+"twelve links of dependent origination",
 "twelve links",
 "twelve nidānas"
 ],
-"say": "TWELV LINKS uv dih·PEN·dunt uh·rij·ih·NAY·shun",
-"ipa": "/twɛlv lɪŋks əv dɪˈpɛndənt əˌrɪdʒəˈneɪʃən/",
-"tts": true,
+"say": "TWELV nih·DAH·nuz",
+"ipa": "/twɛlv nɪˈdɑnəz/",
+"tts": false,
 "note": "从无明到老死的轮回十二环节。",
 "ex": "",
 "exzh": "",
@@ -2625,13 +2641,13 @@
 "id": "cv1-0141",
 "rank": 141,
 "zh": "六根",
-"en": "six sense faculties",
+"en": "six sense organs",
 "alt": [
-"six senses",
-"six sense organs"
+"six sense faculties",
+"six senses"
 ],
-"say": "SIKS SENS FAK·ul·teez",
-"ipa": "/sɪks sɛns ˈfækəltiz/",
+"say": "SIKS SENS OR·gunz",
+"ipa": "/sɪks sɛns ˈɔrɡənz/",
 "tts": true,
 "note": "眼、耳、鼻、舌、身、意。",
 "ex": "",
@@ -2682,13 +2698,13 @@
 "id": "cv1-0144",
 "rank": 144,
 "zh": "贪",
-"en": "attachment",
+"en": "desire",
 "alt": [
-"desire",
+"attachment",
 "craving"
 ],
-"say": "uh·TACH·munt",
-"ipa": "/əˈtætʃmənt/",
+"say": "dih·ZYR",
+"ipa": "/dɪˈzaɪɚ/",
 "tts": true,
 "note": "对可爱之境的贪执。",
 "ex": "Having savoured without attachment",
@@ -2758,12 +2774,12 @@
 "id": "cv1-0148",
 "rank": 148,
 "zh": "慢",
-"en": "pride",
+"en": "arrogance",
 "alt": [
-"arrogance"
+"pride"
 ],
-"say": "PRYD",
-"ipa": "/praɪd/",
+"say": "AIR·uh·guns",
+"ipa": "/ˈɛrəɡəns/",
 "tts": true,
 "note": "自以为高于他人。",
 "ex": "",
@@ -2904,9 +2920,9 @@
 "id": "cv1-0156",
 "rank": 156,
 "zh": "轮回",
-"en": "saṃsāra",
+"en": "samsara",
 "alt": [
-"samsara",
+"saṃsāra",
 "cyclic existence"
 ],
 "say": "sum·SAH·ruh",
@@ -2923,9 +2939,9 @@
 "id": "cv1-0157",
 "rank": 157,
 "zh": "涅槃",
-"en": "nirvāṇa",
+"en": "nirvana",
 "alt": [
-"nirvana",
+"nirvāṇa",
 "beyond suffering"
 ],
 "say": "neer·VAH·nuh",
@@ -2999,14 +3015,14 @@
 "id": "cv1-0161",
 "rank": 161,
 "zh": "阿修罗",
-"en": "demigods",
+"en": "asuras",
 "alt": [
-"asuras",
+"demigods",
 "jealous gods"
 ],
-"say": "DEM·ee·godz",
-"ipa": "/ˈdɛmiˌɡɑdz/",
-"tts": true,
+"say": "uh·SOO·ruz",
+"ipa": "/əˈsurəz/",
+"tts": false,
 "note": "好斗嫉妒的非天道众生。",
 "ex": "",
 "exzh": "",
@@ -3054,13 +3070,13 @@
 "id": "cv1-0164",
 "rank": 164,
 "zh": "饿鬼",
-"en": "preta",
+"en": "hungry ghost",
 "alt": [
-"hungry ghost"
+"preta"
 ],
-"say": "PRAY·tuh",
-"ipa": "/ˈpreɪtə/",
-"tts": false,
+"say": "HUNG·gree GOHST",
+"ipa": "/ˈhʌŋɡri ɡoʊst/",
+"tts": true,
 "note": "受饥渴之苦的众生。",
 "ex": "",
 "exzh": "",
@@ -3219,8 +3235,9 @@
 "id": "cv1-0173",
 "rank": 173,
 "zh": "极乐世界",
-"en": "Sukhāvatī",
+"en": "Sukhavati",
 "alt": [
+"Sukhāvatī",
 "Blissful Realm",
 "Land of Bliss",
 "Dewachen"
@@ -3257,14 +3274,15 @@
 "id": "cv1-0175",
 "rank": 175,
 "zh": "六度",
-"en": "six perfections",
+"en": "six paramitas",
 "alt": [
+"six perfections",
 "six pāramitās",
 "six transcendent perfections"
 ],
-"say": "SIKS per·FEK·shunz",
-"ipa": "/sɪks pɚˈfɛkʃənz/",
-"tts": true,
+"say": "SIKS pair·uh·MEE·tuz",
+"ipa": "/sɪks ˌpɛrəˈmitəz/",
+"tts": false,
 "note": "布施、持戒、安忍、精进、禅定、智慧。",
 "ex": "",
 "exzh": "",
@@ -3314,14 +3332,14 @@
 "id": "cv1-0178",
 "rank": 178,
 "zh": "持戒",
-"en": "ethical discipline",
+"en": "discipline",
 "alt": [
-"discipline",
+"ethical discipline",
 "moral conduct",
 "keeping precepts"
 ],
-"say": "ETH·ih·kul DIS·uh·plin",
-"ipa": "/ˈɛθɪkəl ˈdɪsəplɪn/",
+"say": "DIS·uh·plin",
+"ipa": "/ˈdɪsəplɪn/",
 "tts": true,
 "note": "守护身口意，不伤害他人。 区分：「持戒」是守持戒律这一修行（六度之一）；「戒」是戒律、誓戒本身。",
 "ex": "",
@@ -3334,15 +3352,16 @@
 "id": "cv1-0179",
 "rank": 179,
 "zh": "戒",
-"en": "ethical discipline",
+"en": "vows",
 "alt": [
+"ethical discipline",
 "discipline",
 "moral conduct",
 "precepts",
 "śīla"
 ],
-"say": "ETH·ih·kul DIS·uh·plin",
-"ipa": "/ˈɛθɪkəl ˈdɪsəplɪn/",
+"say": "VOWZ",
+"ipa": "/vaʊz/",
 "tts": true,
 "note": "约束身口意的规范与誓戒。 区分：「戒」是戒律、誓戒本身（复数常说 precepts / vows）；守持它的修行叫「持戒」。",
 "ex": "And my moral conduct be taintless and pure,",
@@ -3374,8 +3393,9 @@
 "id": "cv1-0181",
 "rank": 181,
 "zh": "别解脱戒",
-"en": "prātimokṣa vows",
+"en": "pratimoksha vows",
 "alt": [
+"prātimokṣa vows",
 "vows of individual liberation"
 ],
 "say": "prah·tee·MOHK·shuh VOWZ",
@@ -3544,8 +3564,9 @@
 "id": "cv1-0190",
 "rank": 190,
 "zh": "般若",
-"en": "prajñā",
+"en": "prajna",
 "alt": [
+"prajñā",
 "wisdom",
 "transcendent wisdom"
 ],
@@ -3563,14 +3584,15 @@
 "id": "cv1-0191",
 "rank": 191,
 "zh": "般若波罗蜜多",
-"en": "perfection of wisdom",
+"en": "prajnaparamita",
 "alt": [
+"perfection of wisdom",
 "prajñāpāramitā",
 "transcendent wisdom"
 ],
-"say": "per·FEK·shun uv WIZ·dum",
-"ipa": "/pɚˈfɛkʃən əv ˈwɪzdəm/",
-"tts": true,
+"say": "prahj·nyah·pah·RAH·mee·tah",
+"ipa": "/ˌprɑdʒnjəˌpɑrəˈmitə/",
+"tts": false,
 "note": "证悟空性、到达彼岸的智慧。",
 "ex": "",
 "exzh": "",
@@ -3582,8 +3604,9 @@
 "id": "cv1-0192",
 "rank": 192,
 "zh": "心经",
-"en": "Heart Sūtra",
+"en": "Heart Sutra",
 "alt": [
+"Heart Sūtra",
 "Heart of Transcendent Wisdom",
 "Heart of the Perfection of Wisdom"
 ],
@@ -3698,13 +3721,13 @@
 "id": "cv1-0198",
 "rank": 198,
 "zh": "恭敬",
-"en": "devotion",
+"en": "respect",
 "alt": [
-"respect",
+"devotion",
 "reverence"
 ],
-"say": "dih·VOH·shun",
-"ipa": "/dɪˈvoʊʃən/",
+"say": "rih·SPEKT",
+"ipa": "/rɪˈspɛkt/",
 "tts": true,
 "note": "对上师三宝的尊重心。 区分：「恭敬」偏重尊重、礼敬（respect）；「虔诚心」偏重深切的信心与渴仰。",
 "ex": "",
@@ -3847,13 +3870,13 @@
 "id": "cv1-0206",
 "rank": 206,
 "zh": "加行道",
-"en": "path of joining",
+"en": "path of preparation",
 "alt": [
-"path of application",
-"path of preparation"
+"path of joining",
+"path of application"
 ],
-"say": "PATH uv JOY·ning",
-"ipa": "/pæθ əv ˈdʒɔɪnɪŋ/",
+"say": "PATH uv prep·uh·RAY·shun",
+"ipa": "/pæθ əv ˌprɛpəˈreɪʃən/",
 "tts": true,
 "note": "接近见道、加强修行的阶段。",
 "ex": "",
@@ -3920,8 +3943,9 @@
 "id": "cv1-0210",
 "rank": 210,
 "zh": "十地",
-"en": "ten bhūmis",
+"en": "ten bhumis",
 "alt": [
+"ten bhūmis",
 "ten levels",
 "ten grounds"
 ],
@@ -3939,8 +3963,9 @@
 "id": "cv1-0211",
 "rank": 211,
 "zh": "地",
-"en": "bhūmi",
+"en": "bhumi",
 "alt": [
+"bhūmi",
 "level",
 "ground",
 "stage"
@@ -4073,8 +4098,9 @@
 "id": "cv1-0218",
 "rank": 218,
 "zh": "三身",
-"en": "three kāyas",
+"en": "three kayas",
 "alt": [
+"three kāyas",
 "three bodies of the Buddha"
 ],
 "say": "THREE KAH·yuhz",
@@ -4091,8 +4117,9 @@
 "id": "cv1-0219",
 "rank": 219,
 "zh": "法身",
-"en": "dharmakāya",
+"en": "dharmakaya",
 "alt": [
+"dharmakāya",
 "truth body",
 "body of reality"
 ],
@@ -4110,8 +4137,9 @@
 "id": "cv1-0220",
 "rank": 220,
 "zh": "报身",
-"en": "sambhogakāya",
+"en": "sambhogakaya",
 "alt": [
+"sambhogakāya",
 "enjoyment body"
 ],
 "say": "sum·boh·guh·KAH·yuh",
@@ -4128,8 +4156,9 @@
 "id": "cv1-0221",
 "rank": 221,
 "zh": "化身",
-"en": "nirmāṇakāya",
+"en": "nirmanakaya",
 "alt": [
+"nirmāṇakāya",
 "emanation body"
 ],
 "say": "neer·mah·nuh·KAH·yuh",
@@ -4164,8 +4193,9 @@
 "id": "cv1-0223",
 "rank": 223,
 "zh": "大乘",
-"en": "Mahāyāna",
+"en": "Mahayana",
 "alt": [
+"Mahāyāna",
 "Great Vehicle"
 ],
 "say": "mah·huh·YAH·nuh",
@@ -4182,8 +4212,9 @@
 "id": "cv1-0224",
 "rank": 224,
 "zh": "小乘",
-"en": "Hīnayāna",
+"en": "Hinayana",
 "alt": [
+"Hīnayāna",
 "Lesser Vehicle",
 "Foundational Vehicle",
 "Śrāvakayāna"
@@ -4202,8 +4233,9 @@
 "id": "cv1-0225",
 "rank": 225,
 "zh": "金刚乘",
-"en": "Vajrayāna",
+"en": "Vajrayana",
 "alt": [
+"Vajrayāna",
 "Diamond Vehicle",
 "Secret Mantra"
 ],
@@ -4240,13 +4272,14 @@
 "id": "cv1-0227",
 "rank": 227,
 "zh": "显宗",
-"en": "sūtra tradition",
+"en": "Sutrayana",
 "alt": [
+"sūtra tradition",
 "Sūtrayāna",
 "causal vehicle"
 ],
-"say": "SOO·truh truh·DISH·un",
-"ipa": "/ˈsutrə trəˈdɪʃən/",
+"say": "soo·truh·YAH·nuh",
+"ipa": "/ˌsutrəˈjɑnə/",
 "tts": false,
 "note": "以经教为主、从因修果的教法。",
 "ex": "",
@@ -4259,14 +4292,14 @@
 "id": "cv1-0228",
 "rank": 228,
 "zh": "大圆满",
-"en": "Great Perfection",
+"en": "Dzogchen",
 "alt": [
-"Dzogchen",
+"Great Perfection",
 "Atiyoga"
 ],
-"say": "GRAYT per·FEK·shun",
-"ipa": "/ɡreɪt pɚˈfɛkʃən/",
-"tts": true,
+"say": "ZOHG·chen",
+"ipa": "/ˈzoʊɡtʃɛn/",
+"tts": false,
 "note": "宁玛派最高法门，直指心性本来圆满。",
 "ex": "So Great Perfection is utterly beyond the conceptual minds of dull meditators:",
 "exzh": "超盲修心大圆满",
@@ -4278,8 +4311,9 @@
 "id": "cv1-0229",
 "rank": 229,
 "zh": "大手印",
-"en": "Mahāmudrā",
+"en": "Mahamudra",
 "alt": [
+"Mahāmudrā",
 "great seal"
 ],
 "say": "mah·hah·MOO·drah",
@@ -4314,8 +4348,9 @@
 "id": "cv1-0231",
 "rank": 231,
 "zh": "唯识",
-"en": "Yogācāra",
+"en": "Yogacara",
 "alt": [
+"Yogācāra",
 "Mind Only",
 "Cittamātra"
 ],
@@ -4370,8 +4405,9 @@
 "id": "cv1-0234",
 "rank": 234,
 "zh": "声闻",
-"en": "śrāvaka",
+"en": "sravaka",
 "alt": [
+"śrāvaka",
 "hearer",
 "disciple"
 ],
@@ -4426,8 +4462,9 @@
 "id": "cv1-0237",
 "rank": 237,
 "zh": "菩萨摩诃萨",
-"en": "bodhisattva mahāsattva",
+"en": "bodhisattva mahasattva",
 "alt": [
+"bodhisattva mahāsattva",
 "great bodhisattva"
 ],
 "say": "boh·dee·SAHT·vuh mah·hah·SAHT·vuh",
@@ -4463,8 +4500,9 @@
 "id": "cv1-0239",
 "rank": 239,
 "zh": "如来",
-"en": "tathāgata",
+"en": "tathagata",
 "alt": [
+"tathāgata",
 "Thus-Gone One"
 ],
 "say": "tuh·TAH·guh·tuh",
@@ -4556,13 +4594,14 @@
 "id": "cv1-0244",
 "rank": 244,
 "zh": "圣者",
-"en": "noble one",
+"en": "sage",
 "alt": [
+"noble one",
 "ārya",
 "noble being"
 ],
-"say": "NOH·bul WUN",
-"ipa": "/ˈnoʊbəl wʌn/",
+"say": "SAYJ",
+"ipa": "/seɪdʒ/",
 "tts": true,
 "note": "已现证空性的修行者。",
 "ex": "In all virtuous actions, of the noble ones and ordinary beings,",
@@ -4575,12 +4614,13 @@
 "id": "cv1-0245",
 "rank": 245,
 "zh": "凡夫",
-"en": "ordinary being",
+"en": "ordinary people",
 "alt": [
+"ordinary being",
 "ordinary person"
 ],
-"say": "OR·dih·nair·ee BEE·ing",
-"ipa": "/ˈɔrdəˌnɛri ˈbiɪŋ/",
+"say": "OR·dih·nair·ee PEE·pul",
+"ipa": "/ˈɔrdəˌnɛri ˈpipəl/",
 "tts": true,
 "note": "尚未证悟实相的众生。",
 "ex": "In all virtuous actions, of the noble ones and ordinary beings,",
@@ -4744,9 +4784,9 @@
 "id": "cv1-0254",
 "rank": 254,
 "zh": "空行母",
-"en": "ḍākinī",
+"en": "dakini",
 "alt": [
-"dakini",
+"ḍākinī",
 "khandro"
 ],
 "say": "DAH·kee·nee",
@@ -4800,13 +4840,13 @@
 "id": "cv1-0257",
 "rank": 257,
 "zh": "生起次第",
-"en": "development stage",
+"en": "generation stage",
 "alt": [
-"generation stage",
+"development stage",
 "kyerim"
 ],
-"say": "dih·VEL·up·munt STAYJ",
-"ipa": "/dɪˈvɛləpmənt steɪdʒ/",
+"say": "jen·uh·RAY·shun STAYJ",
+"ipa": "/ˌdʒɛnəˈreɪʃən steɪdʒ/",
 "tts": true,
 "note": "观想本尊坛城的修持。",
 "ex": "",
@@ -4894,8 +4934,9 @@
 "id": "cv1-0262",
 "rank": 262,
 "zh": "陀罗尼",
-"en": "dhāraṇī",
+"en": "dharani",
 "alt": [
+"dhāraṇī",
 "incantation",
 "retention"
 ],
@@ -4988,8 +5029,9 @@
 "id": "cv1-0267",
 "rank": 267,
 "zh": "手印",
-"en": "mudrā",
+"en": "mudra",
 "alt": [
+"mudrā",
 "hand gesture",
 "seal"
 ],
@@ -5062,14 +5104,14 @@
 "id": "cv1-0271",
 "rank": 271,
 "zh": "成就者",
-"en": "siddha",
+"en": "accomplished master",
 "alt": [
-"accomplished master",
+"siddha",
 "mahāsiddha"
 ],
-"say": "SID·duh",
-"ipa": "/ˈsɪdə/",
-"tts": false,
+"say": "uh·KOM·plisht MAS·ter",
+"ipa": "/əˈkɑmplɪʃt ˈmæstɚ/",
+"tts": true,
 "note": "获得修行成就的大师。",
 "ex": "",
 "exzh": "",
@@ -5081,8 +5123,9 @@
 "id": "cv1-0272",
 "rank": 272,
 "zh": "持明",
-"en": "vidyādhara",
+"en": "vidyadhara",
 "alt": [
+"vidyādhara",
 "awareness-holder",
 "rigdzin"
 ],
@@ -5100,8 +5143,9 @@
 "id": "cv1-0273",
 "rank": 273,
 "zh": "仪轨",
-"en": "sādhana",
+"en": "sadhana",
 "alt": [
+"sādhana",
 "practice text",
 "liturgy",
 "ritual"
@@ -5120,14 +5164,15 @@
 "id": "cv1-0274",
 "rank": 274,
 "zh": "会供",
-"en": "feast offering",
+"en": "ganachakra",
 "alt": [
+"feast offering",
 "gaṇacakra",
 "tsok"
 ],
-"say": "FEEST AW·fer·ing",
-"ipa": "/fist ˈɔfɚɪŋ/",
-"tts": true,
+"say": "guh·nuh·CHUK·ruh",
+"ipa": "/ˌɡʌnəˈtʃʌkrə/",
+"tts": false,
 "note": "集会供养以积资净障的密法。",
 "ex": "Gurus, devas, ḍākinīs all: come now to this tsok feast.",
 "exzh": "迎请三根本众临会供",
@@ -5157,8 +5202,9 @@
 "id": "cv1-0276",
 "rank": 276,
 "zh": "释迦牟尼佛",
-"en": "Buddha Śākyamuni",
+"en": "Buddha Sakyamuni",
 "alt": [
+"Buddha Śākyamuni",
 "Śākyamuni",
 "the Buddha",
 "Shakyamuni"
@@ -5195,10 +5241,10 @@
 "id": "cv1-0278",
 "rank": 278,
 "zh": "阿弥陀佛",
-"en": "Amitābha",
+"en": "Amitabha",
 "alt": [
-"Buddha Amitābha",
-"Amitabha"
+"Amitābha",
+"Buddha Amitābha"
 ],
 "say": "ah·mee·TAH·buh",
 "ipa": "/ˌɑmiˈtɑbə/",
@@ -5214,8 +5260,9 @@
 "id": "cv1-0279",
 "rank": 279,
 "zh": "无量寿佛",
-"en": "Amitāyus",
+"en": "Amitayus",
 "alt": [
+"Amitāyus",
 "Buddha of Boundless Life"
 ],
 "say": "ah·mee·TAH·yoos",
@@ -5232,13 +5279,13 @@
 "id": "cv1-0280",
 "rank": 280,
 "zh": "观世音菩萨",
-"en": "Avalokiteśvara",
+"en": "Chenrezig",
 "alt": [
-"Chenrezig",
+"Avalokiteśvara",
 "Lord of Compassion"
 ],
-"say": "ah·vah·loh·ki·TESH·vah·rah",
-"ipa": "/ˌɑvəˌloʊkɪˈteɪʃvərə/",
+"say": "CHEN·ray·zee",
+"ipa": "/ˈtʃɛnreɪzi/",
 "tts": false,
 "note": "大悲的化身，持六字大明咒。",
 "ex": "",
@@ -5251,8 +5298,9 @@
 "id": "cv1-0281",
 "rank": 281,
 "zh": "文殊菩萨",
-"en": "Mañjuśrī",
+"en": "Manjusri",
 "alt": [
+"Mañjuśrī",
 "Manjushri",
 "Jampal Yang"
 ],
@@ -5326,8 +5374,9 @@
 "id": "cv1-0285",
 "rank": 285,
 "zh": "金刚手菩萨",
-"en": "Vajrapāṇi",
+"en": "Vajrapani",
 "alt": [
+"Vajrapāṇi",
 "Lord of Secrets"
 ],
 "say": "vahj·ruh·PAH·nee",
@@ -5344,9 +5393,9 @@
 "id": "cv1-0286",
 "rank": 286,
 "zh": "地藏菩萨",
-"en": "Kṣitigarbha",
+"en": "Ksitigarbha",
 "alt": [
-"Ksitigarbha"
+"Kṣitigarbha"
 ],
 "say": "kshi·tee·GAR·buh",
 "ipa": "/ˌkʃɪtiˈɡɑrbə/",
@@ -5380,13 +5429,14 @@
 "id": "cv1-0288",
 "rank": 288,
 "zh": "度母",
-"en": "Tārā",
+"en": "Drolma",
 "alt": [
+"Tārā",
 "Noble Tārā",
 "Drölma"
 ],
-"say": "TAH·rah",
-"ipa": "/ˈtɑrɑ/",
+"say": "DROHL·muh",
+"ipa": "/ˈdroʊlmə/",
 "tts": false,
 "note": "迅速救度的女性佛，课诵念《二十一度母赞》。",
 "ex": "Homage to Tārā, swift and gallant,",
@@ -5399,8 +5449,9 @@
 "id": "cv1-0289",
 "rank": 289,
 "zh": "绿度母",
-"en": "Green Tārā",
+"en": "Green Tara",
 "alt": [
+"Green Tārā",
 "Tārā"
 ],
 "say": "GREEN TAH·rah",
@@ -5417,8 +5468,9 @@
 "id": "cv1-0290",
 "rank": 290,
 "zh": "白度母",
-"en": "White Tārā",
+"en": "White Tara",
 "alt": [
+"White Tārā",
 "Tārā of long life"
 ],
 "say": "WYT TAH·rah",
@@ -5435,14 +5487,14 @@
 "id": "cv1-0291",
 "rank": 291,
 "zh": "莲花生大士",
-"en": "Guru Rinpoche",
+"en": "Padmasambhava",
 "alt": [
-"Padmasambhava",
+"Guru Rinpoche",
 "Lotus-Born",
 "Guru Padmasambhava"
 ],
-"say": "GOO·roo RIN·poh·chay",
-"ipa": "/ˈɡuru ˈrɪnpoʊˌtʃeɪ/",
+"say": "pud·muh·SUM·buh·vuh",
+"ipa": "/ˌpʌdməˈsʌmbəvə/",
 "tts": false,
 "note": "将密法传入西藏的大成就者。",
 "ex": "",
@@ -5512,13 +5564,13 @@
 "id": "cv1-0295",
 "rank": 295,
 "zh": "法王如意宝",
-"en": "His Holiness the Wish-Fulfilling Jewel",
+"en": "Jigme Phuntsok Rinpoche",
 "alt": [
-"Jigme Phuntsok Rinpoche"
+"His Holiness the Wish-Fulfilling Jewel"
 ],
-"say": "hiz HOH·lee·nis thuh WISH·ful·FIL·ing JOO·ul",
-"ipa": "/hɪz ˈhoʊlinəs ðə ˈwɪʃ fʊlˌfɪlɪŋ ˈdʒuəl/",
-"tts": true,
+"say": "JIG·may PUN·tsok RIN·poh·chay",
+"ipa": "/ˈdʒɪɡmeɪ ˈpʊntsɔk ˈrɪnpoʊˌtʃeɪ/",
+"tts": false,
 "note": "（英文为意译）",
 "ex": "",
 "exzh": "",
@@ -5603,9 +5655,9 @@
 "id": "cv1-0300",
 "rank": 300,
 "zh": "寂天菩萨",
-"en": "Śāntideva",
+"en": "Shantideva",
 "alt": [
-"Shantideva"
+"Śāntideva"
 ],
 "say": "shahn·tee·DAY·vuh",
 "ipa": "/ˌʃɑntiˈdeɪvə/",
@@ -5621,9 +5673,9 @@
 "id": "cv1-0301",
 "rank": 301,
 "zh": "龙树菩萨",
-"en": "Nāgārjuna",
+"en": "Nagarjuna",
 "alt": [
-"Nagarjuna"
+"Nāgārjuna"
 ],
 "say": "nah·GAR·juh·nuh",
 "ipa": "/nɑˈɡɑrdʒənə/",
@@ -5639,9 +5691,9 @@
 "id": "cv1-0302",
 "rank": 302,
 "zh": "阿底峡尊者",
-"en": "Atiśa",
+"en": "Atisha",
 "alt": [
-"Atisha",
+"Atiśa",
 "Jowo Atiśa"
 ],
 "say": "ah·TEE·shuh",
@@ -5677,9 +5729,9 @@
 "id": "cv1-0304",
 "rank": 304,
 "zh": "一髻佛母",
-"en": "Ekajaṭī",
+"en": "Ekajati",
 "alt": [
-"Ekajati"
+"Ekajaṭī"
 ],
 "say": "ay·kuh·JAH·tee",
 "ipa": "/ˌeɪkəˈdʒɑti/",
@@ -5751,12 +5803,12 @@
 "id": "cv1-0308",
 "rank": 308,
 "zh": "法王",
-"en": "Dharma king",
+"en": "His Holiness",
 "alt": [
-"His Holiness"
+"Dharma king"
 ],
-"say": "DAR·muh KING",
-"ipa": "/ˈdɑrmə kɪŋ/",
+"say": "hiz HOH·lee·nis",
+"ipa": "/hɪz ˈhoʊlinəs/",
 "tts": true,
 "note": "对大成就上师的尊称。",
 "ex": "",
@@ -5978,9 +6030,9 @@
 "id": "cv1-0320",
 "rank": 320,
 "zh": "班智达",
-"en": "paṇḍita",
+"en": "pandita",
 "alt": [
-"pandita",
+"paṇḍita",
 "scholar"
 ],
 "say": "PUN·dih·tuh",
@@ -5997,13 +6049,13 @@
 "id": "cv1-0321",
 "rank": 321,
 "zh": "佛学院",
-"en": "Buddhist academy",
+"en": "Buddhist institute",
 "alt": [
-"Buddhist institute",
+"Buddhist academy",
 "monastic college"
 ],
-"say": "BOO·dist uh·KAD·uh·mee",
-"ipa": "/ˈbudɪst əˈkædəmi/",
+"say": "BOO·dist IN·stih·toot",
+"ipa": "/ˈbudɪst ˈɪnstɪˌtut/",
 "tts": true,
 "note": "闻思修佛法的学院，如喇荣五明佛学院。",
 "ex": "",
@@ -6073,9 +6125,9 @@
 "id": "cv1-0325",
 "rank": 325,
 "zh": "佛塔",
-"en": "stūpa",
+"en": "stupa",
 "alt": [
-"stupa",
+"stūpa",
 "chörten"
 ],
 "say": "STOO·puh",
@@ -6279,13 +6331,14 @@
 "id": "cv1-0336",
 "rank": 336,
 "zh": "放生",
-"en": "liberating lives",
+"en": "liberating living beings",
 "alt": [
+"liberating lives",
 "life release",
 "saving lives"
 ],
-"say": "LIB·uh·ray·ting LYVZ",
-"ipa": "/ˈlɪbəˌreɪtɪŋ laɪvz/",
+"say": "LIB·uh·ray·ting LIV·ing BEE·ingz",
+"ipa": "/ˈlɪbəˌreɪtɪŋ ˈlɪvɪŋ ˈbiɪŋz/",
 "tts": true,
 "note": "赎救将被宰杀的生命，长养悲心。",
 "ex": "",
@@ -6352,12 +6405,12 @@
 "id": "cv1-0340",
 "rank": 340,
 "zh": "闻思修",
-"en": "study, reflection and meditation",
+"en": "hearing, contemplation and meditation",
 "alt": [
-"hearing, contemplation and meditation"
+"study, reflection and meditation"
 ],
-"say": "STUH·dee rih·FLEK·shun and med·ih·TAY·shun",
-"ipa": "/ˈstʌdi rɪˈflɛkʃən ənd ˌmɛdɪˈteɪʃən/",
+"say": "HEER·ing kon·tum·PLAY·shun and med·ih·TAY·shun",
+"ipa": "/ˈhɪrɪŋ ˌkɑntəmˈpleɪʃən ənd ˌmɛdɪˈteɪʃən/",
 "tts": true,
 "note": "学法的三步：听闻、思维、实修。",
 "ex": "",
@@ -6388,12 +6441,12 @@
 "id": "cv1-0342",
 "rank": 342,
 "zh": "讲经",
-"en": "giving Dharma teachings",
+"en": "teaching the Dharma",
 "alt": [
-"teaching the Dharma"
+"giving Dharma teachings"
 ],
-"say": "GIV·ing DAR·muh TEE·chingz",
-"ipa": "/ˈɡɪvɪŋ ˈdɑrmə ˈtitʃɪŋz/",
+"say": "TEE·ching thuh DAR·muh",
+"ipa": "/ˈtitʃɪŋ ðə ˈdɑrmə/",
 "tts": true,
 "note": "为众说法。",
 "ex": "",
@@ -6406,14 +6459,14 @@
 "id": "cv1-0343",
 "rank": 343,
 "zh": "法会",
-"en": "Dharma assembly",
+"en": "puja",
 "alt": [
-"puja",
+"Dharma assembly",
 "gathering"
 ],
-"say": "DAR·muh uh·SEM·blee",
-"ipa": "/ˈdɑrmə əˈsɛmbli/",
-"tts": true,
+"say": "POO·jah",
+"ipa": "/ˈpudʒɑ/",
+"tts": false,
 "note": "大众集体修法、诵经的活动。",
 "ex": "",
 "exzh": "",
@@ -6462,13 +6515,13 @@
 "id": "cv1-0346",
 "rank": 346,
 "zh": "吉祥",
-"en": "auspiciousness",
+"en": "auspicious",
 "alt": [
-"auspicious",
+"auspiciousness",
 "good fortune"
 ],
-"say": "aw·SPISH·us·nis",
-"ipa": "/ɔˈspɪʃəsnəs/",
+"say": "aw·SPISH·us",
+"ipa": "/ɔˈspɪʃəs/",
 "tts": true,
 "note": "顺利圆满之兆，课诵常以「愿吉祥」结尾。",
 "ex": "May everything be auspicious for us all!",
@@ -6481,9 +6534,9 @@
 "id": "cv1-0347",
 "rank": 347,
 "zh": "经",
-"en": "sūtra",
+"en": "sutra",
 "alt": [
-"sutra",
+"sūtra",
 "scripture"
 ],
 "say": "SOO·truh",
@@ -6611,8 +6664,9 @@
 "id": "cv1-0354",
 "rank": 354,
 "zh": "三摩地",
-"en": "samādhi",
+"en": "samadhi",
 "alt": [
+"samādhi",
 "meditative absorption",
 "concentration"
 ],
@@ -6630,8 +6684,9 @@
 "id": "cv1-0355",
 "rank": 355,
 "zh": "等持",
-"en": "samādhi",
+"en": "samadhi",
 "alt": [
+"samādhi",
 "meditative stabilization",
 "absorption"
 ],
@@ -6649,13 +6704,13 @@
 "id": "cv1-0356",
 "rank": 356,
 "zh": "神通",
-"en": "miraculous powers",
+"en": "supernatural powers",
 "alt": [
-"supernatural powers",
+"miraculous powers",
 "clairvoyance"
 ],
-"say": "mih·RAK·yuh·lus POW·erz",
-"ipa": "/mɪˈrækjələs ˈpaʊɚz/",
+"say": "soo·per·NACH·er·ul POW·erz",
+"ipa": "/ˌsupɚˈnætʃɚəl ˈpaʊɚz/",
 "tts": true,
 "note": "修行附带的超常能力，不应执着。",
 "ex": "May I accomplish all the miraculous powers of enlightenment! Extent of the Aspiration",
@@ -6668,8 +6723,9 @@
 "id": "cv1-0357",
 "rank": 357,
 "zh": "四魔",
-"en": "four māras",
+"en": "four maras",
 "alt": [
+"four māras",
 "four demons"
 ],
 "say": "FOR MAH·ruhz",
@@ -6686,14 +6742,14 @@
 "id": "cv1-0358",
 "rank": 358,
 "zh": "魔",
-"en": "Māra",
+"en": "demon",
 "alt": [
-"demon",
+"Māra",
 "obstructing force"
 ],
-"say": "MAH·ruh",
-"ipa": "/ˈmɑrə/",
-"tts": false,
+"say": "DEE·mun",
+"ipa": "/ˈdimən/",
+"tts": true,
 "note": "障碍修行的力量，内外皆有。",
 "ex": "Destroyer of the most powerful demons.",
 "exzh": "摧毁一切凶猛魔",
@@ -6724,12 +6780,13 @@
 "id": "cv1-0360",
 "rank": 360,
 "zh": "须弥山",
-"en": "Mount Meru",
+"en": "Mount Sumeru",
 "alt": [
+"Mount Meru",
 "Sumeru"
 ],
-"say": "MOWNT MAY·roo",
-"ipa": "/maʊnt ˈmeɪru/",
+"say": "MOWNT soo·MAY·roo",
+"ipa": "/maʊnt suˈmeɪru/",
 "tts": false,
 "note": "佛教宇宙观中世界中心的大山。",
 "ex": "",
@@ -6834,13 +6891,13 @@
 "id": "cv1-0366",
 "rank": 366,
 "zh": "出世间",
-"en": "transcendent",
+"en": "supramundane",
 "alt": [
-"beyond the world",
-"supramundane"
+"transcendent",
+"beyond the world"
 ],
-"say": "tran·SEN·dunt",
-"ipa": "/trænˈsɛndənt/",
+"say": "soo·pruh·mun·DAYN",
+"ipa": "/ˌsuprəmʌnˈdeɪn/",
 "tts": true,
 "note": "超出轮回世间的。",
 "ex": "",
@@ -6962,13 +7019,13 @@
 "id": "cv1-0373",
 "rank": 373,
 "zh": "三殊胜",
-"en": "three excellences",
+"en": "three supreme methods",
 "alt": [
-"three noble principles",
-"three supreme methods"
+"three excellences",
+"three noble principles"
 ],
-"say": "THREE EK·suh·lun·siz",
-"ipa": "/θri ˈɛksələnsɪz/",
+"say": "THREE soo·PREEM METH·udz",
+"ipa": "/θri suˈprim ˈmɛθədz/",
 "tts": true,
 "note": "前行发心、正行无缘、后行回向，每座修法的框架。",
 "ex": "",
@@ -6981,13 +7038,13 @@
 "id": "cv1-0374",
 "rank": 374,
 "zh": "正行",
-"en": "main practice",
+"en": "actual practice",
 "alt": [
-"actual practice",
+"main practice",
 "main part"
 ],
-"say": "MAYN PRAK·tis",
-"ipa": "/meɪn ˈpræktɪs/",
+"say": "AK·choo·ul PRAK·tis",
+"ipa": "/ˈæktʃuəl ˈpræktɪs/",
 "tts": true,
 "note": "一座修法的主体部分。",
 "ex": "",
@@ -7038,13 +7095,13 @@
 "id": "cv1-0377",
 "rank": 377,
 "zh": "有为",
-"en": "compounded",
+"en": "composite",
 "alt": [
-"conditioned",
-"composite"
+"compounded",
+"conditioned"
 ],
-"say": "kum·POWN·did",
-"ipa": "/kəmˈpaʊndɪd/",
+"say": "kum·PAH·zit",
+"ipa": "/kəmˈpɑzɪt/",
 "tts": true,
 "note": "因缘和合而生、会变灭的法。",
 "ex": "",
@@ -7057,13 +7114,13 @@
 "id": "cv1-0378",
 "rank": 378,
 "zh": "无为",
-"en": "uncompounded",
+"en": "unconditioned",
 "alt": [
-"unconditioned",
+"uncompounded",
 "non-composite"
 ],
-"say": "un·kum·POWN·did",
-"ipa": "/ˌʌnkəmˈpaʊndɪd/",
+"say": "un·kun·DISH·und",
+"ipa": "/ˌʌnkənˈdɪʃənd/",
 "tts": true,
 "note": "不依因缘造作、不生不灭的法。",
 "ex": "In the nature, which is uncompounded and uncontrived,",
@@ -7095,13 +7152,13 @@
 "id": "cv1-0380",
 "rank": 380,
 "zh": "如幻",
-"en": "illusion-like",
+"en": "illusory",
 "alt": [
-"like an illusion",
-"illusory"
+"illusion-like",
+"like an illusion"
 ],
-"say": "ih·LOO·zhun·lyk",
-"ipa": "/ɪˈluʒən laɪk/",
+"say": "ih·LOO·suh·ree",
+"ipa": "/ɪˈlusəri/",
 "tts": true,
 "note": "显现而无实，如魔术幻相。",
 "ex": "where all is realized as like an illusion!",
@@ -7132,13 +7189,13 @@
 "id": "cv1-0382",
 "rank": 382,
 "zh": "假立",
-"en": "designation",
+"en": "label",
 "alt": [
-"imputation",
-"label"
+"designation",
+"imputation"
 ],
-"say": "dez·ig·NAY·shun",
-"ipa": "/ˌdɛzɪɡˈneɪʃən/",
+"say": "LAY·bul",
+"ipa": "/ˈleɪbəl/",
 "tts": true,
 "note": "依名言安立，并无实体。",
 "ex": "Although we might label a ground to be known,",
@@ -7208,13 +7265,13 @@
 "id": "cv1-0386",
 "rank": 386,
 "zh": "果",
-"en": "fruition",
+"en": "result",
 "alt": [
-"result",
+"fruition",
 "fruit"
 ],
-"say": "froo·ISH·un",
-"ipa": "/fruˈɪʃən/",
+"say": "rih·ZULT",
+"ipa": "/rɪˈzʌlt/",
 "tts": true,
 "note": "修行或业因所得的结果。",
 "ex": "Path to be followed, or fruition to be attained,",

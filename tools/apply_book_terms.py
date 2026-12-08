@@ -1,0 +1,52 @@
+"""按上师英文书的译法改词表（就地改 data/words.json）。
+1) tools/book_terms.tsv 里列出的词换成书中的说法，原说法移到 alt 首位；
+2) 其余带变音符号的词（如 saṃsāra）改用书里的拼法（书里不用变音符号），原拼法放进 alt。
+build_words.py 生成 words.json 后也会调用这里。"""
+import csv, json, os, re, sys, unicodedata
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+def strip(s):
+    return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn')
+
+def sh(s):
+    s = s.replace('ś', 'sh').replace('Ś', 'Sh').replace('ṣ', 'sh').replace('Ṣ', 'Sh').replace('ṛ', 'ri').replace('ṃ', 'm')
+    return strip(s)
+
+def load_terms():
+    rows = {}
+    with open(os.path.join(HERE, 'book_terms.tsv'), encoding='utf-8') as f:
+        for line in f:
+            if not line.strip() or line.startswith('#'):
+                continue
+            p = line.rstrip('\n').split('\t')
+            rows[p[0]] = {'en': p[1], 'say': p[2], 'ipa': p[3], 'tts': p[4] not in ('0', 'false')}
+    return rows
+
+def load_counts():
+    p = os.path.join(HERE, 'book_spellings.json')
+    return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+
+def apply(words):
+    terms, counts = load_terms(), load_counts()
+    n1 = n2 = 0
+    for w in words:
+        old = w['en']
+        t = terms.get(w['id'])
+        if t:
+            w['en'] = t['en']; w['say'] = t['say']; w['ipa'] = t['ipa']; w['tts'] = t['tts']
+            n1 += 1
+        elif strip(old) != old:
+            a, b = strip(old), sh(old)
+            w['en'] = b if counts.get(b.lower(), 0) >= counts.get(a.lower(), 0) else a
+            n2 += 1
+        if w['en'] != old:
+            alt = [x for x in w.get('alt', []) if x.lower() != w['en'].lower() and x.lower() != old.lower()]
+            w['alt'] = [old] + alt
+    return n1, n2
+
+if __name__ == '__main__':
+    path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'data', 'words.json')
+    d = json.load(open(path, encoding='utf-8'))
+    n1, n2 = apply(d['words'])
+    json.dump(d, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    print(f'书中译法 {n1} 个，去变音符号 {n2} 个', file=sys.stderr)
