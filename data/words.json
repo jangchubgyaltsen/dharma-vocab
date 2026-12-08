@@ -1,0 +1,12 @@
+{
+  "version": "sample",
+  "updated": "2026-12-08",
+  "note": "示例词表，正式的 402 词会替换它。",
+  "words": [
+    { "id": "guiyi", "rank": 1, "zh": "皈依", "en": "taking refuge", "alt": ["take refuge", "go for refuge"], "say": "TAY·king REF·yooj", "ipa": "/ˈteɪkɪŋ ˈrɛfjuːdʒ/", "note": "以佛、法、僧为依靠", "ex": "", "exzh": "", "src": "", "bo": "སྐྱབས་འགྲོ།", "skt": "śaraṇagamana", "tts": true },
+    { "id": "putixin", "rank": 2, "zh": "菩提心", "en": "bodhicitta", "alt": ["mind of awakening"], "say": "boh·dee·CHIT·tah", "ipa": "/ˌboʊdiˈtʃɪtə/", "note": "为利益一切众生而希求成佛的心", "ex": "", "exzh": "", "src": "", "bo": "བྱང་ཆུབ་ཀྱི་སེམས།", "skt": "bodhicitta", "tts": false },
+    { "id": "huixiang", "rank": 3, "zh": "回向", "en": "dedication", "alt": ["dedicate the merit"], "say": "ded·i·CAY·shun", "ipa": "/ˌdɛdɪˈkeɪʃən/", "note": "把所修的功德回施给一切众生", "ex": "", "exzh": "", "src": "", "bo": "བསྔོ་བ།", "skt": "pariṇāmanā", "tts": true },
+    { "id": "kongxing", "rank": 4, "zh": "空性", "en": "emptiness", "alt": ["śūnyatā"], "say": "EMP·tee·ness", "ipa": "/ˈɛmptinəs/", "note": "诸法没有独立不变的自性", "ex": "", "exzh": "", "src": "", "bo": "སྟོང་པ་ཉིད།", "skt": "śūnyatā", "tts": true },
+    { "id": "shangshi", "rank": 5, "zh": "上师", "en": "guru", "alt": ["lama", "teacher"], "say": "GOO·roo", "ipa": "/ˈɡʊruː/", "note": "传授佛法、引导修行的老师", "ex": "", "exzh": "", "src": "", "bo": "བླ་མ།", "skt": "guru", "tts": true }
+  ]
+}
