@@ -34,6 +34,7 @@
     d.cards = d.cards || {};
     d.days = d.days || {};
     d.quizzes = d.quizzes || [];
+    d.pending = d.pending || [];  // 看过介绍、还没考的新词（中途退出时留着，下次先考）
     d.settings = Object.assign({}, DEFAULTS, d.settings || {});
     d.lastBackup = d.lastBackup || null;
     return d;
@@ -137,7 +138,8 @@
     var backlog = dueReview > reviewsLeft;
     var unseen = WORDS.length - seen;
     var pSeen = PHRASES.filter(function (w) { return U.cards[w.id]; }).length;
-    var newLeft = backlog ? 0 : Math.max(0, Math.min(U.settings.newPerDay - t.n, unseen)) +
+    var pend = (U.pending || []).filter(function (id) { return BY_ID[id] && !U.cards[id]; }).length;
+    var newLeft = backlog ? pend : Math.max(0, Math.min(U.settings.newPerDay - t.n, unseen)) +
       Math.max(0, Math.min(U.settings.phrasePerDay - (t.p || 0), PHRASES.length - pSeen));
     return {
       newLeft: newLeft, learning: learning, due: Math.min(dueReview, reviewsLeft) + dueLearn,
@@ -159,18 +161,23 @@
     var backlog = rev.length > reviewsLeft;
     rev = rev.slice(0, reviewsLeft);
     var newIds = [];
+    // 上次看过介绍但没考完的词：这次先考，记得就不再重看
+    U.pending = U.pending.filter(function (id) { return BY_ID[id] && !U.cards[id]; });
+    var pend = U.pending.slice();
+    var pw = pend.filter(function (id) { return BY_ID[id].kind !== 'phrase'; }).length, pp = pend.length - pw;
     if (!backlog) {
-      var want = Math.max(0, U.settings.newPerDay - t.n);
+      var want = Math.max(0, U.settings.newPerDay - t.n - pw);
       for (var i = 0; i < WORDS.length && newIds.length < want; i++) {
-        if (!U.cards[WORDS[i].id]) newIds.push(WORDS[i].id);
+        if (!U.cards[WORDS[i].id] && pend.indexOf(WORDS[i].id) < 0) newIds.push(WORDS[i].id);
       }
-      var wantP = Math.max(0, U.settings.phrasePerDay - (t.p || 0)), np = 0;
+      var wantP = Math.max(0, U.settings.phrasePerDay - (t.p || 0) - pp), np = 0;
       for (var k = 0; k < PHRASES.length && np < wantP; k++) {
-        if (!U.cards[PHRASES[k].id]) { newIds.push(PHRASES[k].id); np++; }
+        if (!U.cards[PHRASES[k].id] && pend.indexOf(PHRASES[k].id) < 0) { newIds.push(PHRASES[k].id); np++; }
       }
     }
     // 先复习（到期的），再学新词：每组先逐个认识（i），整组看完后打乱顺序考（q）
-    var q = learn.concat(rev).map(function (x) { return { id: x[0], m: 't' }; });
+    var q = shuffle(pend).map(function (id) { return { id: id, m: 'q' }; });
+    q = q.concat(learn.concat(rev).map(function (x) { return { id: x[0], m: 't' }; }));
     for (var g = 0; g < newIds.length; g += GROUP) {
       var grp = newIds.slice(g, g + GROUP);
       grp.forEach(function (id) { q.push({ id: id, m: 'i' }); });
@@ -295,13 +302,15 @@
     h += '<div class="bar"><span>' + cnDate(new Date()) + '</span><button data-act="tab" data-v="settings">' + esc(G.name || '') + '</button></div>';
     h += '<div class="today">— 今日 —</div>';
     h += '<div class="stats"><div><b>' + c.newLeft + '</b><span>新词</span></div><div><b>' + c.learning + '</b><span>学习中</span></div><div><b class="accent">' + c.due + '</b><span>待复习</span></div></div>';
-    h += '<button class="btn-main" data-act="start"' + (canStart ? '' : ' disabled') + '>' + (canStart ? '开始' : '已毕') + '</button>';
+    var firstRun = c.total && !(U.quizzes && U.quizzes.length) && c.seen === 0 && !U.pending.length;
+    if (firstRun) h += '<button class="btn-main" data-act="quizStart">开始</button>';
+    else h += '<button class="btn-main" data-act="start"' + (canStart ? '' : ' disabled') + '>' + (canStart ? '开始' : '已毕') + '</button>';
     h += '<div class="total">已学 ' + c.seen + ' 词 · 共 ' + c.total.toLocaleString('en-US') + ' 词</div>';
     if (c.backlog) h += '<div class="note">复习积压，今天先不加新词</div>';
     else if (!canStart && c.total) h += '<div class="note">今天的功课做完了</div>';
     if (c.total) {
       var first = !(U.quizzes && U.quizzes.length);
-      if (first && c.seen === 0) h += '<button class="quizlink" data-act="quizStart">先做个入门测试，看看哪些已经会了</button>';
+      if (firstRun) h += '<div class="note">第一次先做个入门测试，看看哪些已经会了</div><button class="quizlink" data-act="start">跳过测试，直接学</button>';
       else if (quizDue()) h += '<button class="quizlink" data-act="quizStart">本周小测 · ' + QUIZ_N + ' 题</button>';
     }
     h += '<div class="spacer"></div>';
@@ -545,11 +554,14 @@
     S.hist.push(snap);
     S.done++;
     S.words[id] = 1;
+    unpend(id);
     saveUser();
     next();
   }
+  function unpend(id) { var k = U.pending.indexOf(id); if (k >= 0) U.pending.splice(k, 1); }
   function gotIt() {
     S.hist.push(snapshot());
+    if (S.item && S.item.m === 'i' && U.pending.indexOf(S.cur) < 0) { U.pending.push(S.cur); saveUser(); }
     S.done++;
     next();
   }
@@ -558,6 +570,7 @@
     var snap = snapshot();
     var res = scheduler.next(F.createEmptyCard(now), now, Rating.Easy);
     U.cards[id] = { c: res.card, known: true };
+    unpend(id);
     var before = S.queue.length;
     S.queue = S.queue.filter(function (x) { return x.id !== id; });
     S.total -= before - S.queue.length;
