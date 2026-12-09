@@ -65,6 +65,20 @@ def apply_alts(words):
                 w.setdefault('alt', []).append(a); n += 1
     return n
 
+def apply_new(words):
+    """第二批新词：词表里还没有的 id 就加在最后，rank 接着往下排。"""
+    p = os.path.join(HERE, 'new_words_v2.tsv')
+    if not os.path.exists(p): return 0
+    have = {w['id'] for w in words}; r = max(w['rank'] for w in words); n = 0
+    for line in open(p, encoding='utf-8'):
+        if not line.strip() or line.startswith('#'): continue
+        i, zh, en, alt, say, ipa, tts, note = line.rstrip('\n').split('\t')
+        if i in have: continue
+        r += 1; n += 1
+        words.append({'id': i, 'rank': r, 'zh': zh, 'en': en, 'alt': [a for a in alt.split('|') if a],
+                      'say': say, 'ipa': ipa, 'tts': tts == '1', 'note': note, 'ex': '', 'exzh': '', 'src': '', 'bo': '', 'skt': ''})
+    return n
+
 def apply(words):
     terms, counts = load_terms(), load_counts()
     n1 = n2 = 0
@@ -81,6 +95,7 @@ def apply(words):
         if w['en'] != old:
             alt = [x for x in w.get('alt', []) if x.lower() != w['en'].lower() and x.lower() != old.lower()]
             w['alt'] = [old] + alt
+    apply_new(words)
     apply_alts(words)
     return n1, n2, apply_examples(words)
 
