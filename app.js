@@ -229,7 +229,6 @@
       return;
     }
     speak(w.en, rate);
-    if (w.tts === false) toast('手机语音读梵藏词不准，请以拼读为准');
   }
   /* ---------- 界面状态 ---------- */
   var S = {
@@ -311,7 +310,7 @@
     else if (!canStart && c.total) h += '<div class="note">今天的功课做完了</div>';
     if (c.total) {
       var first = !(U.quizzes && U.quizzes.length);
-      if (firstRun) h += '<div class="note">第一次先做个入门测试，看看哪些已经会了</div><button class="quizlink" data-act="start">跳过测试，直接学</button>';
+      if (firstRun) h += '<button class="quizlink" data-act="start">跳过测试</button>';
       else if (quizDue()) h += '<button class="quizlink" data-act="quizStart">本周小测 · ' + QUIZ_N + ' 题</button>';
     }
     h += '<div class="spacer"></div>';
@@ -328,17 +327,16 @@
   function studyTop() {
     // 进度按「词」算：每个新词要先看一次、再考一次，按卡片数算会显得翻倍
     var left = {}, all = {};
-    (S.item ? [S.item] : []).concat(S.queue).forEach(function (x) { left[x.id] = 1; all[x.id] = 1; });
-    Object.keys(S.words).forEach(function (id) { all[id] = 1; });
+    (S.item ? [S.item] : []).concat(S.queue || []).forEach(function (x) { left[x.id] = 1; all[x.id] = 1; });
+    Object.keys(S.words || {}).forEach(function (id) { all[id] = 1; });
     var nAll = Object.keys(all).length, nDone = nAll - Object.keys(left).length;
     var pct = S.total ? Math.min(100, (S.done + (S.screen === 'back' ? 1 : 0.5)) / S.total * 100) : 0;
-    var m = S.item ? S.item.m : 't';
-    var lab = m === 'i' ? '认识新词' : m === 'q' ? '考新词' : (S.item.drill ? '再来一次' : '复习');
     return '<div class="progress"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
-      '<div class="studybar"><button data-act="end">结束</button><span>' + lab + ' · ' + nDone + ' / ' + nAll + ' 词</span>' +
+      '<div class="studybar"><button data-act="end">结束</button><span>' + nDone + ' / ' + nAll + '</span>' +
       '<button data-act="undo"' + (S.hist.length ? '' : ' disabled') + '>撤销</button></div>';
   }
 
+  var BOOK = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 6.5C10.2 5.2 7.4 4.6 4 4.8v13c3.4-.2 6.2.4 8 1.7 1.8-1.3 4.6-1.9 8-1.7v-13c-3.4-.2-6.2.4-8 1.7zM12 6.5v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
   var SPK = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.5 9.2v5.6h3.8L12 18.6V5.4L7.3 9.2z" fill="currentColor"/><path d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   var GLOBE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.4 12h17.2M12 3.4c2.4 2.3 3.6 5.2 3.6 8.6s-1.2 6.3-3.6 8.6c-2.4-2.3-3.6-5.2-3.6-8.6S9.6 5.7 12 3.4z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
   // 英文词：点一下复制（选字已关掉）；地球：用 Google 搜这个词。
@@ -366,30 +364,30 @@
     var bN = '<button class="ico' + (S.played === 'n' ? ' on' : '') + '" data-act="play" aria-label="朗读">' + SPK + '</button>';
     var bS = '<button class="ico' + (S.played === 's' ? ' on' : '') + '" data-act="slow" aria-label="慢读">' + SPK + '<span>慢</span></button>';
     h += '<div class="say">';
-    if (w.say) h += '<span class="k">拼读</span><span class="v">' + sayHtml(w.say) + '</span>' + bN;
-    if (w.ipa) h += '<span class="k">音标</span><span class="v ipa">' + esc(w.ipa) + '</span>' + bS;
+    if (w.say) h += '<span class="v">' + sayHtml(w.say) + '</span>' + bN;
+    if (w.ipa) h += '<span class="v ipa">' + esc(w.ipa) + '</span>' + bS;
     if (!w.say && !w.ipa) h += '<span></span><span></span><span>' + bN + bS + '</span>';
     else if (!w.say || !w.ipa) h += '<span></span><span></span>' + (w.say ? bS : bN);
     h += '</div>';
     return h;
   }
   function srcHtml(w) {
-    return w.kind === 'phrase' && w.src ? '<div class="psrc">出自' + esc(w.src) + '</div><button class="ctxbtn" data-act="ctx">看上下文</button>' : '';
+    return w.kind === 'phrase' && w.src ? '<div class="psrc">' + esc(w.src) + '</div><button class="ctxbtn" data-act="ctx" aria-label="看上下文">' + BOOK + '</button>' : '';
   }
   function tipHtml(w) {
     var norm = function (x) { return String(x).toLowerCase().replace(/^(the|a|an)\s+/, '').trim(); };
     var alts = (w.alt || []).filter(function (a, k, arr) {
       return norm(a) !== norm(w.en) && arr.findIndex(function (b) { return norm(b) === norm(a); }) === k;
     });
-    var tip = w.tip || (alts.length ? '也说 ' + alts.join(' / ') : '');
-    if (w.tts === false && !w.audio) tip = (tip ? tip + '；' : '') + '梵藏词，手机读不准，以拼读为准';
+    var tip = w.tip || (alts.length ? '≈ ' + alts.join(' / ') : '');
     return tip ? '<div class="tip">' + esc(tip) + '</div>' : '';
   }
   function exHtml(w) {
     var h = '';
     if (w.ex || w.exzh) {
       h += '<div class="rule"></div><div class="ex">' + (w.ex ? '<div class="e">' + esc(w.ex) + '</div>' : '') + (w.exzh ? '<div class="z">' + esc(w.exzh) + '</div>' : '') + '</div>';
-      h += '<div class="exbar">' + (w.ex ? '<button data-act="playEx">听例句</button>' : '') + (w.src ? '<span>' + esc(w.src) + '</span>' : '') + (w.src && w.src.indexOf('堪布') >= 0 ? '<button data-act="ctx">看上下文</button>' : '') + '</div>';
+      h += '<div class="exbar">' + (w.ex ? '<button data-act="playEx" aria-label="听例句">' + SPK + '</button>' : '') + (w.src && w.src.indexOf('堪布') >= 0 ? '<button data-act="ctx" aria-label="看上下文">' + BOOK + '</button>' : '') + '</div>' +
+        (w.src ? '<div class="exsrc">' + esc(w.src) + '</div>' : '');
     }
     return h;
   }
@@ -418,7 +416,7 @@
     h += '<div class="deck"><div class="card enter' + (w.kind === 'phrase' ? ' phr' : '') + '" id="card"><div class="inner">';
     if (!intro) {
       h += '<div class="face f"><div class="zh">' + esc(w.zh) + '</div>' + (w.note ? '<div class="gloss">' + esc(w.note) + '</div>' : '') +
-        '<div class="hint">先说出英文，再点卡片翻面</div></div>';
+        '</div>';
     }
     h += '<div class="face b"><div class="scroll"><div class="body">';
     h += '<div class="zh">' + esc(w.zh) + '</div>' + enHtml(w) + pronHtml(w) + tipHtml(w) + srcHtml(w);
@@ -427,13 +425,13 @@
     h += '</div><div class="stamp yes">记得</div><div class="stamp no">不记得</div></div></div>';
     h += '<div class="actions">';
     if (intro) {
-      h += '<button class="btn-main" data-act="gotit">记住了</button><button class="skip" data-act="known">早就会了，不用学</button>';
+      h += '<button class="btn-main" data-act="gotit">记住了</button><button class="skip" data-act="known">早就会了</button>';
     } else {
       var drill = S.item && S.item.drill, now = new Date(), card = getCard(S.cur) || F.createEmptyCard(now);
       var prev = drill ? null : scheduler.repeat(card, now);
       h += '<button class="btn-main flipbtn" data-act="flip">翻开</button>';
       h += '<div class="rates">' + GRADES.map(function (g, i) {
-        var sub = drill ? (i ? '这轮过了' : '稍后再来') : (i ? fmtInterval(new Date(prev[g].card.due) - now) : '稍后再来');
+        var sub = drill || !i ? '' : fmtInterval(new Date(prev[g].card.due) - now);
         return '<button data-act="rate" data-v="' + i + '"><b>' + (i ? '' : '← ') + GRADE_LABELS[i] + (i ? ' →' : '') + '</b><small>' + sub + '</small></button>';
       }).join('') + '</div>';
     }
