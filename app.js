@@ -326,12 +326,16 @@
   }
 
   function studyTop() {
-    var pos = Math.min(S.done + 1, S.total);
+    // 进度按「词」算：每个新词要先看一次、再考一次，按卡片数算会显得翻倍
+    var left = {}, all = {};
+    (S.item ? [S.item] : []).concat(S.queue).forEach(function (x) { left[x.id] = 1; all[x.id] = 1; });
+    Object.keys(S.words).forEach(function (id) { all[id] = 1; });
+    var nAll = Object.keys(all).length, nDone = nAll - Object.keys(left).length;
     var pct = S.total ? Math.min(100, (S.done + (S.screen === 'back' ? 1 : 0.5)) / S.total * 100) : 0;
     var m = S.item ? S.item.m : 't';
     var lab = m === 'i' ? '认识新词' : m === 'q' ? '考新词' : (S.item.drill ? '再来一次' : '复习');
     return '<div class="progress"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
-      '<div class="studybar"><button data-act="end">结束</button><span>' + lab + ' · ' + pos + ' / ' + S.total + '</span>' +
+      '<div class="studybar"><button data-act="end">结束</button><span>' + lab + ' · ' + nDone + ' / ' + nAll + ' 词</span>' +
       '<button data-act="undo"' + (S.hist.length ? '' : ' disabled') + '>撤销</button></div>';
   }
 
@@ -518,7 +522,7 @@
   var RESUME_MS = 3 * 3600e3;
   function saveSess() {
     if (!S.item) { U.sess = null; return; }
-    U.sess = { t: Date.now(), day: dayKey(), queue: [S.item].concat(S.queue), total: S.total, done: S.done, missed: S.missed.slice() };
+    U.sess = { t: Date.now(), day: dayKey(), queue: [S.item].concat(S.queue), total: S.total, done: S.done, missed: S.missed.slice(), words: Object.assign({}, S.words) };
   }
   function startSession() {
     var ss = U.sess;
@@ -526,7 +530,7 @@
     if (ss && ss.day === dayKey() && Date.now() - ss.t < RESUME_MS) {
       var rq = ss.queue.filter(function (x) { return BY_ID[x.id] && !(x.m === 'i' && U.cards[x.id]); });
       if (rq.length) {
-        S.queue = rq; S.total = ss.total; S.done = ss.done; S.hist = []; S.missed = ss.missed || []; S.words = {};
+        S.queue = rq; S.total = ss.total; S.done = ss.done; S.hist = []; S.missed = ss.missed || []; S.words = ss.words || {};
         next(); return;
       }
     }
