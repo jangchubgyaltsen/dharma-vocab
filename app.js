@@ -703,7 +703,6 @@
     m.className = 'modal';
     m.innerHTML = '<form class="sheet" data-form="feedback"><div class="mt">反馈 · 改进建议</div>' +
       '<textarea id="fbText" rows="5" maxlength="2000" placeholder="哪里不好用、哪个词或读音不对、想加什么……"></textarea>' +
-      '<div class="fbnote">' + (w ? '会附上当前的词「' + esc(w.zh) + ' / ' + esc(w.en) + '」，' : '') + '以及你的名字，方便我们查。</div>' +
       '<button class="btn-main" type="submit">发送</button><button class="skip" type="button" data-act="closeModal">取消</button></form>';
     document.body.appendChild(m);
     setTimeout(function () { var t = document.getElementById('fbText'); if (t) t.focus(); }, 50);
