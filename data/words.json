@@ -2374,15 +2374,15 @@
 "id": "cv1-0126",
 "rank": 126,
 "zh": "如来藏",
-"en": "buddha nature",
+"en": "tathagatagarbha",
 "alt": [
+"buddha nature",
 "tathāgatagarbha",
-"sugatagarbha",
-"tathagatagarbha"
+"sugatagarbha"
 ],
-"say": "BOO·duh NAY·cher",
-"ipa": "/ˈbudə ˈneɪtʃɚ/",
-"tts": true,
+"say": "tuh·tah·guh·tuh·GAR·buh",
+"ipa": "/təˌtɑgətəˈgɑrbə/",
+"tts": false,
 "note": "众生本具如来功德的心性。",
 "ex": "Buddha nature or the innate clarity of mind can be directly realized and experienced.",
 "exzh": "佛性，也就是心本具的光明，是可以直接证悟、体验到的。",
