@@ -27,13 +27,15 @@ def load_counts():
     return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
 
 def load_examples():
+    # 先读索达吉堪布译本的例句，再用慈诚罗珠堪布书中的覆盖（上师的书优先）
     rows = {}
-    p = os.path.join(HERE, 'book_examples.tsv')
-    if os.path.exists(p):
+    for fn, who in (('book_examples_sod.tsv', '索达吉堪布'), ('book_examples.tsv', '慈诚罗珠堪布')):
+        p = os.path.join(HERE, fn)
+        if not os.path.exists(p): continue
         for line in open(p, encoding='utf-8'):
             if line.strip() and not line.startswith('#'):
                 i, book, ex, zh, flag = line.rstrip('\n').split('\t')
-                rows[i] = (book, ex, zh, flag)
+                rows[i] = (who, book, ex, zh, flag)
     return rows
 
 def apply_examples(words):
@@ -42,9 +44,9 @@ def apply_examples(words):
     for w in words:
         e = exs.get(w['id'])
         if e:
-            book, ex, zh, flag = e
+            who, book, ex, zh, flag = e
             w['ex'], w['exzh'] = ex, zh
-            w['src'] = '慈诚罗珠堪布《' + book + '》' + ('' if flag == 'o' else '，中文为参考译文')
+            w['src'] = who + '《' + book + '》' + ('' if flag == 'o' else '，中文为参考译文')
             n += 1
     return n
 

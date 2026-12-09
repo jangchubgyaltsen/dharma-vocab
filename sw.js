@@ -1,5 +1,5 @@
 /* 离线缓存：程序文件先用缓存、后台更新；词表先走网络、断网用缓存。改动程序后把 VERSION 加一。 */
-var VERSION = 'dv-v18';
+var VERSION = 'dv-v19';
 var SHELL = ['./', 'index.html', 'style.css', 'app.js', 'vendor/ts-fsrs-5.4.2.umd.js', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'data/words.json'];
 
