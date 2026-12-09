@@ -79,6 +79,22 @@ def apply_new(words):
                       'say': say, 'ipa': ipa, 'tts': tts == '1', 'note': note, 'ex': '', 'exzh': '', 'src': '', 'bo': '', 'skt': ''})
     return n
 
+def apply_guide(words):
+    """禅修引导语：kind=phrase，单独安排，不进小测。只用书中原句。"""
+    p = os.path.join(HERE, 'guide_phrases.tsv')
+    if not os.path.exists(p): return 0
+    have = {w['id']: w for w in words}; r = max(w['rank'] for w in words); n = 0
+    for line in open(p, encoding='utf-8'):
+        if not line.strip() or line.startswith('#'): continue
+        i, book, en, zh, cat = line.rstrip('\n').split('\t')
+        d = {'id': i, 'kind': 'phrase', 'zh': zh, 'en': en, 'alt': [], 'say': '', 'ipa': '', 'tts': True,
+             'note': '禅修引导 · ' + cat, 'ex': '', 'exzh': '', 'src': '慈诚罗珠堪布《' + book + '》', 'bo': '', 'skt': ''}
+        if i in have:
+            d['rank'] = have[i]['rank']; have[i].update(d)
+        else:
+            r += 1; d['rank'] = r; words.append(d); n += 1
+    return n
+
 def apply(words):
     terms, counts = load_terms(), load_counts()
     n1 = n2 = 0
@@ -97,6 +113,7 @@ def apply(words):
             w['alt'] = [old] + alt
     apply_new(words)
     apply_alts(words)
+    apply_guide(words)
     return n1, n2, apply_examples(words)
 
 if __name__ == '__main__':

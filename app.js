@@ -15,7 +15,7 @@
   var DAY_START_HOUR = 4;          // 早上 4 点换日，晚课后学的仍算当天
   var MATURE_DAYS = 21;            // 间隔满 21 天算「已熟」
   var PAGE = 60;
-  var DEFAULTS = { newPerDay: 10, reviewLimit: 40, slowRate: 0.6 };
+  var DEFAULTS = { newPerDay: 10, phrasePerDay: 2, reviewLimit: 40, slowRate: 0.6 };
 
   var $main = document.getElementById('main');
   var $app = document.getElementById('app');
@@ -103,17 +103,20 @@
   var STATUS_ZH = { 'new': '新', learning: '学习中', mature: '已熟' };
 
   /* ---------- 词表 ---------- */
-  var WORDS = [], BY_ID = {}, DATA_INFO = {};
+  var WORDS = [], PHRASES = [], BY_ID = {}, DATA_INFO = {};
   function loadWords() {
     return fetch('data/words.json', { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function (j) {
       DATA_INFO = { version: j.version || '', updated: j.updated || '', note: j.note || '' };
-      WORDS = (j.words || []).filter(function (w) { return w && w.id && w.zh && w.en; });
-      WORDS.sort(function (a, b) { return (a.rank || 9999) - (b.rank || 9999); });
+      var all = (j.words || []).filter(function (w) { return w && w.id && w.zh && w.en; });
+      all.sort(function (a, b) { return (a.rank || 9999) - (b.rank || 9999); });
+      // 名词和禅修引导语分开：引导语单独按「每日引导语」数量安排，不进小测
+      WORDS = all.filter(function (w) { return w.kind !== 'phrase'; });
+      PHRASES = all.filter(function (w) { return w.kind === 'phrase'; });
       BY_ID = {};
-      WORDS.forEach(function (w) { BY_ID[w.id] = w; });
+      all.forEach(function (w) { BY_ID[w.id] = w; });
     });
   }
 
@@ -123,7 +126,7 @@
     var dueReview = 0, dueLearn = 0, learning = 0, seen = 0;
     Object.keys(U.cards).forEach(function (id) {
       if (!BY_ID[id]) return;
-      seen++;
+      if (BY_ID[id].kind !== 'phrase') seen++;
       var e = U.cards[id], c = e.c, due = new Date(c.due);
       var st = statusOf(id);
       if (st === 'learning') learning++;
@@ -133,7 +136,9 @@
     var reviewsLeft = Math.max(0, U.settings.reviewLimit - t.r);
     var backlog = dueReview > reviewsLeft;
     var unseen = WORDS.length - seen;
-    var newLeft = backlog ? 0 : Math.max(0, Math.min(U.settings.newPerDay - t.n, unseen));
+    var pSeen = PHRASES.filter(function (w) { return U.cards[w.id]; }).length;
+    var newLeft = backlog ? 0 : Math.max(0, Math.min(U.settings.newPerDay - t.n, unseen)) +
+      Math.max(0, Math.min(U.settings.phrasePerDay - (t.p || 0), PHRASES.length - pSeen));
     return {
       newLeft: newLeft, learning: learning, due: Math.min(dueReview, reviewsLeft) + dueLearn,
       dueAll: dueReview + dueLearn, backlog: backlog, seen: seen, total: WORDS.length, now: now
@@ -158,6 +163,10 @@
       var want = Math.max(0, U.settings.newPerDay - t.n);
       for (var i = 0; i < WORDS.length && newIds.length < want; i++) {
         if (!U.cards[WORDS[i].id]) newIds.push(WORDS[i].id);
+      }
+      var wantP = Math.max(0, U.settings.phrasePerDay - (t.p || 0)), np = 0;
+      for (var k = 0; k < PHRASES.length && np < wantP; k++) {
+        if (!U.cards[PHRASES[k].id]) { newIds.push(PHRASES[k].id); np++; }
       }
     }
     // 先复习（到期的），再学新词：每组先逐个认识（i），整组看完后打乱顺序考（q）
@@ -320,7 +329,7 @@
   var GLOBE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.4 12h17.2M12 3.4c2.4 2.3 3.6 5.2 3.6 8.6s-1.2 6.3-3.6 8.6c-2.4-2.3-3.6-5.2-3.6-8.6S9.6 5.7 12 3.4z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
   // 英文词：点一下复制（选字已关掉）；地球：用 Google 搜这个词。
   // 添加到主屏幕后打开时，外部链接在 App 里弹出内置浏览器，看完点「完成」回来，不切到 Safari。
-  function searchUrl(w) { return 'https://www.google.com/search?q=' + encodeURIComponent('"' + w.en + '" Buddhism'); }
+  function searchUrl(w) { return 'https://www.google.com/search?q=' + encodeURIComponent(w.kind === 'phrase' ? w.en : '"' + w.en + '" Buddhism'); }
   function enHtml(w) {
     return '<div class="enrow"><button class="word-en" data-act="copy" aria-label="复制 ' + esc(w.en) + '">' + esc(w.en) + '</button>' +
       '<a class="ico web" href="' + esc(searchUrl(w)) + '" target="_blank" rel="noopener" aria-label="用 Google 搜索">' + GLOBE + '</a></div>';
@@ -350,6 +359,9 @@
     h += '</div>';
     return h;
   }
+  function srcHtml(w) {
+    return w.kind === 'phrase' && w.src ? '<div class="psrc">出自' + esc(w.src) + '</div>' : '';
+  }
   function tipHtml(w) {
     var norm = function (x) { return String(x).toLowerCase().replace(/^(the|a|an)\s+/, '').trim(); };
     var alts = (w.alt || []).filter(function (a, k, arr) {
@@ -375,9 +387,9 @@
   // 词库里的词条页
   function answerHtml(w) {
     if (!w) return homeHtml();
-    var h = '<div class="stack"><div class="page answer word" id="answer">';
+    var h = '<div class="stack"><div class="page answer word' + (w.kind === 'phrase' ? ' phr' : '') + '" id="answer">';
     h += '<button class="back" data-act="tab" data-v="' + (S.from || 'library') + '">返回' + (S.from === 'library' ? '词库' : '') + '</button>';
-    h += '<div class="cols"><div class="col"><div class="zh">' + esc(w.zh) + '</div>' + enHtml(w) + pronHtml(w) + tipHtml(w);
+    h += '<div class="cols"><div class="col"><div class="zh">' + esc(w.zh) + '</div>' + enHtml(w) + pronHtml(w) + tipHtml(w) + srcHtml(w);
     h += '</div><div class="col col2">' + (w.note ? '<div class="gloss2">' + esc(w.note) + '</div>' : '') + exHtml(w) + boHtml(w);
     h += '</div></div><div class="spacer" style="min-height:24px"></div></div></div>';
     return h;
@@ -389,13 +401,13 @@
     var intro = S.screen === 'intro', flipped = intro || S.screen === 'back';
     var h = '<div class="stack fill">' + studyTop();
     h += '<div class="page deckpage' + (flipped ? ' flipped' : '') + (flipped || S.seen ? ' seen' : '') + (intro ? ' intro' : '') + '">';
-    h += '<div class="deck"><div class="card enter" id="card"><div class="inner">';
+    h += '<div class="deck"><div class="card enter' + (w.kind === 'phrase' ? ' phr' : '') + '" id="card"><div class="inner">';
     if (!intro) {
       h += '<div class="face f"><div class="zh">' + esc(w.zh) + '</div>' + (w.note ? '<div class="gloss">' + esc(w.note) + '</div>' : '') +
         '<div class="hint">先说出英文，再点卡片翻面</div></div>';
     }
     h += '<div class="face b"><div class="scroll"><div class="body">';
-    h += '<div class="zh">' + esc(w.zh) + '</div>' + enHtml(w) + pronHtml(w) + tipHtml(w);
+    h += '<div class="zh">' + esc(w.zh) + '</div>' + enHtml(w) + pronHtml(w) + tipHtml(w) + srcHtml(w);
     if (intro && w.note) h += '<div class="gloss2">' + esc(w.note) + '</div>';
     h += exHtml(w) + boHtml(w) + '</div></div></div>';
     h += '</div><div class="stamp yes">记得</div><div class="stamp no">不记得</div></div></div>';
@@ -421,7 +433,7 @@
       h += '<div class="lab">今天没记住的，明天会再出现</div><div class="list">';
       S.missed.forEach(function (id) {
         var w = BY_ID[id]; if (!w) return;
-        h += '<div class="li"><button class="main-hit" data-act="open" data-v="' + esc(id) + '" data-from="done"><span class="z">' + esc(w.zh) + '</span><span class="en-col"><b>' + esc(w.en) + '</b></span></button><button class="read" data-act="read" data-v="' + esc(id) + '" aria-label="朗读">' + SPK + '</button></div>';
+        h += '<div class="li' + (w.kind === 'phrase' ? ' ph' : '') + '"><button class="main-hit" data-act="open" data-v="' + esc(id) + '" data-from="done"><span class="z">' + esc(w.zh) + '</span><span class="en-col"><b>' + esc(w.en) + '</b></span></button><button class="read" data-act="read" data-v="' + esc(id) + '" aria-label="朗读">' + SPK + '</button></div>';
       });
       h += '</div>';
     }
@@ -430,8 +442,8 @@
 
   function libraryList() {
     var q = S.q.trim().toLowerCase();
-    return WORDS.filter(function (w) {
-      if (S.filter !== 'all' && statusOf(w.id) !== S.filter) return false;
+    return (S.filter === 'phrase' ? PHRASES : WORDS).filter(function (w) {
+      if (S.filter !== 'all' && S.filter !== 'phrase' && statusOf(w.id) !== S.filter) return false;
       if (!q) return true;
       return (w.zh + ' ' + w.en + ' ' + (w.alt || []).join(' ') + ' ' + (w.skt || '')).toLowerCase().indexOf(q) >= 0;
     });
@@ -439,7 +451,7 @@
   function libraryHtml() {
     var h = '<div class="page listpage"><div class="title">词库</div>';
     h += '<label class="search"><input id="q" type="search" placeholder="搜索" aria-label="搜索词库" value="' + esc(S.q) + '" autocomplete="off"></label>';
-    h += '<div class="filters">' + [['all', '全部'], ['new', '新'], ['learning', '学习中'], ['mature', '已熟']].map(function (f) {
+    h += '<div class="filters">' + [['all', '全部'], ['new', '新'], ['learning', '学习中'], ['mature', '已熟'], ['phrase', '引导语']].map(function (f) {
       return '<button data-act="filter" data-v="' + f[0] + '" aria-pressed="' + (S.filter === f[0]) + '">' + f[1] + '</button>';
     }).join('') + '</div>';
     h += '<div id="libList">' + libraryRows() + '</div>';
@@ -447,16 +459,17 @@
   }
   function libraryRows() {
     var list = libraryList();
-    var h = '<div class="count">' + list.length + ' 词</div><div class="list">';
+    var unit = S.filter === 'phrase' ? ' 句' : ' 词';
+    var h = '<div class="count">' + list.length + unit + '</div><div class="list">';
     list.slice(0, S.shown).forEach(function (w) {
       var st = statusOf(w.id);
-      h += '<div class="li"><button class="main-hit" data-act="open" data-v="' + esc(w.id) + '" data-from="library">' +
+      h += '<div class="li' + (w.kind === 'phrase' ? ' ph' : '') + '"><button class="main-hit" data-act="open" data-v="' + esc(w.id) + '" data-from="library">' +
         '<span class="sdot ' + st + '" role="img" aria-label="' + STATUS_ZH[st] + '"></span>' +
         '<span class="z">' + esc(w.zh) + '</span><span class="en-col"><b>' + esc(w.en) + '</b>' + (w.say ? '<small>' + esc(w.say) + '</small>' : '') + '</span></button>' +
         '<button class="read" data-act="read" data-v="' + esc(w.id) + '" aria-label="朗读">' + SPK + '</button></div>';
     });
     h += '</div>';
-    if (list.length > S.shown) h += '<button class="more" data-act="more">显示更多（还有 ' + (list.length - S.shown) + ' 词）</button>';
+    if (list.length > S.shown) h += '<button class="more" data-act="more">显示更多（还有 ' + (list.length - S.shown) + unit + '）</button>';
     return h;
   }
 
@@ -473,6 +486,7 @@
     h += '<div class="sec">学习</div>';
     h += '<button class="set" data-act="quizStart"><span>做一次小测</span><span class="val zhv muted">' + (U.quizzes.length ? '上次 ' + U.quizzes[U.quizzes.length - 1].ok + '/' + U.quizzes[U.quizzes.length - 1].n : '') + '</span></button>';
     h += stepper('newPerDay', s.newPerDay, '每日新词', s.newPerDay);
+    h += stepper('phrasePerDay', s.phrasePerDay, '每日禅修引导语', s.phrasePerDay ? s.phrasePerDay + ' 句' : '不学');
     h += stepper('reviewLimit', s.reviewLimit, '每日复习上限', s.reviewLimit);
     h += stepper('slowRate', s.slowRate, '慢读语速', s.slowRate.toFixed(1) + '×');
     h += '<div class="sec">备份</div>';
@@ -509,7 +523,7 @@
     var t = today();
     return {
       id: S.cur, item: S.item, prev: U.cards[S.cur] ? JSON.parse(JSON.stringify(U.cards[S.cur])) : null,
-      day: { n: t.n, r: t.r }, queue: S.queue.map(function (x) { return Object.assign({}, x); }), total: S.total, done: S.done, missed: S.missed.slice(), words: Object.assign({}, S.words)
+      day: { n: t.n, r: t.r, p: t.p || 0 }, queue: S.queue.map(function (x) { return Object.assign({}, x); }), total: S.total, done: S.done, missed: S.missed.slice(), words: Object.assign({}, S.words)
     };
   }
   function rate(i) {
@@ -520,7 +534,7 @@
       var existing = getCard(id);
       var res = scheduler.next(existing || F.createEmptyCard(now), now, GRADES[i]);
       U.cards[id] = { c: res.card };
-      if (!existing) t.n++; else t.r++;
+      if (existing) t.r++; else if (BY_ID[id] && BY_ID[id].kind === 'phrase') t.p = (t.p || 0) + 1; else t.n++;
     }
     if (i === 0) {
       if (S.missed.indexOf(id) < 0) S.missed.push(id);
@@ -557,7 +571,7 @@
     var s = S.hist.pop();
     if (!s) return;
     if (s.prev) U.cards[s.id] = s.prev; else delete U.cards[s.id];
-    var t = today(); t.n = s.day.n; t.r = s.day.r;
+    var t = today(); t.n = s.day.n; t.r = s.day.r; t.p = s.day.p;
     S.queue = s.queue; S.total = s.total; S.done = s.done; S.missed = s.missed; S.words = s.words;
     S.cur = s.id; S.item = s.item; S.screen = s.item.m === 'i' ? 'intro' : 'back'; S.seen = true; S.played = '';
     saveUser();
@@ -752,7 +766,7 @@
     return !last || Date.now() - last.t >= QUIZ_DAYS * 86400e3;
   }
   function buildQuiz() {
-    var learned = Object.keys(U.cards).filter(function (id) { return BY_ID[id] && !U.cards[id].known; });
+    var learned = Object.keys(U.cards).filter(function (id) { return BY_ID[id] && BY_ID[id].kind !== 'phrase' && !U.cards[id].known; });
     var nL = Math.min(learned.length, QUIZ_N - 6);
     var pickL = weightedPick(learned, nL, function (id) {
       var c = U.cards[id].c;
@@ -855,7 +869,7 @@
       h += '<div class="lab">答错的' + (miss.some(function (x) { return !x.unseen; }) ? '（学过的会尽快再复习）' : '') + '</div><div class="list">';
       miss.forEach(function (x) {
         var w = BY_ID[x.id];
-        h += '<div class="li"><button class="main-hit" data-act="open" data-v="' + esc(x.id) + '" data-from="quizDone"><span class="z">' + esc(w.zh) + '</span><span class="en-col"><b>' + esc(w.en) + '</b></span></button><button class="read" data-act="read" data-v="' + esc(x.id) + '" aria-label="朗读">' + SPK + '</button></div>';
+        h += '<div class="li' + (w.kind === 'phrase' ? ' ph' : '') + '"><button class="main-hit" data-act="open" data-v="' + esc(x.id) + '" data-from="quizDone"><span class="z">' + esc(w.zh) + '</span><span class="en-col"><b>' + esc(w.en) + '</b></span></button><button class="read" data-act="read" data-v="' + esc(x.id) + '" aria-label="朗读">' + SPK + '</button></div>';
       });
       h += '</div>';
     }
@@ -966,7 +980,7 @@
   function markFilters() {
     document.querySelectorAll('.filters button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-v') === S.filter)); });
   }
-  var STEPS = { newPerDay: [5, 50, 5], reviewLimit: [10, 200, 10], slowRate: [0.4, 0.9, 0.1] };
+  var STEPS = { newPerDay: [5, 50, 5], phrasePerDay: [0, 10, 1], reviewLimit: [10, 200, 10], slowRate: [0.4, 0.9, 0.1] };
   function stepSetting(k, d) {
     var r = STEPS[k]; if (!r) return;
     var v = Math.round((U.settings[k] + d * r[2]) * 10) / 10;
