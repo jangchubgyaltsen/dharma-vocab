@@ -26,7 +26,7 @@ def load_counts():
     p = os.path.join(HERE, 'book_spellings.json')
     return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
 
-SOD_ZH = {'Step by Step to the Summit': '前行广释', 'A Journey to the West': '西游回忆录', 'Original Vows of Ksitigarbha Bodhisattva Sutra': '地藏经讲解',
+SOD_ZH = {'Step by Step to the Summit': '大圆满前行广释', 'A Journey to the West': '西游回忆录', 'Original Vows of Ksitigarbha Bodhisattva Sutra': '地藏经讲解',
     'Illuminating the Classic of Filial Piety with Buddhist Wisdom': '孝经讲解', 'The Sword of Wisdom': '解义慧剑讲解', 'In Praise of Dependent Origination': '缘起赞讲解',
     'Invoking Guru Rinpoche': '七句祈祷文释讲解', 'The Thirty-Seven Practices of a Bodhisattva': '佛子行讲解', 'The Questions of the Naga King Sagara': '十善业道经讲解',
     'Praises to the Twenty-One Taras': '二十一度母赞讲解', 'Homage and Offerings to the Sixteen Elders': '十六罗汉礼供文讲解', 'Wang Du: The Great Cloud of Blessings': '怀业祈祷文讲解',
