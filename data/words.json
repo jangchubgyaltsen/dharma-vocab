@@ -501,12 +501,13 @@
 "id": "cv1-0027",
 "rank": 27,
 "zh": "请转法轮",
-"en": "requesting to turn the wheel of Dharma",
+"en": "requesting to turn the Dharma wheel",
 "alt": [
+"requesting to turn the wheel of Dharma",
 "request to turn the wheel of Dharma"
 ],
-"say": "rih·KWES·ting tuh TURN thuh WEEL uv DAR·muh",
-"ipa": "/rɪˈkwɛstɪŋ tə tɝn ðə wil əv ˈdɑrmə/",
+"say": "rih·KWES·ting tuh TURN thuh DAR·muh weel",
+"ipa": "/rɪˈkwɛstɪŋ tə tɝn ðə ˈdɑrmə wil/",
 "tts": true,
 "note": "祈请佛与上师为众生说法。",
 "ex": "",
@@ -519,13 +520,14 @@
 "id": "cv1-0028",
 "rank": 28,
 "zh": "请佛住世",
-"en": "requesting the buddhas not to pass into nirvana",
+"en": "requesting the buddhas to remain in the world",
 "alt": [
+"requesting the buddhas not to pass into nirvana",
 "requesting the buddhas not to pass into nirvāṇa",
 "request to remain"
 ],
-"say": "rih·KWES·ting thuh BOO·duhz NOT tuh PASS IN·too neer·VAH·nuh",
-"ipa": "/rɪˈkwɛstɪŋ ðə ˈbudəz nɑt tə pæs ˈɪntu nɪrˈvɑnə/",
+"say": "rih·KWES·ting thuh BOO·duhz tuh rih·MAYN in thuh WURLD",
+"ipa": "/rɪˈkwɛstɪŋ ðə ˈbudəz tə rɪˈmeɪn ɪn ðə wɝld/",
 "tts": false,
 "note": "祈请上师与诸佛长久住世。",
 "ex": "",
@@ -728,7 +730,8 @@
 "zh": "止观双运",
 "en": "union of calm abiding and special insight",
 "alt": [
-"union of śamatha and vipaśyanā"
+"union of śamatha and vipaśyanā",
+"union of shamatha and vipashyana"
 ],
 "say": "YOON·yun uv KAHM uh·BY·ding and SPESH·ul IN·syt",
 "ipa": "/ˈjunjən əv kɑm əˈbaɪdɪŋ ənd ˈspɛʃəl ˈɪnsaɪt/",
@@ -803,7 +806,8 @@
 "zh": "一心",
 "en": "one-pointedness",
 "alt": [
-"single-pointed mind"
+"single-pointed mind",
+"single-pointed"
 ],
 "say": "wun·POYN·tid·nis",
 "ipa": "/wʌnˈpɔɪntɪdnəs/",
@@ -858,13 +862,13 @@
 "id": "cv1-0046",
 "rank": 46,
 "zh": "掉举",
-"en": "agitation",
+"en": "excitement",
 "alt": [
-"excitement",
+"agitation",
 "mental restlessness"
 ],
-"say": "aj·ih·TAY·shun",
-"ipa": "/ˌædʒɪˈteɪʃən/",
+"say": "ik·SITE·ment",
+"ipa": "/ɪkˈsaɪtmənt/",
 "tts": true,
 "note": "心向外追逐可爱之境，躁动不安。",
 "ex": "",
@@ -1162,12 +1166,13 @@
 "id": "cv1-0062",
 "rank": 62,
 "zh": "自他交换",
-"en": "exchanging self and others",
+"en": "exchanging oneself and others",
 "alt": [
+"exchanging self and others",
 "exchange of self and others"
 ],
-"say": "iks·CHAYN·jing SELF and UH·therz",
-"ipa": "/ɪksˈtʃeɪndʒɪŋ sɛlf ənd ˈʌðɚz/",
+"say": "iks·CHAYN·jing wun·SELF and UH·therz",
+"ipa": "/ɪksˈtʃeɪndʒɪŋ wʌnˈsɛlf ənd ˈʌðɚz/",
 "tts": true,
 "note": "把他人看得比自己更重要的修心法。",
 "ex": "",
@@ -1557,13 +1562,13 @@
 "id": "cv1-0083",
 "rank": 83,
 "zh": "十不善业",
-"en": "ten non-virtuous actions",
+"en": "ten non-virtues",
 "alt": [
-"ten non-virtues",
+"ten non-virtuous actions",
 "ten negative actions"
 ],
-"say": "TEN non·VUR·choo·us AK·shunz",
-"ipa": "/tɛn nɑnˈvɝtʃuəs ˈækʃənz/",
+"say": "TEN non·VUR·chooz",
+"ipa": "/tɛn nɑnˈvɝtʃuz/",
 "tts": true,
 "note": "杀、盗、邪淫、妄语、两舌等十种恶行。",
 "ex": "",
@@ -1836,15 +1841,15 @@
 "id": "cv1-0098",
 "rank": 98,
 "zh": "厌离",
-"en": "weariness with samsara",
+"en": "revulsion",
 "alt": [
+"weariness with samsara",
 "weariness with saṃsāra",
-"disenchantment",
-"revulsion"
+"disenchantment"
 ],
-"say": "WEER·ee·nis with sum·SAH·ruh",
-"ipa": "/ˈwɪrinəs wɪð səmˈsɑrə/",
-"tts": false,
+"say": "rih·VUL·shun",
+"ipa": "/rɪˈvʌlʃən/",
+"tts": true,
 "note": "对轮回生起厌倦，不再贪恋。",
 "ex": "",
 "exzh": "",
@@ -3652,12 +3657,13 @@
 "id": "cv1-0194",
 "rank": 194,
 "zh": "方便与智慧",
-"en": "method and wisdom",
+"en": "skillful means and wisdom",
 "alt": [
+"method and wisdom",
 "means and wisdom"
 ],
-"say": "METH·ud and WIZ·dum",
-"ipa": "/ˈmɛθəd ənd ˈwɪzdəm/",
+"say": "SKIL·ful MEENZ and WIZ·dum",
+"ipa": "/ˈskɪlfəl minz ənd ˈwɪzdəm/",
 "tts": true,
 "note": "悲心善巧与空性智慧，缺一不可。",
 "ex": "",
@@ -3786,13 +3792,13 @@
 "id": "cv1-0201",
 "rank": 201,
 "zh": "惭愧",
-"en": "conscience and shame",
+"en": "sense of shame",
 "alt": [
-"sense of shame",
+"conscience and shame",
 "decency"
 ],
-"say": "KON·shuns and SHAYM",
-"ipa": "/ˈkɑnʃəns ənd ʃeɪm/",
+"say": "SENS uv SHAYM",
+"ipa": "/sɛns əv ʃeɪm/",
 "tts": true,
 "note": "对自身过失感到羞愧，不敢作恶。",
 "ex": "",
@@ -4532,7 +4538,8 @@
 "en": "Blessed One",
 "alt": [
 "Bhagavān",
-"Lord"
+"Lord",
+"World-Honored One"
 ],
 "say": "BLES·id WUN",
 "ipa": "/ˈblɛsɪd wʌn/",
@@ -4663,13 +4670,13 @@
 "id": "cv1-0247",
 "rank": 247,
 "zh": "口传",
-"en": "reading transmission",
+"en": "oral transmission",
 "alt": [
-"oral transmission",
+"reading transmission",
 "lung"
 ],
-"say": "REE·ding tranz·MISH·un",
-"ipa": "/ˈridɪŋ trænzˈmɪʃən/",
+"say": "OR·ul tranz·MISH·un",
+"ipa": "/ˈɔrəl trænzˈmɪʃən/",
 "tts": true,
 "note": "上师念诵法本使传承相续。",
 "ex": "One is qualified to practice Vajrayana only after receiving empowerment and oral transmissions.",
@@ -5593,13 +5600,16 @@
 "id": "cv1-0296",
 "rank": 296,
 "zh": "门措上师",
-"en": "Muntso Rinpoche",
+"en": "Lama Mumtso",
 "alt": [
+"Muntso Rinpoche",
 "Ḍākinī Muntso",
-"Khandro Muntso"
+"Khandro Muntso",
+"Khandro Mumtso",
+"Dakini Mumtso"
 ],
-"say": "MOON·tsoh RIN·poh·chay",
-"ipa": "/ˈmuntsoʊ ˈrɪnpoʊˌtʃeɪ/",
+"say": "LAH·muh MOOM·tsoh",
+"ipa": "/ˈlɑmə ˈmumtsoʊ/",
 "tts": false,
 "note": "门-措 /ˈmʊntsoʊ/",
 "ex": "",
@@ -5612,17 +5622,18 @@
 "id": "cv1-0297",
 "rank": 297,
 "zh": "无垢光尊者",
-"en": "Vimalamitra",
+"en": "Longchenpa",
 "alt": [
-"Vimalamitra"
+"Omniscient Longchenpa",
+"Drimé Özer"
 ],
-"say": "vih·muh·luh·MEE·truh",
-"ipa": "/ˌvɪmələˈmitrə/",
+"say": "long·CHEN·pah",
+"ipa": "/lɔŋˈtʃɛnpə/",
 "tts": false,
 "note": "将大圆满心滴传入西藏的大班智达。",
-"ex": "After Vimalamitra and other masters went to Tibet, Dzogchen teachings were given to more people.",
-"exzh": "无垢光尊者等大师到藏地后，大圆满才传给更多的人。",
-"src": "慈诚罗珠堪布《Gateway to the Vajrayana Path》，中文为参考译文",
+"ex": "",
+"exzh": "",
+"src": "",
 "bo": "",
 "skt": "vimalamitra"
 },
@@ -6098,13 +6109,14 @@
 "id": "cv1-0323",
 "rank": 323,
 "zh": "经堂",
-"en": "assembly hall",
+"en": "Dharma hall",
 "alt": [
+"assembly hall",
 "shrine hall",
 "prayer hall"
 ],
-"say": "uh·SEM·blee HAWL",
-"ipa": "/əˈsɛmbli hɔl/",
+"say": "DAR·muh HAWL",
+"ipa": "/ˈdɑrmə hɔl/",
 "tts": true,
 "note": "大众集体诵经、听法的殿堂。",
 "ex": "",
@@ -7557,7 +7569,8 @@
 "zh": "修心七要",
 "en": "seven points of mind training",
 "alt": [
-"Seven-Point Mind Training"
+"Seven-Point Mind Training",
+"seven points of training the mind"
 ],
 "say": "SEV·un POYNTS uv MYND TRAY·ning",
 "ipa": "/ˈsɛvən pɔɪnts əv maɪnd ˈtreɪnɪŋ/",

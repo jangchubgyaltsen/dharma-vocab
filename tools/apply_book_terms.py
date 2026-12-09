@@ -56,6 +56,9 @@ def apply_alts(words):
         if line.strip() and not line.startswith('#'):
             z, a = line.rstrip('\n').split('\t'); m[z] = a.split('|')
     for w in words:
+        bad = [x.lower() for x in m.get('-' + w['zh'], [])]
+        if bad:
+            w['alt'] = [x for x in w.get('alt', []) if x.lower() not in bad]
         for a in m.get(w['zh'], []):
             have = [w['en'].lower()] + [x.lower() for x in w.get('alt', [])]
             if a.lower() not in have:
