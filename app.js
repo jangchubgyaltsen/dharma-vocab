@@ -792,11 +792,22 @@
     pool.sort(function (a, b) { return b.k - a.k; });
     return pool.slice(0, n).map(function (p) { return p.x; });
   }
+  function firstStudyTime() {
+    var t = 0;
+    Object.keys(U.cards).forEach(function (id) {
+      var c = U.cards[id].c, r = c && (c.last_review || c.due);
+      var v = r ? new Date(r).getTime() : 0;
+      if (v && (!t || v < t)) t = v;
+    });
+    return t;
+  }
   function quizDue() {
     var last = (U.quizzes || [])[U.quizzes ? U.quizzes.length - 1 : 0];
     var every = U.settings.quizEvery;
     if (!every) return false;
-    return !last || Date.now() - last.t >= every * 86400e3;
+    // 没做过小测（跳过了入门测试）：从第一次学习那天开始算
+    var from = last ? last.t : firstStudyTime();
+    return from ? Date.now() - from >= every * 86400e3 : false;
   }
   function buildQuiz() {
     var learned = Object.keys(U.cards).filter(function (id) { return BY_ID[id] && BY_ID[id].kind !== 'phrase' && !U.cards[id].known; });
