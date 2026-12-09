@@ -35,6 +35,10 @@
     d.days = d.days || {};
     d.quizzes = d.quizzes || [];
     d.pending = d.pending || [];  // 看过介绍、还没考的新词（中途退出时留着，下次先考）
+    d.assumed = d.assumed || {};  // 按测试成绩判断已会的词：不进新词，小测里抽查（1 推断，2 测试里答对过）
+    d.relearn = d.relearn || [];  // 抽查答错、从「已会」退回的词：新词里优先学
+    d.lv = d.lv || {};            // 水平估计：items 作答记录 [难度, 对1/错0]；no 测试里答错过的词
+    d.lv.items = d.lv.items || []; d.lv.no = d.lv.no || {};
     d.settings = Object.assign({}, DEFAULTS, d.settings || {});
     d.lastBackup = d.lastBackup || null;
     return d;
@@ -95,7 +99,7 @@
   function getCard(id) { var e = U.cards[id]; return e ? revive(e.c) : null; }
   function statusOf(id) {
     var e = U.cards[id];
-    if (!e) return 'new';
+    if (!e) return U.assumed[id] ? 'mature' : 'new';
     if (e.known) return 'mature';
     var c = e.c;
     if (c.state === 2 && c.scheduled_days >= MATURE_DAYS) return 'mature';
@@ -104,7 +108,7 @@
   var STATUS_ZH = { 'new': '新', learning: '学习中', mature: '已熟' };
 
   /* ---------- 词表 ---------- */
-  var WORDS = [], PHRASES = [], BY_ID = {}, DATA_INFO = {};
+  var WORDS = [], PHRASES = [], BY_ID = {}, DATA_INFO = {}, B_MID = 1;
   function loadWords() {
     return fetch('data/words.json', { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -118,6 +122,13 @@
       PHRASES = all.filter(function (w) { return w.kind === 'phrase'; });
       BY_ID = {};
       all.forEach(function (w) { BY_ID[w.id] = w; });
+      return fetch('data/difficulty.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+    }).then(function (d) {
+      var B = (d && d.b) || {};
+      // 没算过难度的新词：按词表位置估一个
+      WORDS.forEach(function (w, i) { w.b = typeof B[w.id] === 'number' ? B[w.id] : 0.3 + 2 * i / Math.max(1, WORDS.length); });
+      var bs = WORDS.map(function (w) { return w.b; }).sort(function (a, b) { return a - b; });
+      B_MID = bs.length ? bs[bs.length >> 1] : 1;
     });
   }
 
@@ -136,14 +147,16 @@
     });
     var reviewsLeft = Math.max(0, U.settings.reviewLimit - t.r);
     var backlog = dueReview > reviewsLeft;
-    var unseen = WORDS.length - seen;
+    var nAssumed = 0;
+    Object.keys(U.assumed).forEach(function (id) { if (BY_ID[id] && !U.cards[id]) nAssumed++; });
+    var unseen = WORDS.length - seen - nAssumed;
     var pSeen = PHRASES.filter(function (w) { return U.cards[w.id]; }).length;
     var pend = (U.pending || []).filter(function (id) { return BY_ID[id] && !U.cards[id]; }).length;
     var newLeft = backlog ? pend : Math.max(0, Math.min(U.settings.newPerDay - t.n, unseen)) +
       Math.max(0, Math.min(U.settings.phrasePerDay - (t.p || 0), PHRASES.length - pSeen));
     return {
       newLeft: newLeft, learning: learning, due: Math.min(dueReview, reviewsLeft) + dueLearn,
-      dueAll: dueReview + dueLearn, backlog: backlog, seen: seen, total: WORDS.length, now: now
+      dueAll: dueReview + dueLearn, backlog: backlog, seen: seen, known: nAssumed, total: WORDS.length, now: now
     };
   }
   function buildQueue() {
@@ -167,8 +180,12 @@
     var pw = pend.filter(function (id) { return BY_ID[id].kind !== 'phrase'; }).length, pp = pend.length - pw;
     if (!backlog) {
       var want = Math.max(0, U.settings.newPerDay - t.n - pw);
-      for (var i = 0; i < WORDS.length && newIds.length < want; i++) {
-        if (!U.cards[WORDS[i].id] && pend.indexOf(WORDS[i].id) < 0) newIds.push(WORDS[i].id);
+      // 抽查答错退回的词先学，再按词表顺序；测出已会的跳过
+      U.relearn = U.relearn.filter(function (id) { return BY_ID[id] && !U.cards[id] && !U.assumed[id]; });
+      var order = U.relearn.map(function (id) { return BY_ID[id]; }).concat(WORDS);
+      for (var i = 0; i < order.length && newIds.length < want; i++) {
+        var nid = order[i].id;
+        if (!U.cards[nid] && !U.assumed[nid] && pend.indexOf(nid) < 0 && newIds.indexOf(nid) < 0) newIds.push(nid);
       }
       var wantP = Math.max(0, U.settings.phrasePerDay - (t.p || 0) - pp), np = 0;
       for (var k = 0; k < PHRASES.length && np < wantP; k++) {
@@ -304,9 +321,9 @@
     h += '<div class="stats"><div><b>' + c.newLeft + '</b><span>新词</span></div><div><b>' + c.learning + '</b><span>学习中</span></div><div><b class="accent">' + c.due + '</b><span>待复习</span></div></div>';
     var firstRun = c.total && !(U.quizzes && U.quizzes.length) && c.seen === 0 && !U.pending.length;
     var quizNow = !firstRun && c.total && c.seen > 0 && quizDue();
-    if (firstRun || quizNow) h += '<button class="btn-main" data-act="quizStart">开始</button>';
+    if (firstRun || quizNow) h += '<button class="btn-main" data-act="' + (firstRun ? 'placeStart' : 'quizStart') + '">开始</button>';
     else h += '<button class="btn-main" data-act="start"' + (canStart ? '' : ' disabled') + '>' + (canStart ? (resumable ? '继续' : '开始') : '已毕') + '</button>';
-    h += '<div class="total">已学 ' + c.seen + ' 词 · 共 ' + c.total.toLocaleString('en-US') + ' 词</div>';
+    h += '<div class="total">已学 ' + c.seen + ' 词' + (c.known ? ' · 已会 ' + c.known : '') + ' · 共 ' + c.total.toLocaleString('en-US') + ' 词</div>';
     if (c.backlog) h += '<div class="note">复习积压，今天先不加新词</div>';
     else if (!canStart && c.total) h += '<div class="note">今天的功课做完了</div>';
     if (c.total) {
@@ -498,6 +515,7 @@
     h += '<button class="set" data-act="rename"><span>名字</span><span class="val zhv">' + esc(G.name || '') + '</span></button>';
     h += '<div class="sec">学习</div>';
     h += '<button class="set" data-act="quizStart"><span>做一次小测</span><span class="val zhv muted">' + (U.quizzes.length ? '上次 ' + U.quizzes[U.quizzes.length - 1].ok + '/' + U.quizzes[U.quizzes.length - 1].n : '') + '</span></button>';
+    h += '<button class="set" data-act="placeStart"><span>测水平</span><span class="val zhv muted">' + (nAssumed() ? '已会 ' + nAssumed() : '') + '</span></button>';
     h += goalsHtml();
     h += stepper('slowRate', s.slowRate, '慢读语速', s.slowRate.toFixed(1) + '×');
     h += '<div class="sec">备份</div>';
@@ -741,7 +759,7 @@
 
   function resetProgress() {
     if (!window.confirm('清除全部学习进度，从头开始？\n清除后不能恢复，除非你之前导出过备份。')) return;
-    U.cards = {}; U.days = {};
+    U.cards = {}; U.days = {}; U.assumed = {}; U.relearn = []; U.lv = { items: [], no: {} }; U.quizzes = []; U.pending = [];
     saveUser();
     toast('进度已清除');
     S.screen = 'home'; render();
@@ -808,6 +826,50 @@
     var from = last ? last.t : firstStudyTime();
     return from ? Date.now() - from >= every * 86400e3 : false;
   }
+  /* ---------- 水平估计（Rasch 模型 / 一参数 IRT） ----------
+   * 每个词有难度 b（data/difficulty.json：英文越少见、词越多越难）。学习者水平 θ，答对几率 = 1/(1+e^-(θ-b))。
+   * 入门测试按当前估计出题（自适应），测完把「答对几率很高」的没学过的词标为已会、跳过不学；
+   * 这些词之后在小测里抽查，答错就退回待学，水平估计也随之调整。 */
+  function sig(x) { return 1 / (1 + Math.exp(-x)); }
+  function estLevel() {
+    var items = U.lv.items.slice(-60), lp = [], gs = [], i, k, mx = -1e9;
+    for (i = 0; i <= 160; i++) {
+      var g = -4 + i * 0.0625, v = -(g - B_MID) * (g - B_MID) / (2 * 1.5 * 1.5);
+      for (k = 0; k < items.length; k++) { var p = sig(g - items[k][0]); v += Math.log(items[k][1] ? p : 1 - p); }
+      gs.push(g); lp.push(v); if (v > mx) mx = v;
+    }
+    var sw = 0, sm = 0, ss = 0;
+    for (i = 0; i < gs.length; i++) { var w = Math.exp(lp[i] - mx); sw += w; sm += w * gs[i]; }
+    var th = sm / sw;
+    for (i = 0; i < gs.length; i++) ss += Math.exp(lp[i] - mx) * (gs[i] - th) * (gs[i] - th);
+    return { th: th, sd: Math.sqrt(ss / sw) };
+  }
+  function nAssumed() { return Object.keys(U.assumed).filter(function (id) { return BY_ID[id] && !U.cards[id]; }).length; }
+  function applyLevel() {
+    if (!U.lv.items.length) return;
+    var L = estLevel();
+    WORDS.forEach(function (w) {
+      if (U.cards[w.id]) return;
+      var p = sig(L.th - L.sd - w.b);  // 保守：用水平估计的下限
+      if (!U.assumed[w.id] && p >= 0.8 && !U.lv.no[w.id] && U.relearn.indexOf(w.id) < 0) U.assumed[w.id] = 1;
+      else if (U.assumed[w.id] === 1 && p < 0.6) delete U.assumed[w.id];
+    });
+    U.lv.th = L.th; U.lv.sd = L.sd;
+  }
+  function untested(extra) {
+    return WORDS.filter(function (w) { return !U.cards[w.id] && !U.assumed[w.id] && !U.lv.no[w.id] && !(extra && extra[w.id]); });
+  }
+  function nearLevel(list, n) {
+    var t = (U.lv.items.length ? estLevel().th : B_MID - 0.5) - 0.3;
+    var c = list.slice().sort(function (a, b) { return Math.abs(a.b - t) - Math.abs(b.b - t); });
+    return shuffle(c.slice(0, Math.max(n * 3, 8))).slice(0, n).map(function (w) { return w.id; });
+  }
+  var PLACE_MIN = 12, PLACE_MAX = 20;
+  function nextPlaceItem() {
+    var used = {}; QZ.items.forEach(function (it) { used[it.id] = 1; });
+    var id = nearLevel(untested(used), 1)[0];
+    return id ? { id: id, type: 'type', unseen: true } : null;
+  }
   function buildQuiz() {
     var learned = Object.keys(U.cards).filter(function (id) { return BY_ID[id] && BY_ID[id].kind !== 'phrase' && !U.cards[id].known; });
     var nL = Math.min(learned.length, QUIZ_N - 6);
@@ -815,19 +877,17 @@
       var c = U.cards[id].c;
       return 1 + (c.lapses || 0) * 2 + (c.stability < 7 ? 2 : 0) + (c.difficulty || 5) / 5;
     });
-    var unseen = WORDS.filter(function (w) { return !U.cards[w.id]; });
-    var nU = Math.min(unseen.length, QUIZ_N - pickL.length), bands = 4, pickU = [];
-    for (var b = 0; b < bands && pickU.length < nU; b++) {
-      var part = unseen.slice(Math.floor(unseen.length * b / bands), Math.floor(unseen.length * (b + 1) / bands));
-      var want = Math.round(nU * (b + 1) / bands) - pickU.length;
-      pickU = pickU.concat(shuffle(part.slice()).slice(0, want).map(function (w) { return w.id; }));
-    }
+    // 抽查「已会」的词（推断出来的优先），其余用没学过的词接着测水平
+    var known = Object.keys(U.assumed).filter(function (id) { return BY_ID[id] && !U.cards[id]; });
+    var pickC = weightedPick(known, Math.min(known.length, 3), function (id) { return U.assumed[id] === 1 ? 3 : 1; });
+    var pickU = nearLevel(untested(), QUIZ_N - pickL.length - pickC.length);
     var items = pickL.map(function (id, k) {
       var w = BY_ID[id], t = ['type', 'listen', 'cloze'][k % 3];
       if (t === 'cloze' && !blankEx(w)) t = 'type';
       if (t === 'listen' && w.tts === false && !w.audio) t = 'type';
       return { id: id, type: t, unseen: false };
-    }).concat(pickU.map(function (id) { return { id: id, type: 'type', unseen: true }; }));
+    }).concat(pickC.map(function (id) { return { id: id, type: 'type', check: true }; }))
+      .concat(pickU.map(function (id) { return { id: id, type: 'type', unseen: true }; }));
     items = shuffle(items);
     items.forEach(function (it) {
       if (it.type !== 'listen') return;
@@ -836,10 +896,12 @@
     });
     return items;
   }
-  function startQuiz() {
-    var items = buildQuiz();
-    if (!items.length) { toast('词表还没加载好'); return; }
-    QZ = { items: items, i: 0, res: [] };
+  function startQuiz(place) {
+    if (!WORDS.length) { toast('词表还没加载好'); return; }
+    QZ = { items: [], i: 0, res: [], place: !!place, k0: nAssumed() };
+    var first = place ? nextPlaceItem() : null;
+    QZ.items = place ? (first ? [first] : []) : buildQuiz();
+    if (!QZ.items.length) { toast('没有可以测的词了'); QZ = null; return; }
     S.screen = 'quiz'; render(); autoPlayQuiz();
   }
   function autoPlayQuiz() {
@@ -848,9 +910,9 @@
     var inp = document.getElementById('qzIn'); if (inp) setTimeout(function () { inp.focus(); }, 80);
   }
   function quizHtml() {
-    var it = QZ.items[QZ.i], w = BY_ID[it.id], n = QZ.items.length, r = QZ.shown;
+    var it = QZ.items[QZ.i], w = BY_ID[it.id], n = QZ.place ? PLACE_MAX : QZ.items.length, r = QZ.shown;
     var h = '<div class="stack fill"><div class="progress"><i style="width:' + ((QZ.i + (r ? 1 : 0)) / n * 100).toFixed(1) + '%"></i></div>';
-    h += '<div class="studybar"><button data-act="quizEnd">结束</button><span>小测 · ' + (QZ.i + 1) + ' / ' + n + '</span><span style="width:44px"></span></div>';
+    h += '<div class="studybar"><button data-act="quizEnd">结束</button><span>' + (QZ.place ? '测水平 · ' + (QZ.i + 1) : '小测 · ' + (QZ.i + 1) + ' / ' + n) + '</span><span style="width:44px"></span></div>';
     h += '<div class="page quiz"><div class="qbox">';
     if (it.type === 'listen') {
       h += '<div class="qlab">听英文，选中文意思</div><button class="qplay" data-act="quizPlay" aria-label="再听一次">' + SPK + '</button>';
@@ -874,16 +936,22 @@
       h += '<div class="qans">' + esc(w.zh) + ' · <span class="en">' + esc(w.en) + '</span> <button class="ico" data-act="quizPlay" aria-label="朗读">' + SPK + '</button></div>';
       if (w.say) h += '<div class="qsay">' + sayHtml(w.say) + '</div>';
       if (r.ok && !r.exact && !r.near) h += '<div class="qsay">你写的「' + esc(r.given) + '」也算对，书里常用 ' + esc(w.en) + '</div>';
-      if (it.unseen && r.ok) h += '<div class="qsay">这个词已经会了，不用再学</div>';
-      h += '</div><button class="btn-main qnext" data-act="quizNext">' + (QZ.i + 1 < n ? '下一题' : '看结果') + '</button>';
+      if (it.check && !r.ok) h += '<div class="qsay">放回待学</div>';
+      h += '</div><button class="btn-main qnext" data-act="quizNext">' + (QZ.place || QZ.i + 1 < n ? '下一题' : '看结果') + '</button>';
     }
     return h + '</div></div></div>';
   }
   function quizAnswer(res) {
     var it = QZ.items[QZ.i], now = new Date();
-    QZ.shown = res; QZ.res.push({ id: it.id, ok: res.ok, unseen: it.unseen });
-    if (it.unseen && res.ok) {
-      U.cards[it.id] = { c: scheduler.next(F.createEmptyCard(now), now, Rating.Easy).card, known: true };
+    QZ.shown = res; QZ.res.push({ id: it.id, ok: res.ok, unseen: it.unseen, check: it.check });
+    if (it.unseen || it.check) {
+      // 没学过的词、已会的抽查：记下来估水平；答对标已会，答错以后不再推断它已会
+      U.lv.items.push([Math.round(BY_ID[it.id].b * 100) / 100, res.ok ? 1 : 0]);
+      if (res.ok) U.assumed[it.id] = 2;
+      else {
+        U.lv.no[it.id] = 1;
+        if (U.assumed[it.id]) { delete U.assumed[it.id]; if (U.relearn.indexOf(it.id) < 0) U.relearn.push(it.id); }
+      }
     } else if (!it.unseen && !res.ok && U.cards[it.id]) {
       U.cards[it.id] = { c: scheduler.next(getCard(it.id), now, Rating.Again).card };
     }
@@ -892,22 +960,39 @@
   }
   function quizNext() {
     QZ.shown = null; QZ.i++;
+    if (QZ.place && QZ.i >= QZ.items.length) {
+      // 自适应：至少 12 题；水平估计够稳（标准差 < 0.5）或满 20 题就停
+      var L = estLevel(), nx = QZ.i < PLACE_MAX && (QZ.i < PLACE_MIN || L.sd >= 0.5) ? nextPlaceItem() : null;
+      if (nx) QZ.items.push(nx);
+    }
     if (QZ.i >= QZ.items.length) { finishQuiz(); return; }
     render(); autoPlayQuiz();
   }
   function finishQuiz() {
     var r = QZ.res, ok = r.filter(function (x) { return x.ok; }).length;
-    var L = r.filter(function (x) { return !x.unseen; }), Un = r.filter(function (x) { return x.unseen; });
-    U.quizzes = (U.quizzes || []).concat([{ t: Date.now(), ok: ok, n: r.length,
+    var L = r.filter(function (x) { return !x.unseen && !x.check; }), Un = r.filter(function (x) { return x.unseen; });
+    applyLevel();
+    var back = r.filter(function (x) { return x.check && !x.ok; }).length;
+    U.quizzes = (U.quizzes || []).concat([{ t: Date.now(), ok: ok, n: r.length, place: QZ.place ? 1 : 0, k: nAssumed() - QZ.k0 + back, back: back,
       lOk: L.filter(function (x) { return x.ok; }).length, lN: L.length, uOk: Un.filter(function (x) { return x.ok; }).length, uN: Un.length }]);
     saveUser(); S.screen = 'quizDone'; render();
     if (U.quizzes.length === 1) askGoals();  // 第一次测完：选学习目标
+  }
+  // 整个词表一格一个词（按词表顺序）：深色已会、强调色在学、空心没学
+  function wmapHtml() {
+    return '<div class="wmap" aria-hidden="true">' + WORDS.map(function (w) {
+      return '<i' + (U.cards[w.id] ? ' class="l"' : U.assumed[w.id] ? ' class="k"' : '') + '></i>';
+    }).join('') + '</div><div class="wkey"><span><i class="k"></i>已会</span><span><i class="l"></i>在学</span><span><i></i>待学</span></div>';
   }
   function quizDoneHtml() {
     var q = U.quizzes[U.quizzes.length - 1], r = QZ ? QZ.res : [];
     var h = '<div class="page done"><h1>' + q.ok + ' / ' + q.n + '</h1>';
     if (q.lN) h += '<div class="sub">学过的词答对 ' + q.lOk + ' / ' + q.lN + '</div>';
-    if (q.uN) h += '<div class="sub">没学过的词答对 ' + q.uOk + ' / ' + q.uN + (q.uOk ? '，这些已标为「已会」' : '') + '</div>';
+    if (q.place || q.k || q.back) {
+      h += '<div class="skipbig">' + (q.k > 0 ? '<div><b>' + q.k + '</b><span>已会 · 跳过</span></div>' : '') +
+        (q.back ? '<div><b class="back">' + q.back + '</b><span>放回待学</span></div>' : '') + '</div>';
+      h += wmapHtml();
+    }
     var miss = r.filter(function (x) { return !x.ok; });
     if (miss.length) {
       h += '<div class="lab">答错的' + (miss.some(function (x) { return !x.unseen; }) ? '（学过的会尽快再复习）' : '') + '</div><div class="list">';
@@ -1003,7 +1088,8 @@
       case 'saveName': saveName(); break;
       case 'copy': var cw = curWord(); if (cw) copyText(cw.en); break;
       case 'reset': resetProgress(); break;
-      case 'quizStart': startQuiz(); break;
+      case 'quizStart': startQuiz(false); break;
+      case 'placeStart': startQuiz(true); break;
       case 'quizPlay': if (QZ) playWord(BY_ID[QZ.items[QZ.i].id], false); break;
       case 'quizPick': var qi = QZ.items[QZ.i]; quizAnswer({ ok: v === qi.id, pick: v }); break;
       case 'quizSkip': quizAnswer({ ok: false, skip: true, given: '' }); break;

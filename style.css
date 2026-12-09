@@ -158,6 +158,18 @@ a { color: inherit; }
 .done h1 { margin: 0; font-weight: 400; font-size: 24px; letter-spacing: 6px; }
 .done .sub { margin-top: 16px; font-size: 17px; color: var(--muted); }
 .done .lab { margin-top: 36px; align-self: stretch; text-align: left; font-size: 15px; color: var(--muted); }
+.done .skipbig { margin-top: 28px; display: flex; gap: 40px; justify-content: center; }
+.done .skipbig div { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.done .skipbig b { font-family: var(--en); font-weight: 400; font-size: 44px; color: var(--yes); }
+.done .skipbig b.back { color: var(--accent); }
+.done .skipbig span { font-size: 17px; color: var(--muted); }
+.wmap { margin-top: 22px; align-self: stretch; display: grid; grid-template-columns: repeat(auto-fill, minmax(7px, 1fr)); gap: 2px; }
+.wmap i, .wkey i { display: block; aspect-ratio: 1; border-radius: 1.5px; border: 1px solid var(--line); }
+.wmap i.k, .wkey i.k { background: var(--yes); border-color: var(--yes); }
+.wmap i.l, .wkey i.l { background: var(--accent); border-color: var(--accent); }
+.wkey { margin-top: 10px; display: flex; gap: 18px; justify-content: center; font-size: 15px; color: var(--muted); }
+.wkey span { display: flex; align-items: center; gap: 6px; }
+.wkey i { width: 10px; height: 10px; }
 .done .btn-main { width: 100%; max-width: 320px; height: 52px; font-size: 19px; letter-spacing: 4px; }
 
 /* 列表（结束页、词库） */
