@@ -297,14 +297,15 @@
 
   function homeHtml() {
     var c = counts();
-    var canStart = c.newLeft + c.due > 0;
+    var resumable = U.sess && U.sess.day === dayKey() && Date.now() - U.sess.t < RESUME_MS;
+    var canStart = c.newLeft + c.due > 0 || resumable;
     var h = '<div class="page home">';
     h += '<div class="bar"><span>' + cnDate(new Date()) + '</span><button data-act="tab" data-v="settings">' + esc(G.name || '') + '</button></div>';
     h += '<div class="today">— 今日 —</div>';
     h += '<div class="stats"><div><b>' + c.newLeft + '</b><span>新词</span></div><div><b>' + c.learning + '</b><span>学习中</span></div><div><b class="accent">' + c.due + '</b><span>待复习</span></div></div>';
     var firstRun = c.total && !(U.quizzes && U.quizzes.length) && c.seen === 0 && !U.pending.length;
     if (firstRun) h += '<button class="btn-main" data-act="quizStart">开始</button>';
-    else h += '<button class="btn-main" data-act="start"' + (canStart ? '' : ' disabled') + '>' + (canStart ? '开始' : '已毕') + '</button>';
+    else h += '<button class="btn-main" data-act="start"' + (canStart ? '' : ' disabled') + '>' + (canStart ? (resumable ? '继续' : '开始') : '已毕') + '</button>';
     h += '<div class="total">已学 ' + c.seen + ' 词 · 共 ' + c.total.toLocaleString('en-US') + ' 词</div>';
     if (c.backlog) h += '<div class="note">复习积压，今天先不加新词</div>';
     else if (!canStart && c.total) h += '<div class="note">今天的功课做完了</div>';
@@ -513,7 +514,22 @@
   }
 
   /* ---------- 学习流程 ---------- */
+  // 中途退出：3 小时内回来就从原处接着学；超过 3 小时（或过了一天）就重排，先考上次看过的新词
+  var RESUME_MS = 3 * 3600e3;
+  function saveSess() {
+    if (!S.item) { U.sess = null; return; }
+    U.sess = { t: Date.now(), day: dayKey(), queue: [S.item].concat(S.queue), total: S.total, done: S.done, missed: S.missed.slice() };
+  }
   function startSession() {
+    var ss = U.sess;
+    U.sess = null;
+    if (ss && ss.day === dayKey() && Date.now() - ss.t < RESUME_MS) {
+      var rq = ss.queue.filter(function (x) { return BY_ID[x.id] && !(x.m === 'i' && U.cards[x.id]); });
+      if (rq.length) {
+        S.queue = rq; S.total = ss.total; S.done = ss.done; S.hist = []; S.missed = ss.missed || []; S.words = {};
+        next(); return;
+      }
+    }
     var q = buildQueue();
     if (!q.length) { toast('今天没有要学的'); return; }
     S.queue = q; S.total = q.length; S.done = 0; S.hist = []; S.missed = []; S.words = {};
@@ -521,8 +537,9 @@
   }
   function next() {
     S.played = '';
-    if (!S.queue.length) { S.screen = 'done'; S.cur = null; S.item = null; render(); return; }
+    if (!S.queue.length) { S.screen = 'done'; S.cur = null; S.item = null; U.sess = null; saveUser(); render(); return; }
     S.item = S.queue.shift();
+    saveSess(); saveUser();
     S.cur = S.item.id;
     S.seen = false;
     S.screen = S.item.m === 'i' ? 'intro' : 'front';
