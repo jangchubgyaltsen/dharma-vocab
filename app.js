@@ -15,7 +15,7 @@
   var DAY_START_HOUR = 4;          // 早上 4 点换日，晚课后学的仍算当天
   var MATURE_DAYS = 21;            // 间隔满 21 天算「已熟」
   var PAGE = 60;
-  var DEFAULTS = { newPerDay: 10, phrasePerDay: 2, reviewLimit: 40, slowRate: 0.6 };
+  var DEFAULTS = { newPerDay: 10, phrasePerDay: 2, quizEvery: 7, reviewLimit: 40, slowRate: 0.6 };
 
   var $main = document.getElementById('main');
   var $app = document.getElementById('app');
@@ -303,7 +303,8 @@
     h += '<div class="today">— 今日 —</div>';
     h += '<div class="stats"><div><b>' + c.newLeft + '</b><span>新词</span></div><div><b>' + c.learning + '</b><span>学习中</span></div><div><b class="accent">' + c.due + '</b><span>待复习</span></div></div>';
     var firstRun = c.total && !(U.quizzes && U.quizzes.length) && c.seen === 0 && !U.pending.length;
-    if (firstRun) h += '<button class="btn-main" data-act="quizStart">开始</button>';
+    var quizNow = !firstRun && c.total && c.seen > 0 && quizDue();
+    if (firstRun || quizNow) h += '<button class="btn-main" data-act="quizStart">开始</button>';
     else h += '<button class="btn-main" data-act="start"' + (canStart ? '' : ' disabled') + '>' + (canStart ? (resumable ? '继续' : '开始') : '已毕') + '</button>';
     h += '<div class="total">已学 ' + c.seen + ' 词 · 共 ' + c.total.toLocaleString('en-US') + ' 词</div>';
     if (c.backlog) h += '<div class="note">复习积压，今天先不加新词</div>';
@@ -311,7 +312,7 @@
     if (c.total) {
       var first = !(U.quizzes && U.quizzes.length);
       if (firstRun) h += '<button class="quizlink" data-act="start">跳过测试</button>';
-      else if (quizDue()) h += '<button class="quizlink" data-act="quizStart">本周小测 · ' + QUIZ_N + ' 题</button>';
+      else if (quizNow) h += '<button class="quizlink" data-act="start">跳过测试</button>';
     }
     h += '<div class="spacer"></div>';
     if (!isStandalone() && !G.installDismissed) {
@@ -497,9 +498,7 @@
     h += '<button class="set" data-act="rename"><span>名字</span><span class="val zhv">' + esc(G.name || '') + '</span></button>';
     h += '<div class="sec">学习</div>';
     h += '<button class="set" data-act="quizStart"><span>做一次小测</span><span class="val zhv muted">' + (U.quizzes.length ? '上次 ' + U.quizzes[U.quizzes.length - 1].ok + '/' + U.quizzes[U.quizzes.length - 1].n : '') + '</span></button>';
-    h += stepper('newPerDay', s.newPerDay, '每日新词', s.newPerDay);
-    h += stepper('phrasePerDay', s.phrasePerDay, '每日禅修引导语', s.phrasePerDay ? s.phrasePerDay + ' 句' : '不学');
-    h += stepper('reviewLimit', s.reviewLimit, '每日复习上限', s.reviewLimit);
+    h += goalsHtml();
     h += stepper('slowRate', s.slowRate, '慢读语速', s.slowRate.toFixed(1) + '×');
     h += '<div class="sec">备份</div>';
     h += '<button class="set" data-act="export"><span>导出进度</span><span class="val zhv muted">' + (U.lastBackup ? cnDate(new Date(U.lastBackup)) : '') + '</span></button>';
@@ -795,7 +794,9 @@
   }
   function quizDue() {
     var last = (U.quizzes || [])[U.quizzes ? U.quizzes.length - 1 : 0];
-    return !last || Date.now() - last.t >= QUIZ_DAYS * 86400e3;
+    var every = U.settings.quizEvery;
+    if (!every) return false;
+    return !last || Date.now() - last.t >= every * 86400e3;
   }
   function buildQuiz() {
     var learned = Object.keys(U.cards).filter(function (id) { return BY_ID[id] && BY_ID[id].kind !== 'phrase' && !U.cards[id].known; });
@@ -890,6 +891,7 @@
     U.quizzes = (U.quizzes || []).concat([{ t: Date.now(), ok: ok, n: r.length,
       lOk: L.filter(function (x) { return x.ok; }).length, lN: L.length, uOk: Un.filter(function (x) { return x.ok; }).length, uN: Un.length }]);
     saveUser(); S.screen = 'quizDone'; render();
+    if (U.quizzes.length === 1) askGoals();  // 第一次测完：选学习目标
   }
   function quizDoneHtml() {
     var q = U.quizzes[U.quizzes.length - 1], r = QZ ? QZ.res : [];
@@ -997,6 +999,7 @@
       case 'quizSkip': quizAnswer({ ok: false, skip: true, given: '' }); break;
       case 'quizNext': quizNext(); break;
       case 'quizEnd': stopAudio(); if (QZ && QZ.res.length >= 5) finishQuiz(); else { S.screen = 'home'; render(); } break;
+      case 'goalsOk': var gm = document.getElementById('goals'); if (gm) gm.remove(); break;
       case 'step': stepSetting(b.getAttribute('data-k'), Number(b.getAttribute('data-d'))); break;
       case 'export': exportData(); break;
       case 'import': document.getElementById('importFile').click(); break;
@@ -1049,11 +1052,32 @@
     document.querySelectorAll('.filters button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-v') === S.filter)); });
   }
   var STEPS = { newPerDay: [5, 50, 5], phrasePerDay: [0, 10, 1], reviewLimit: [10, 200, 10], slowRate: [0.4, 0.9, 0.1] };
+  var QUIZ_EVERY = [7, 14, 30, 0];
+  function quizEveryLabel(v) { return v === 7 ? '每周' : v === 14 ? '每两周' : v === 30 ? '每月' : '不测'; }
+  function goalsHtml() {
+    var s = U.settings;
+    return stepper('newPerDay', s.newPerDay, '每日新词', s.newPerDay) +
+      stepper('phrasePerDay', s.phrasePerDay, '每日禅修引导语', s.phrasePerDay ? s.phrasePerDay + ' 句' : '不学') +
+      stepper('reviewLimit', s.reviewLimit, '每日复习上限', s.reviewLimit) +
+      stepper('quizEvery', s.quizEvery, '小测', quizEveryLabel(s.quizEvery));
+  }
+  function askGoals() {
+    var m = document.createElement('div');
+    m.className = 'modal'; m.id = 'goals';
+    m.innerHTML = '<div class="sheet goals"><div class="mt">学习目标</div><div id="goalsBody">' + goalsHtml() + '</div><button class="btn-main" data-act="goalsOk">好</button></div>';
+    document.body.appendChild(m);
+  }
   function stepSetting(k, d) {
+    if (k === 'quizEvery') {
+      var i = QUIZ_EVERY.indexOf(U.settings.quizEvery); if (i < 0) i = 0;
+      U.settings.quizEvery = QUIZ_EVERY[Math.min(QUIZ_EVERY.length - 1, Math.max(0, i + d))];
+      saveUser(); render(); var gb = document.getElementById('goalsBody'); if (gb) gb.innerHTML = goalsHtml(); return;
+    }
     var r = STEPS[k]; if (!r) return;
     var v = Math.round((U.settings[k] + d * r[2]) * 10) / 10;
     U.settings[k] = Math.min(r[1], Math.max(r[0], v));
     saveUser(); render();
+    var gb = document.getElementById('goalsBody'); if (gb) gb.innerHTML = goalsHtml();
   }
   document.addEventListener('input', function (e) {
     if (e.target.id === 'q') { S.q = e.target.value; S.shown = PAGE; refreshLib(); }

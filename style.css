@@ -307,3 +307,4 @@ a { color: inherit; }
 .ctxsrc, .ctxmsg { margin-top: 14px; font-size: 14px; color: var(--muted); line-height: 1.6; }
 .exbar { gap: 28px; }
 .exsrc { font-size: 13px; color: var(--muted); line-height: 1.5; text-align: center; }
+.sheet.goals #goalsBody { width: 100%; } .sheet.goals .set { padding: 6px 0; }
