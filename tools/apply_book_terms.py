@@ -42,9 +42,19 @@ def load_src_zh():
                 i, t = line.rstrip('\n').split('\t'); m[i] = t
     return m
 
-def cite(who, zh_title, en_title):
-    # 出处中英都写：中文篇名在前，英文书名在后
-    return who + ('《' + zh_title + '》' if zh_title else '') + '（英译《' + en_title + '》）'
+def load_detail():
+    p = os.path.join(HERE, 'src_detail.tsv'); m = {}
+    if os.path.exists(p):
+        for line in open(p, encoding='utf-8'):
+            if line.strip() and not line.startswith('#'):
+                i, zs, es = line.rstrip('\n').split('\t'); m[i] = (zs, es)
+    return m
+DETAIL = load_detail()
+
+def cite(who, zh_title, en_title, i=None):
+    # 出处中英都写：中文篇名（第几课）在前，英文书名 · 章节名（课号）在后
+    zs, es = DETAIL.get(i, ('', ''))
+    return who + ('《' + zh_title + '》' + zs if zh_title else '') + '（英译《' + en_title + '》' + (' · ' + es if es else '') + '）'
 
 def load_examples():
     # 先读索达吉堪布译本的例句，再用慈诚罗珠堪布书中的覆盖（上师的书优先）
@@ -67,7 +77,7 @@ def apply_examples(words):
             who, book, ex, zh, flag = e
             w['ex'], w['exzh'] = ex, zh
             zt_ = SOD_ZH.get(book) if who == '索达吉堪布' else zt.get(w['id'])
-            w['src'] = cite(who, zt_, book) + ('' if flag == 'o' else '，中文为参考译文')
+            w['src'] = cite(who, zt_, book, w['id']) + ('' if flag == 'o' else '，中文为参考译文')
             n += 1
     return n
 
@@ -111,7 +121,7 @@ def apply_guide(words):
         if not line.strip() or line.startswith('#'): continue
         i, book, en, zh, cat = line.rstrip('\n').split('\t')
         d = {'id': i, 'kind': 'phrase', 'zh': zh, 'en': en, 'alt': [], 'say': '', 'ipa': '', 'tts': True,
-             'note': '禅修引导 · ' + cat, 'ex': '', 'exzh': '', 'src': cite('慈诚罗珠堪布', load_src_zh().get(i), book), 'bo': '', 'skt': ''}
+             'note': '禅修引导 · ' + cat, 'ex': '', 'exzh': '', 'src': cite('慈诚罗珠堪布', load_src_zh().get(i), book, i), 'bo': '', 'skt': ''}
         if i in have:
             d['rank'] = have[i]['rank']; have[i].update(d)
         else:

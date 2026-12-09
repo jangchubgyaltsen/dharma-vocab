@@ -291,3 +291,17 @@ a { color: inherit; }
 .li.ph .z { font-size: 15px; line-height: 1.6; }
 .li.ph .en-col b { font-size: 15px; line-height: 1.45; }
 .li.ph .sdot { align-self: flex-start; margin-top: 4px; }
+
+/* 书中上下文查看器 */
+.exbar button[data-act="ctx"], .ctxbtn { color: var(--accent); font-size: 13px; height: 36px; padding: 0 6px; }
+.ctxview { position: fixed; inset: 0; z-index: 30; background: var(--bg, #fdfcf9); display: flex; flex-direction: column; padding-top: var(--safe-t); }
+.ctxhead { display: flex; align-items: center; justify-content: space-between; padding: 6px 20px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.ctxhead button { height: 44px; color: var(--accent); font-size: 15px; }
+.ctxbody { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px 22px calc(28px + var(--safe-b)); user-select: text; -webkit-user-select: text; }
+.ctxpara { padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+.ctxpara.cur { color: inherit; }
+.ctxpara p { margin: 0 0 8px; line-height: 1.75; }
+.ctxpara .cen { font-family: var(--en); font-size: 16px; }
+.ctxpara .czh { font-size: 15px; }
+.ctxpara mark { background: color-mix(in srgb, var(--accent) 14%, transparent); color: inherit; padding: 0 1px; }
+.ctxsrc, .ctxmsg { margin-top: 14px; font-size: 12px; color: var(--muted); line-height: 1.6; }

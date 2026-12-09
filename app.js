@@ -360,7 +360,7 @@
     return h;
   }
   function srcHtml(w) {
-    return w.kind === 'phrase' && w.src ? '<div class="psrc">出自' + esc(w.src) + '</div>' : '';
+    return w.kind === 'phrase' && w.src ? '<div class="psrc">出自' + esc(w.src) + '</div><button class="ctxbtn" data-act="ctx">看上下文</button>' : '';
   }
   function tipHtml(w) {
     var norm = function (x) { return String(x).toLowerCase().replace(/^(the|a|an)\s+/, '').trim(); };
@@ -375,7 +375,7 @@
     var h = '';
     if (w.ex || w.exzh) {
       h += '<div class="rule"></div><div class="ex">' + (w.ex ? '<div class="e">' + esc(w.ex) + '</div>' : '') + (w.exzh ? '<div class="z">' + esc(w.exzh) + '</div>' : '') + '</div>';
-      h += '<div class="exbar">' + (w.ex ? '<button data-act="playEx">听例句</button>' : '') + (w.src ? '<span>' + esc(w.src) + '</span>' : '') + '</div>';
+      h += '<div class="exbar">' + (w.ex ? '<button data-act="playEx">听例句</button>' : '') + (w.src ? '<span>' + esc(w.src) + '</span>' : '') + (w.src && w.src.indexOf('堪布') >= 0 ? '<button data-act="ctx">看上下文</button>' : '') + '</div>';
     }
     return h;
   }
@@ -946,6 +946,8 @@
       case 'end': stopAudio(); S.screen = S.done ? 'done' : 'home'; render(); break;
       case 'play': S.played = 'n'; markPlayed(); playWord(curWord(), false); break;
       case 'slow': S.played = 's'; markPlayed(); playWord(curWord(), true); break;
+      case 'ctx': openCtx(curWord()); break;
+      case 'ctxClose': closeCtx(); break;
       case 'playEx': var w = curWord(); if (w && w.ex) speak(w.ex, 0.85); break;
       case 'read': if (BY_ID[v]) playWord(BY_ID[v], false); break;
       case 'open': S.wordId = v; S.from = b.getAttribute('data-from') || 'library'; S.screen = 'word'; S.played = ''; render(); break;
@@ -970,6 +972,40 @@
       case 'reload': boot(); break;
     }
   });
+  /* ---------- 书中上下文：例句前后各一段，中英对照，点开才下载 ---------- */
+  var CTX = null;
+  function loadCtx() {
+    if (CTX) return Promise.resolve(CTX);
+    return fetch('data/context.json').then(function (r) { return r.json(); }).then(function (j) { CTX = j; return j; });
+  }
+  function markSent(t, sent) {
+    var h = esc(t);
+    if (!sent) return h;
+    var m = esc(sent.replace(/[。.！!？?]+$/, '')), i = h.toLowerCase().indexOf(m.toLowerCase());
+    if (i < 0) return h;
+    return h.slice(0, i) + '<mark>' + h.slice(i, i + m.length) + '</mark>' + h.slice(i + m.length);
+  }
+  function openCtx(w) {
+    if (!w) return;
+    var box = document.createElement('div');
+    box.className = 'ctxview'; box.id = 'ctxview';
+    box.innerHTML = '<div class="ctxhead"><span>书中上下文</span><button data-act="ctxClose">关闭</button></div><div class="ctxbody"><p class="ctxmsg">正在载入…</p></div>';
+    document.body.appendChild(box);
+    var body = box.querySelector('.ctxbody');
+    loadCtx().then(function (c) {
+      var x = c[w.id];
+      if (!x) { body.innerHTML = '<p class="ctxmsg">这一句暂时没找到上下文。</p>'; return; }
+      var en = w.kind === 'phrase' ? w.en : w.ex, zh = w.kind === 'phrase' ? w.zh : w.exzh, h = '';
+      x.en.forEach(function (e, i) {
+        var cur = i === x.k;
+        h += '<div class="ctxpara' + (cur ? ' cur' : '') + '"><p class="cen">' + (cur ? markSent(e, en) : esc(e)) + '</p><p class="czh">' + (cur ? markSent(x.zh[i], zh) : esc(x.zh[i] || '')) + '</p></div>';
+      });
+      h += '<p class="ctxsrc">' + esc(w.src || '') + '</p>';
+      body.innerHTML = h;
+      var c0 = body.querySelector('.cur'); if (c0) c0.scrollIntoView({ block: 'center' });
+    }).catch(function () { body.innerHTML = '<p class="ctxmsg">没有网络，暂时打不开。</p>'; });
+  }
+  function closeCtx() { var b = document.getElementById('ctxview'); if (b) b.remove(); }
   function curWord() { return BY_ID[S.screen === 'word' ? S.wordId : S.cur]; }
   function markPlayed() {
     var bs = document.querySelectorAll('.say .ico');
@@ -1072,6 +1108,7 @@
   // 电脑上：空格翻面，← → 评分
   document.addEventListener('keydown', function (e) {
     if (e.target.closest && e.target.closest('input,textarea')) return;
+    if (document.getElementById('ctxview')) { if (e.key === 'Escape') closeCtx(); return; }
     if (S.screen === 'front' || S.screen === 'back') {
       if (e.key === ' ') { e.preventDefault(); flip(); }
       else if (e.key === 'ArrowRight') fly(1);
