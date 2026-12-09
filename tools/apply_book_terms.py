@@ -26,6 +26,26 @@ def load_counts():
     p = os.path.join(HERE, 'book_spellings.json')
     return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
 
+SOD_ZH = {'Step by Step to the Summit': '前行广释', 'A Journey to the West': '西游回忆录', 'Original Vows of Ksitigarbha Bodhisattva Sutra': '地藏经讲解',
+    'Illuminating the Classic of Filial Piety with Buddhist Wisdom': '孝经讲解', 'The Sword of Wisdom': '解义慧剑讲解', 'In Praise of Dependent Origination': '缘起赞讲解',
+    'Invoking Guru Rinpoche': '七句祈祷文释讲解', 'The Thirty-Seven Practices of a Bodhisattva': '佛子行讲解', 'The Questions of the Naga King Sagara': '十善业道经讲解',
+    'Praises to the Twenty-One Taras': '二十一度母赞讲解', 'Homage and Offerings to the Sixteen Elders': '十六罗汉礼供文讲解', 'Wang Du: The Great Cloud of Blessings': '怀业祈祷文讲解',
+    'The Swift Bestowal of Blessings': '上师瑜伽速赐加持讲解', 'Eight Verses for Training the Mind': '修心八颂讲解', 'Points of Instructions on the Seven-Line Prayer': '七句祈祷文修法',
+    'Transforming Suffering and Happiness into Enlightenment': '苦乐道用讲解', 'Heartfelt Words': '空行母三篇讲解',
+    "Khenpo's Diamond: Living with Wisdom, Volume I": '365颗钻石·2018', "Khenpo's Diamond: Living with Wisdom, Volume II": '365颗钻石·2019'}
+
+def load_src_zh():
+    p = os.path.join(HERE, 'src_zh.tsv'); m = {}
+    if os.path.exists(p):
+        for line in open(p, encoding='utf-8'):
+            if line.strip() and not line.startswith('#'):
+                i, t = line.rstrip('\n').split('\t'); m[i] = t
+    return m
+
+def cite(who, zh_title, en_title):
+    # 出处中英都写：中文篇名在前，英文书名在后
+    return who + ('《' + zh_title + '》' if zh_title else '') + '（英译《' + en_title + '》）'
+
 def load_examples():
     # 先读索达吉堪布译本的例句，再用慈诚罗珠堪布书中的覆盖（上师的书优先）
     rows = {}
@@ -40,13 +60,14 @@ def load_examples():
 
 def apply_examples(words):
     """书中例句替换课诵本例句：一词最多一句，注明书名；中文不是书中原文的标「参考译文」。"""
-    exs, n = load_examples(), 0
+    exs, n, zt = load_examples(), 0, load_src_zh()
     for w in words:
         e = exs.get(w['id'])
         if e:
             who, book, ex, zh, flag = e
             w['ex'], w['exzh'] = ex, zh
-            w['src'] = who + '《' + book + '》' + ('' if flag == 'o' else '，中文为参考译文')
+            zt_ = SOD_ZH.get(book) if who == '索达吉堪布' else zt.get(w['id'])
+            w['src'] = cite(who, zt_, book) + ('' if flag == 'o' else '，中文为参考译文')
             n += 1
     return n
 
@@ -90,7 +111,7 @@ def apply_guide(words):
         if not line.strip() or line.startswith('#'): continue
         i, book, en, zh, cat = line.rstrip('\n').split('\t')
         d = {'id': i, 'kind': 'phrase', 'zh': zh, 'en': en, 'alt': [], 'say': '', 'ipa': '', 'tts': True,
-             'note': '禅修引导 · ' + cat, 'ex': '', 'exzh': '', 'src': '慈诚罗珠堪布《' + book + '》', 'bo': '', 'skt': ''}
+             'note': '禅修引导 · ' + cat, 'ex': '', 'exzh': '', 'src': cite('慈诚罗珠堪布', load_src_zh().get(i), book), 'bo': '', 'skt': ''}
         if i in have:
             d['rank'] = have[i]['rank']; have[i].update(d)
         else:
