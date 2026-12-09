@@ -15271,6 +15271,2769 @@
 "bo": "",
 "skt": "",
 "rank": 825
+},
+{
+"id": "cv2-0363",
+"rank": 826,
+"zh": "种子",
+"en": "seed",
+"alt": [
+"seeds"
+],
+"say": "SEED",
+"ipa": "/sid/",
+"tts": true,
+"note": "习气留在心里、将来成熟的潜能。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0364",
+"rank": 827,
+"zh": "大慈大悲",
+"en": "great loving-kindness and great compassion",
+"alt": [
+"great love and great compassion"
+],
+"say": "GRAYT LUV·ing KYND·nis and GRAYT kum·PASH·un",
+"ipa": "/ɡreɪt ˈlʌvɪŋ ˈkaɪndnəs ənd ɡreɪt kəmˈpæʃən/",
+"tts": true,
+"note": "佛菩萨对一切众生的慈心与悲心。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0365",
+"rank": 828,
+"zh": "十方诸佛",
+"en": "buddhas of the ten directions",
+"alt": [
+"all the buddhas of the ten directions"
+],
+"say": "BOO·duhz uv thuh TEN duh·REK·shunz",
+"ipa": "/ˈbudəz əv ðə tɛn dəˈrɛkʃənz/",
+"tts": true,
+"note": "十方一切世界的佛。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0366",
+"rank": 829,
+"zh": "金刚瑜伽母",
+"en": "Vajrayogini",
+"alt": [
+"Vajra Yogini"
+],
+"say": "vuj·ruh·YOH·gih·nee",
+"ipa": "/ˌvʌdʒrəˈjoʊgɪni/",
+"tts": false,
+"note": "密乘本尊，女性相。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0367",
+"rank": 830,
+"zh": "三十二相",
+"en": "thirty-two major marks",
+"alt": [
+"thirty-two marks of a great being"
+],
+"say": "THUR·tee TOO MAY·jer MARKS",
+"ipa": "/ˈθɝti tu ˈmeɪdʒɚ mɑrks/",
+"tts": true,
+"note": "佛身的三十二种殊胜特征。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0368",
+"rank": 831,
+"zh": "八十随形好",
+"en": "eighty minor marks",
+"alt": [
+"eighty excellent minor marks"
+],
+"say": "AY·tee MY·ner MARKS",
+"ipa": "/ˈeɪti ˈmaɪnɚ mɑrks/",
+"tts": true,
+"note": "佛身的八十种细部庄严。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0369",
+"rank": 832,
+"zh": "四大天王",
+"en": "Four Great Kings",
+"alt": [
+"Four Guardian Kings"
+],
+"say": "FOR GRAYT KINGZ",
+"ipa": "/fɔr ɡreɪt kɪŋz/",
+"tts": true,
+"note": "守护四方的四位天王。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0370",
+"rank": 833,
+"zh": "天龙八部",
+"en": "eight classes of beings",
+"alt": [
+"eight classes of gods and nagas"
+],
+"say": "AYT KLAS·iz uv BEE·ingz",
+"ipa": "/eɪt ˈklæsɪz əv ˈbiɪŋz/",
+"tts": true,
+"note": "护持佛法的天、龙等八类众生。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0371",
+"rank": 834,
+"zh": "亡者",
+"en": "the deceased",
+"alt": [
+"the dead"
+],
+"say": "thuh dih·SEEST",
+"ipa": "/ðə dɪˈsist/",
+"tts": true,
+"note": "已经去世的人。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0372",
+"rank": 835,
+"zh": "听法",
+"en": "listen to teachings",
+"alt": [
+"receive teachings"
+],
+"say": "LIS·un tuh TEE·chingz",
+"ipa": "/ˈlɪsən tə ˈtitʃɪŋz/",
+"tts": true,
+"note": "听闻佛法。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0373",
+"rank": 836,
+"zh": "自相续",
+"en": "one's own mindstream",
+"alt": [
+"own mind-stream",
+"own continuum"
+],
+"say": "WUNZ OHN MYND·streem",
+"ipa": "/wʌnz oʊn ˈmaɪndˌstrim/",
+"tts": true,
+"note": "自己的心续。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0374",
+"rank": 837,
+"zh": "妙法",
+"en": "sublime Dharma",
+"alt": [
+"wondrous Dharma"
+],
+"say": "suh·BLYM DAR·muh",
+"ipa": "/səˈblaɪm ˈdɑrmə/",
+"tts": true,
+"note": "殊胜的佛法。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0375",
+"rank": 838,
+"zh": "佛子行",
+"en": "The Thirty-Seven Practices of Bodhisattvas",
+"alt": [
+"Thirty-Seven Practices of Bodhisattvas",
+"Thirty-seven Practices of a Bodhisattva"
+],
+"say": "thuh THUR·tee SEV·un PRAK·tih·siz uv boh·dee·SUT·vuhz",
+"ipa": "/ðə ˈθɝti ˈsɛvən ˈpræktɪsɪz əv ˌboʊdiˈsʌtvəz/",
+"tts": false,
+"note": "无著菩萨所著《佛子行三十七颂》。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0376",
+"rank": 839,
+"zh": "往生极乐",
+"en": "rebirth in Sukhavati",
+"alt": [
+"be reborn in the Pure Land",
+"rebirth in the Land of Bliss"
+],
+"say": "ree·BURTH in soo·KAH·vuh·tee",
+"ipa": "/riˈbɝθ ɪn suˈkɑvəti/",
+"tts": true,
+"note": "死后生到阿弥陀佛的极乐世界。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0377",
+"rank": 840,
+"zh": "求法",
+"en": "seek the Dharma",
+"alt": [
+"seeking the Dharma"
+],
+"say": "SEEK thuh DAR·muh",
+"ipa": "/sik ðə ˈdɑrmə/",
+"tts": true,
+"note": "为得到佛法而求学。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0378",
+"rank": 841,
+"zh": "清净心",
+"en": "pure mind",
+"alt": [
+"purity of mind"
+],
+"say": "PYOOR MYND",
+"ipa": "/pjʊr maɪnd/",
+"tts": true,
+"note": "没有杂染的心。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0379",
+"rank": 842,
+"zh": "积累资粮",
+"en": "accumulate merit",
+"alt": [
+"gather the accumulations",
+"accumulating merit"
+],
+"say": "uh·KYOO·myuh·layt MAIR·it",
+"ipa": "/əˈkjumjəˌleɪt ˈmɛrɪt/",
+"tts": true,
+"note": "积累福德与智慧。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0380",
+"rank": 843,
+"zh": "七句祈祷文",
+"en": "Seven-Line Prayer",
+"alt": [
+"Seven Line Prayer"
+],
+"say": "SEV·un LYN PRAIR",
+"ipa": "/ˈsɛvən laɪn prɛr/",
+"tts": true,
+"note": "祈祷莲花生大士的七句偈。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0381",
+"rank": 844,
+"zh": "观音心咒",
+"en": "Mani mantra",
+"alt": [
+"mantra of Avalokiteshvara",
+"Avalokiteshvara mantra"
+],
+"say": "MAH·nee MAN·truh",
+"ipa": "/ˈmɑni ˈmæntrə/",
+"tts": true,
+"note": "嗡嘛呢叭咪吽。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0382",
+"rank": 845,
+"zh": "皈依三宝",
+"en": "take refuge in the Three Jewels",
+"alt": [
+"taking refuge in the Three Jewels"
+],
+"say": "TAYK REF·yooj in thuh THREE JOO·ulz",
+"ipa": "/teɪk ˈrɛfjudʒ ɪn ðə θri ˈdʒuəlz/",
+"tts": true,
+"note": "以佛法僧为依靠。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0383",
+"rank": 846,
+"zh": "无畏",
+"en": "fearlessness",
+"alt": [
+"fearless"
+],
+"say": "FEER·lus·nus",
+"ipa": "/ˈfɪrləsnəs/",
+"tts": true,
+"note": "没有恐惧。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0384",
+"rank": 847,
+"zh": "南无",
+"en": "namo",
+"alt": [],
+"say": "NAH·moh",
+"ipa": "/ˈnɑmoʊ/",
+"tts": false,
+"note": "梵文音译，意为皈命、礼敬。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0385",
+"rank": 848,
+"zh": "威仪",
+"en": "conduct",
+"alt": [
+"demeanor",
+"deportment"
+],
+"say": "KON·dukt",
+"ipa": "/ˈkɑndʌkt/",
+"tts": true,
+"note": "行住坐卧合乎戒律的举止。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0386",
+"rank": 849,
+"zh": "大藏经",
+"en": "Buddhist canon",
+"alt": [],
+"say": "BOO·dist KAN·un",
+"ipa": "/ˈbudɪst ˈkænən/",
+"tts": true,
+"note": "佛教经论的总集。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0387",
+"rank": 850,
+"zh": "身语意",
+"en": "body, speech, and mind",
+"alt": [],
+"say": "BAH·dee SPEECH and MYND",
+"ipa": "/ˈbɑdi spitʃ ənd maɪnd/",
+"tts": true,
+"note": "众生和佛的三门。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0388",
+"rank": 851,
+"zh": "无间地狱",
+"en": "Avici hell",
+"alt": [
+"Hell of Ultimate Torment",
+"Unceasing Hell"
+],
+"say": "uh·VEE·chee HEL",
+"ipa": "/əˈvitʃi hɛl/",
+"tts": false,
+"note": "八热地狱中最苦的一层。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0389",
+"rank": 852,
+"zh": "无量心",
+"en": "immeasurables",
+"alt": [
+"immeasurable attitudes"
+],
+"say": "ih·MEZH·er·uh·bulz",
+"ipa": "/ɪˈmɛʒɚəbəlz/",
+"tts": true,
+"note": "慈悲喜舍四无量心中的任一。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0390",
+"rank": 853,
+"zh": "正知正念",
+"en": "mindfulness and vigilance",
+"alt": [
+"mindfulness and introspection",
+"mindfulness and awareness"
+],
+"say": "MYND·ful·nis and VIJ·uh·luns",
+"ipa": "/ˈmaɪndfəlnəs ənd ˈvɪdʒələns/",
+"tts": true,
+"note": "记住所缘，并随时觉察心的状态。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0391",
+"rank": 854,
+"zh": "依止善知识",
+"en": "follow a spiritual teacher",
+"alt": [
+"rely on a spiritual teacher",
+"rely on a spiritual friend"
+],
+"say": "FOL·oh uh SPIR·ih·choo·ul TEE·cher",
+"ipa": "/ˈfɑloʊ ə ˈspɪrɪtʃuəl ˈtitʃɚ/",
+"tts": true,
+"note": "亲近并依教奉行善知识。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0392",
+"rank": 855,
+"zh": "化缘",
+"en": "alms round",
+"alt": [
+"collect alms",
+"begging for alms"
+],
+"say": "AHMZ ROWND",
+"ipa": "/ɑmz raʊnd/",
+"tts": true,
+"note": "出家人乞食。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0393",
+"rank": 856,
+"zh": "现观庄严论",
+"en": "Ornament of Clear Realization",
+"alt": [
+"Abhisamayalankara"
+],
+"say": "OR·nuh·munt uv KLEER ree·uh·lih·ZAY·shun",
+"ipa": "/ˈɔrnəmənt əv klɪr ˌriələˈzeɪʃən/",
+"tts": true,
+"note": "弥勒菩萨所造般若论典。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0394",
+"rank": 857,
+"zh": "布玛莫扎",
+"en": "Vimalamitra",
+"alt": [],
+"say": "vih·muh·luh·MEE·truh",
+"ipa": "/ˌvɪmələˈmitrə/",
+"tts": false,
+"note": "印度大圆满祖师，即无垢友尊者。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0395",
+"rank": 858,
+"zh": "魔王",
+"en": "Mara",
+"alt": [
+"demon king",
+"king of maras"
+],
+"say": "MAH·ruh",
+"ipa": "/ˈmɑrə/",
+"tts": false,
+"note": "欲界的魔王波旬。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0396",
+"rank": 859,
+"zh": "今生来世",
+"en": "this life and future lives",
+"alt": [
+"this and future lives"
+],
+"say": "this LYF and FYOO·chur LYVZ",
+"ipa": "/ðɪs laɪf ənd ˈfjutʃɚ laɪvz/",
+"tts": true,
+"note": "现在这一生与以后的生生世世。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0397",
+"rank": 860,
+"zh": "大势至菩萨",
+"en": "Mahasthamaprapta",
+"alt": [],
+"say": "muh·hah·stah·muh·PRAHP·tuh",
+"ipa": "/məˌhɑstɑməˈprɑptə/",
+"tts": false,
+"note": "阿弥陀佛的胁侍菩萨。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0398",
+"rank": 861,
+"zh": "不动佛",
+"en": "Akshobhya",
+"alt": [
+"Akshobhya Buddha"
+],
+"say": "uk·SHOH·bee·uh",
+"ipa": "/əkˈʃoʊbiə/",
+"tts": false,
+"note": "东方妙喜世界的佛。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0399",
+"rank": 862,
+"zh": "毗卢遮那佛",
+"en": "Vairochana",
+"alt": [
+"Buddha Vairochana"
+],
+"say": "vy·ROH·chuh·nuh",
+"ipa": "/vaɪˈroʊtʃənə/",
+"tts": false,
+"note": "五方佛之一，居中央。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0400",
+"rank": 863,
+"zh": "十八界",
+"en": "eighteen elements",
+"alt": [
+"eighteen dhatus"
+],
+"say": "ay·TEEN EL·uh·munts",
+"ipa": "/eɪˈtin ˈɛləmənts/",
+"tts": true,
+"note": "六根、六境、六识。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0401",
+"rank": 864,
+"zh": "六尘",
+"en": "six objects",
+"alt": [
+"six sense objects"
+],
+"say": "SIKS OB·jikts",
+"ipa": "/sɪks ˈɑbdʒɪkts/",
+"tts": true,
+"note": "色声香味触法。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0402",
+"rank": 865,
+"zh": "八识",
+"en": "eight consciousnesses",
+"alt": [],
+"say": "AYT KON·shus·nus·iz",
+"ipa": "/eɪt ˈkɑnʃəsnəsɪz/",
+"tts": true,
+"note": "眼耳鼻舌身意、末那、阿赖耶识。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0403",
+"rank": 866,
+"zh": "七觉支",
+"en": "seven branches of enlightenment",
+"alt": [
+"seven factors of enlightenment"
+],
+"say": "SEV·un BRAN·chiz uv en·LY·tun·munt",
+"ipa": "/ˈsɛvən ˈbræntʃɪz əv ɛnˈlaɪtənmənt/",
+"tts": true,
+"note": "念、择法、精进、喜、轻安、定、舍。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0404",
+"rank": 867,
+"zh": "三十五佛",
+"en": "Thirty-Five Buddhas",
+"alt": [
+"thirty-five buddhas of confession"
+],
+"say": "THUR·tee FYV BOO·duhz",
+"ipa": "/ˈθɝti faɪv ˈbudəz/",
+"tts": true,
+"note": "忏悔时礼敬的三十五佛。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0405",
+"rank": 868,
+"zh": "释量论",
+"en": "Commentary on Valid Cognition",
+"alt": [
+"Pramanavarttika"
+],
+"say": "KOM·un·tair·ee on VAL·id kog·NISH·un",
+"ipa": "/ˈkɑmənˌtɛri ɑn ˈvælɪd kɑgˈnɪʃən/",
+"tts": true,
+"note": "法称论师的因明论典。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0406",
+"rank": 869,
+"zh": "三主要道",
+"en": "Three Principal Aspects of the Path",
+"alt": [
+"Three Principles of the Path"
+],
+"say": "THREE PRIN·suh·pul AS·pekts uv thuh PATH",
+"ipa": "/θri ˈprɪnsəpəl ˈæspɛkts əv ðə pæθ/",
+"tts": true,
+"note": "出离心、菩提心、空性正见。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0407",
+"rank": 870,
+"zh": "普贤上师言教",
+"en": "The Words of My Perfect Teacher",
+"alt": [],
+"say": "thuh WURDZ uv my PUR·fikt TEE·cher",
+"ipa": "/ðə wɝdz əv maɪ ˈpɝfɪkt ˈtitʃɚ/",
+"tts": true,
+"note": "巴珠仁波切所著前行引导。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0408",
+"rank": 871,
+"zh": "勇士",
+"en": "daka",
+"alt": [
+"hero",
+"viras"
+],
+"say": "DAH·kuh",
+"ipa": "/ˈdɑkə/",
+"tts": false,
+"note": "密乘中的男性护法，与空行母相对。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0409",
+"rank": 872,
+"zh": "拙火",
+"en": "tummo",
+"alt": [
+"inner heat"
+],
+"say": "TOOM·moh",
+"ipa": "/ˈtummoʊ/",
+"tts": false,
+"note": "密乘气脉修法之一。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0410",
+"rank": 873,
+"zh": "虹身",
+"en": "rainbow body",
+"alt": [
+"body of light"
+],
+"say": "RAYN·boh BAH·dee",
+"ipa": "/ˈreɪnˌboʊ ˈbɑdi/",
+"tts": true,
+"note": "大圆满成就者圆寂时身体化光。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0411",
+"rank": 874,
+"zh": "沙弥尼",
+"en": "novice nun",
+"alt": [
+"shramanerika"
+],
+"say": "NOV·is NUN",
+"ipa": "/ˈnɑvɪs nʌn/",
+"tts": true,
+"note": "受了沙弥尼戒的女众。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0412",
+"rank": 875,
+"zh": "在家人",
+"en": "lay practitioners",
+"alt": [
+"laypeople",
+"householders"
+],
+"say": "LAY prak·TISH·uh·nurz",
+"ipa": "/leɪ prækˈtɪʃənɚz/",
+"tts": true,
+"note": "没有出家的人。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0413",
+"rank": 876,
+"zh": "受戒",
+"en": "take vows",
+"alt": [
+"receive vows",
+"taking vows"
+],
+"say": "TAYK VOWZ",
+"ipa": "/teɪk vaʊz/",
+"tts": true,
+"note": "正式受持戒律。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0414",
+"rank": 877,
+"zh": "布萨",
+"en": "sojong",
+"alt": [
+"posadha",
+"confession ceremony"
+],
+"say": "SOH·jong",
+"ipa": "/ˈsoʊdʒɔŋ/",
+"tts": false,
+"note": "出家众每半月诵戒忏悔。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0415",
+"rank": 878,
+"zh": "安居",
+"en": "summer retreat",
+"alt": [
+"rainy season retreat",
+"varsha"
+],
+"say": "SUM·ur rih·TREET",
+"ipa": "/ˈsʌmɚ rɪˈtrit/",
+"tts": true,
+"note": "僧众夏季三个月安住一处修行。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0416",
+"rank": 879,
+"zh": "回向文",
+"en": "dedication prayer",
+"alt": [
+"dedication prayers"
+],
+"say": "ded·ih·KAY·shun PRAIR",
+"ipa": "/ˌdɛdɪˈkeɪʃən prɛr/",
+"tts": true,
+"note": "回向功德时念的文字。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0417",
+"rank": 880,
+"zh": "三善道",
+"en": "three higher realms",
+"alt": [
+"three upper realms"
+],
+"say": "THREE HY·er RELMZ",
+"ipa": "/θri ˈhaɪɚ rɛlmz/",
+"tts": true,
+"note": "天、人、阿修罗。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0418",
+"rank": 881,
+"zh": "四大部洲",
+"en": "four continents",
+"alt": [
+"four great continents"
+],
+"say": "FOR KON·tih·nunts",
+"ipa": "/fɔr ˈkɑntɪnənts/",
+"tts": true,
+"note": "须弥山四方的四大洲。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0419",
+"rank": 882,
+"zh": "兜率天",
+"en": "Tushita",
+"alt": [
+"Tushita Heaven"
+],
+"say": "too·SHEE·tuh",
+"ipa": "/tuˈʃitə/",
+"tts": false,
+"note": "弥勒菩萨所居的天界。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0420",
+"rank": 883,
+"zh": "具足戒",
+"en": "full ordination",
+"alt": [
+"bhikshu vows"
+],
+"say": "FUL or·dih·NAY·shun",
+"ipa": "/fʊl ˌɔrdəˈneɪʃən/",
+"tts": true,
+"note": "比丘、比丘尼所受的戒。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0421",
+"rank": 884,
+"zh": "三戒",
+"en": "three vows",
+"alt": [
+"three sets of vows"
+],
+"say": "THREE VOWZ",
+"ipa": "/θri vaʊz/",
+"tts": true,
+"note": "别解脱戒、菩萨戒、密乘戒。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0422",
+"rank": 885,
+"zh": "格鲁派",
+"en": "Gelug",
+"alt": [
+"Gelug school"
+],
+"say": "GAY·look",
+"ipa": "/ˈgeɪluk/",
+"tts": false,
+"note": "宗喀巴大师创立的教派。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0423",
+"rank": 886,
+"zh": "觉囊派",
+"en": "Jonang",
+"alt": [
+"Jonang school"
+],
+"say": "JOH·nahng",
+"ipa": "/ˈdʒoʊnɑŋ/",
+"tts": false,
+"note": "以他空见著称的教派。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0424",
+"rank": 887,
+"zh": "曼扎",
+"en": "mandala plate",
+"alt": [
+"mandala set"
+],
+"say": "MAN·duh·luh PLAYT",
+"ipa": "/ˈmændələ pleɪt/",
+"tts": true,
+"note": "供曼茶罗用的盘子。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0425",
+"rank": 888,
+"zh": "钵",
+"en": "alms bowl",
+"alt": [
+"begging bowl"
+],
+"say": "AHMZ BOHL",
+"ipa": "/ɑmz boʊl/",
+"tts": true,
+"note": "出家人的食器。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0426",
+"rank": 889,
+"zh": "闭关房",
+"en": "retreat hut",
+"alt": [
+"retreat house",
+"retreat cabin"
+],
+"say": "rih·TREET HUT",
+"ipa": "/rɪˈtrit hʌt/",
+"tts": true,
+"note": "闭关修行的房间。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0427",
+"rank": 890,
+"zh": "天葬",
+"en": "sky burial",
+"alt": [],
+"say": "SKY BAIR·ee·ul",
+"ipa": "/skaɪ ˈbɛriəl/",
+"tts": true,
+"note": "把遗体施给鹫鸟的葬法。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0428",
+"rank": 891,
+"zh": "世俗菩提心",
+"en": "relative bodhicitta",
+"alt": [
+"conventional bodhicitta"
+],
+"say": "REL·uh·tiv boh·dee·CHIT·tah",
+"ipa": "/ˈrɛlətɪv ˌboʊdiˈtʃɪtə/",
+"tts": true,
+"note": "愿利他成佛的心。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0429",
+"rank": 892,
+"zh": "胜义菩提心",
+"en": "absolute bodhicitta",
+"alt": [
+"ultimate bodhicitta"
+],
+"say": "AB·suh·loot boh·dee·CHIT·tah",
+"ipa": "/ˈæbsəˌlut ˌboʊdiˈtʃɪtə/",
+"tts": true,
+"note": "证悟空性的智慧。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0430",
+"rank": 893,
+"zh": "那洛六法",
+"en": "Six Yogas of Naropa",
+"alt": [],
+"say": "SIKS YOH·guhz uv nah·ROH·puh",
+"ipa": "/sɪks ˈjoʊgəz əv nɑˈroʊpə/",
+"tts": false,
+"note": "拙火、幻身、梦、光明、中阴、迁识。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0431",
+"rank": 894,
+"zh": "大中观",
+"en": "Great Madhyamaka",
+"alt": [],
+"say": "GRAYT mahd·YAH·muh·kuh",
+"ipa": "/ɡreɪt mɑdˈjɑməkə/",
+"tts": true,
+"note": "不分自空他空的究竟中观。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0432",
+"rank": 895,
+"zh": "他空",
+"en": "shentong",
+"alt": [
+"other-emptiness",
+"emptiness of other"
+],
+"say": "SHEN·tong",
+"ipa": "/ˈʃɛntɔŋ/",
+"tts": false,
+"note": "认为胜义光明不空的见解。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0433",
+"rank": 896,
+"zh": "自空",
+"en": "rangtong",
+"alt": [
+"self-emptiness"
+],
+"say": "RAHNG·tong",
+"ipa": "/ˈrɑŋtɔŋ/",
+"tts": false,
+"note": "一切法自性空的见解。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0434",
+"rank": 897,
+"zh": "应成派",
+"en": "Prasangika",
+"alt": [
+"Prasangika Madhyamaka"
+],
+"say": "pruh·SUNG·gih·kuh",
+"ipa": "/prəˈsʌŋgɪkə/",
+"tts": false,
+"note": "中观应成派。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0435",
+"rank": 898,
+"zh": "自续派",
+"en": "Svatantrika",
+"alt": [
+"Svatantrika Madhyamaka"
+],
+"say": "svuh·TAHN·trih·kuh",
+"ipa": "/svəˈtɑntrɪkə/",
+"tts": false,
+"note": "中观自续派。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0436",
+"rank": 899,
+"zh": "经部",
+"en": "Sautrantika",
+"alt": [
+"Sutra school"
+],
+"say": "sow·TRAHN·tih·kuh",
+"ipa": "/saʊˈtrɑntɪkə/",
+"tts": false,
+"note": "小乘经部宗。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0437",
+"rank": 900,
+"zh": "有部",
+"en": "Sarvastivada",
+"alt": [
+"Vaibhashika"
+],
+"say": "sar·vuh·STEE·vuh·duh",
+"ipa": "/ˌsɑrvəˈstivədə/",
+"tts": false,
+"note": "小乘说一切有部。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0438",
+"rank": 901,
+"zh": "八苦",
+"en": "eight sufferings",
+"alt": [
+"eight kinds of suffering"
+],
+"say": "AYT SUF·ur·ingz",
+"ipa": "/eɪt ˈsʌfɚɪŋz/",
+"tts": true,
+"note": "生、老、病、死、爱别离、怨憎会、求不得、五蕴炽盛。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0439",
+"rank": 902,
+"zh": "爱别离苦",
+"en": "suffering of separation from loved ones",
+"alt": [
+"separation from what we love"
+],
+"say": "SUF·er·ing uv sep·uh·RAY·shun frum LUVD WUNZ",
+"ipa": "/ˈsʌfɚɪŋ əv ˌsɛpəˈreɪʃən frəm lʌvd wʌnz/",
+"tts": true,
+"note": "和所爱的人或物分开的苦。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0440",
+"rank": 903,
+"zh": "怨憎会苦",
+"en": "suffering of meeting with what we dislike",
+"alt": [
+"encountering what we dislike"
+],
+"say": "SUF·er·ing uv MEE·ting with wut WEE dis·LYK",
+"ipa": "/ˈsʌfɚɪŋ əv ˈmitɪŋ wɪð wʌt wi dɪsˈlaɪk/",
+"tts": true,
+"note": "和不喜欢的人或事相遇的苦。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0441",
+"rank": 904,
+"zh": "求不得苦",
+"en": "suffering of not getting what we want",
+"alt": [
+"not getting what we want"
+],
+"say": "SUF·er·ing uv NOT GET·ing wut WEE WONT",
+"ipa": "/ˈsʌfɚɪŋ əv nɑt ˈgɛtɪŋ wʌt wi wɑnt/",
+"tts": true,
+"note": "想要却得不到的苦。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0442",
+"rank": 905,
+"zh": "坏苦",
+"en": "suffering of change",
+"alt": [],
+"say": "SUF·er·ing uv CHAYNJ",
+"ipa": "/ˈsʌfɚɪŋ əv tʃeɪndʒ/",
+"tts": true,
+"note": "快乐变化时生起的苦。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0443",
+"rank": 906,
+"zh": "行苦",
+"en": "all-pervasive suffering",
+"alt": [
+"suffering of conditioned existence"
+],
+"say": "AWL pur·VAY·siv SUF·er·ing",
+"ipa": "/ɔl pɚˈveɪsɪv ˈsʌfɚɪŋ/",
+"tts": true,
+"note": "一切有为法本身的苦。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0444",
+"rank": 907,
+"zh": "苦苦",
+"en": "suffering of suffering",
+"alt": [],
+"say": "SUF·er·ing uv SUF·er·ing",
+"ipa": "/ˈsʌfɚɪŋ əv ˈsʌfɚɪŋ/",
+"tts": true,
+"note": "明显的身心痛苦。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0445",
+"rank": 908,
+"zh": "异熟果",
+"en": "fully ripened result",
+"alt": [
+"ripening effect"
+],
+"say": "FUL·ee RY·pund rih·ZULT",
+"ipa": "/ˈfʊli ˈraɪpənd rɪˈzʌlt/",
+"tts": true,
+"note": "业在来世成熟的主要果报。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0446",
+"rank": 909,
+"zh": "等流果",
+"en": "effect similar to the cause",
+"alt": [
+"result similar to the cause"
+],
+"say": "ih·FEKT SIM·ih·lur tuh thuh KAWZ",
+"ipa": "/ɪˈfɛkt ˈsɪmɪlɚ tə ðə kɔz/",
+"tts": true,
+"note": "与前因相似的果报或习惯。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0447",
+"rank": 910,
+"zh": "定业",
+"en": "fixed karma",
+"alt": [
+"definite karma"
+],
+"say": "FIKST KAR·muh",
+"ipa": "/fɪkst ˈkɑrmə/",
+"tts": true,
+"note": "一定会感果的业。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0448",
+"rank": 911,
+"zh": "共业",
+"en": "collective karma",
+"alt": [
+"shared karma"
+],
+"say": "kuh·LEK·tiv KAR·muh",
+"ipa": "/kəˈlɛktɪv ˈkɑrmə/",
+"tts": true,
+"note": "众生共同造作、共同感受的业。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0449",
+"rank": 912,
+"zh": "别业",
+"en": "individual karma",
+"alt": [],
+"say": "in·duh·VIJ·oo·ul KAR·muh",
+"ipa": "/ˌɪndəˈvɪdʒuəl ˈkɑrmə/",
+"tts": true,
+"note": "各人自己的业。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0450",
+"rank": 913,
+"zh": "财施",
+"en": "material giving",
+"alt": [
+"giving material things",
+"material generosity"
+],
+"say": "muh·TEER·ee·ul GIV·ing",
+"ipa": "/məˈtɪriəl ˈgɪvɪŋ/",
+"tts": true,
+"note": "以财物布施。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0451",
+"rank": 914,
+"zh": "法施",
+"en": "gift of Dharma",
+"alt": [
+"gift of the Dharma",
+"giving the Dharma"
+],
+"say": "GIFT uv DAR·muh",
+"ipa": "/gɪft əv ˈdɑrmə/",
+"tts": true,
+"note": "以佛法布施。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0452",
+"rank": 915,
+"zh": "无畏施",
+"en": "gift of fearlessness",
+"alt": [
+"giving protection"
+],
+"say": "GIFT uv FEER·lus·nus",
+"ipa": "/gɪft əv ˈfɪrləsnəs/",
+"tts": true,
+"note": "救护众生使其无畏。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0453",
+"rank": 916,
+"zh": "了义",
+"en": "definitive meaning",
+"alt": [
+"ultimate meaning"
+],
+"say": "dih·FIN·ih·tiv MEE·ning",
+"ipa": "/dɪˈfɪnɪtɪv ˈminɪŋ/",
+"tts": true,
+"note": "直接究竟的教义。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0454",
+"rank": 917,
+"zh": "不了义",
+"en": "provisional meaning",
+"alt": [
+"interpretable meaning"
+],
+"say": "pruh·VIZH·uh·nul MEE·ning",
+"ipa": "/prəˈvɪʒənəl ˈminɪŋ/",
+"tts": true,
+"note": "需要进一步解释的教义。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0455",
+"rank": 918,
+"zh": "初转法轮",
+"en": "first turning of the wheel of Dharma",
+"alt": [
+"first turning of the Dharma wheel"
+],
+"say": "FURST TUR·ning uv thuh weel uv DAR·muh",
+"ipa": "/fɝst ˈtɝnɪŋ əv ðə wil əv ˈdɑrmə/",
+"tts": true,
+"note": "佛在鹿野苑讲四谛。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0456",
+"rank": 919,
+"zh": "二转法轮",
+"en": "second turning of the wheel of Dharma",
+"alt": [
+"second turning of the Dharma wheel"
+],
+"say": "SEK·und TUR·ning uv thuh weel uv DAR·muh",
+"ipa": "/ˈsɛkənd ˈtɝnɪŋ əv ðə wil əv ˈdɑrmə/",
+"tts": true,
+"note": "佛讲般若空性。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0457",
+"rank": 920,
+"zh": "有情世间",
+"en": "world of sentient beings",
+"alt": [
+"beings who inhabit the world"
+],
+"say": "WURLD uv SEN·shunt BEE·ingz",
+"ipa": "/wɝld əv ˈsɛnʃənt ˈbiɪŋz/",
+"tts": true,
+"note": "众生本身。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0458",
+"rank": 921,
+"zh": "千佛",
+"en": "thousand buddhas",
+"alt": [],
+"say": "THOW·zund BOO·duhz",
+"ipa": "/ˈθaʊzənd ˈbudəz/",
+"tts": true,
+"note": "贤劫千佛。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0459",
+"rank": 922,
+"zh": "边见",
+"en": "extreme views",
+"alt": [
+"view of extremes"
+],
+"say": "ik·STREEM VYOOZ",
+"ipa": "/ɪkˈstrim vjuz/",
+"tts": true,
+"note": "常见或断见。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0460",
+"rank": 923,
+"zh": "离四边",
+"en": "free from the four extremes",
+"alt": [
+"beyond the four extremes"
+],
+"say": "FREE frum thuh FOR ik·STREEMZ",
+"ipa": "/fri frəm ðə fɔr ɪkˈstrimz/",
+"tts": true,
+"note": "离有、无、亦有亦无、非有非无。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0461",
+"rank": 924,
+"zh": "不生不灭",
+"en": "unborn and unceasing",
+"alt": [
+"neither arising nor ceasing"
+],
+"say": "un·BORN and un·SEE·sing",
+"ipa": "/ʌnˈbɔrn ənd ʌnˈsisɪŋ/",
+"tts": true,
+"note": "空性中没有生灭。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0462",
+"rank": 925,
+"zh": "真如",
+"en": "thusness",
+"alt": [
+"suchness"
+],
+"say": "THUS·nus",
+"ipa": "/ˈðʌsnəs/",
+"tts": true,
+"note": "诸法的真实本性。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0463",
+"rank": 926,
+"zh": "无自性",
+"en": "without inherent existence",
+"alt": [
+"no inherent nature",
+"lack of inherent existence"
+],
+"say": "with·OWT in·HEER·unt ig·ZIS·tuns",
+"ipa": "/wɪˈθaʊt ɪnˈhɪrənt ɪgˈzɪstəns/",
+"tts": true,
+"note": "一切法没有独立的本体。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0464",
+"rank": 927,
+"zh": "明空双运",
+"en": "union of clarity and emptiness",
+"alt": [
+"clarity and emptiness inseparable"
+],
+"say": "YOON·yun uv KLAIR·ih·tee and EMP·tee·nis",
+"ipa": "/ˈjunjən əv ˈklɛrɪti ənd ˈɛmptinəs/",
+"tts": true,
+"note": "心性光明与空性不二。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0465",
+"rank": 928,
+"zh": "乐空双运",
+"en": "union of bliss and emptiness",
+"alt": [
+"bliss and emptiness"
+],
+"say": "YOON·yun uv BLIS and EMP·tee·nis",
+"ipa": "/ˈjunjən əv blɪs ənd ˈɛmptinəs/",
+"tts": true,
+"note": "密乘大乐与空性不二。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0466",
+"rank": 929,
+"zh": "觉空双运",
+"en": "union of awareness and emptiness",
+"alt": [
+"awareness and emptiness"
+],
+"say": "YOON·yun uv uh·WAIR·nis and EMP·tee·nis",
+"ipa": "/ˈjunjən əv əˈwɛrnəs ənd ˈɛmptinəs/",
+"tts": true,
+"note": "大圆满中觉性与空性不二。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0467",
+"rank": 930,
+"zh": "任运",
+"en": "spontaneous presence",
+"alt": [
+"lhundrub"
+],
+"say": "spon·TAY·nee·us PREZ·uns",
+"ipa": "/spɑnˈteɪniəs ˈprɛzəns/",
+"tts": true,
+"note": "大圆满所说任运自成。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0468",
+"rank": 931,
+"zh": "立断",
+"en": "trekcho",
+"alt": [
+"cutting through"
+],
+"say": "TREK·choh",
+"ipa": "/ˈtrɛktʃoʊ/",
+"tts": false,
+"note": "大圆满本净立断修法。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0469",
+"rank": 932,
+"zh": "顿超",
+"en": "togal",
+"alt": [
+"direct crossing",
+"leap over"
+],
+"say": "TUH·gahl",
+"ipa": "/ˈtʌgɑl/",
+"tts": false,
+"note": "大圆满任运顿超修法。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0470",
+"rank": 933,
+"zh": "四相",
+"en": "four visions",
+"alt": [],
+"say": "FOR VIZH·unz",
+"ipa": "/fɔr ˈvɪʒənz/",
+"tts": true,
+"note": "顿超修法中的四种境界。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0471",
+"rank": 934,
+"zh": "因果不虚",
+"en": "karma never fails",
+"alt": [
+"infallibility of karma",
+"law of cause and effect is infallible"
+],
+"say": "KAR·muh NEV·ur FAYLZ",
+"ipa": "/ˈkɑrmə ˈnɛvɚ feɪlz/",
+"tts": true,
+"note": "善恶业的果报一定会成熟。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0472",
+"rank": 935,
+"zh": "结行",
+"en": "conclusion",
+"alt": [
+"concluding practice"
+],
+"say": "kun·KLOO·zhun",
+"ipa": "/kənˈkluʒən/",
+"tts": true,
+"note": "每座修法最后的回向等部分。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0473",
+"rank": 936,
+"zh": "闻慧",
+"en": "wisdom of hearing",
+"alt": [
+"wisdom that comes from hearing"
+],
+"say": "WIZ·dum uv HEER·ing",
+"ipa": "/ˈwɪzdəm əv ˈhɪrɪŋ/",
+"tts": true,
+"note": "听闻佛法所生的智慧。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0474",
+"rank": 937,
+"zh": "思慧",
+"en": "wisdom of reflection",
+"alt": [
+"wisdom that comes from reflection"
+],
+"say": "WIZ·dum uv rih·FLEK·shun",
+"ipa": "/ˈwɪzdəm əv rɪˈflɛkʃən/",
+"tts": true,
+"note": "思维法义所生的智慧。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0475",
+"rank": 938,
+"zh": "修慧",
+"en": "wisdom of meditation",
+"alt": [
+"wisdom that comes from meditation"
+],
+"say": "WIZ·dum uv med·ih·TAY·shun",
+"ipa": "/ˈwɪzdəm əv ˌmɛdɪˈteɪʃən/",
+"tts": true,
+"note": "修行实证所生的智慧。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0476",
+"rank": 939,
+"zh": "戒定慧",
+"en": "precepts, concentration, and wisdom",
+"alt": [
+"discipline, concentration, and wisdom",
+"morality, meditation and wisdom"
+],
+"say": "PREE·septs kon·sun·TRAY·shun and WIZ·dum",
+"ipa": "/ˈpriˌsɛpts ˌkɑnsənˈtreɪʃən ənd ˈwɪzdəm/",
+"tts": true,
+"note": "佛法三学。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0477",
+"rank": 940,
+"zh": "怨亲平等",
+"en": "equanimity toward friends and enemies",
+"alt": [
+"treat friends and enemies equally"
+],
+"say": "ee·kwuh·NIM·ih·tee TORD FRENDZ and EN·uh·meez",
+"ipa": "/ˌikwəˈnɪmɪti tɔrd frɛndz ənd ˈɛnəmiz/",
+"tts": true,
+"note": "对冤家和亲人一样看待。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0478",
+"rank": 941,
+"zh": "知母",
+"en": "recognizing all beings as our mothers",
+"alt": [
+"recognize all sentient beings as our mothers"
+],
+"say": "REK·ug·ny·zing AWL BEE·ingz az OW·ur MUTH·urz",
+"ipa": "/ˈrɛkəgˌnaɪzɪŋ ɔl ˈbiɪŋz æz ˈaʊɚ ˈmʌðɚz/",
+"tts": true,
+"note": "认识一切众生都做过自己的母亲。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0479",
+"rank": 942,
+"zh": "念恩",
+"en": "remembering their kindness",
+"alt": [
+"recall the kindness of our mothers"
+],
+"say": "rih·MEM·bur·ing THAIR KYND·nis",
+"ipa": "/rɪˈmɛmbɚɪŋ ðɛr ˈkaɪndnəs/",
+"tts": true,
+"note": "忆念母亲的恩德。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0480",
+"rank": 943,
+"zh": "报恩",
+"en": "repay the kindness",
+"alt": [
+"repaying their kindness"
+],
+"say": "rih·PAY thuh KYND·nis",
+"ipa": "/rɪˈpeɪ ðə ˈkaɪndnəs/",
+"tts": true,
+"note": "想要报答母亲的恩德。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0481",
+"rank": 944,
+"zh": "无修",
+"en": "non-meditation",
+"alt": [
+"beyond meditation"
+],
+"say": "NON med·ih·TAY·shun",
+"ipa": "/nɑn ˌmɛdɪˈteɪʃən/",
+"tts": true,
+"note": "大手印、大圆满中无所修的境界。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0482",
+"rank": 945,
+"zh": "光明心",
+"en": "luminous mind",
+"alt": [
+"clear light mind"
+],
+"say": "LOO·mih·nus MYND",
+"ipa": "/ˈlumɪnəs maɪnd/",
+"tts": true,
+"note": "心的光明本性。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0483",
+"rank": 946,
+"zh": "实执",
+"en": "clinging to reality",
+"alt": [
+"grasping at true existence",
+"attachment to reality"
+],
+"say": "KLING·ing tuh ree·AL·ih·tee",
+"ipa": "/ˈklɪŋɪŋ tə riˈælɪti/",
+"tts": true,
+"note": "把一切执为真实存在。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0484",
+"rank": 947,
+"zh": "人我执",
+"en": "clinging to the self of persons",
+"alt": [
+"self-grasping of persons",
+"attachment to a self"
+],
+"say": "KLING·ing tuh thuh SELF uv PUR·sunz",
+"ipa": "/ˈklɪŋɪŋ tə ðə sɛlf əv ˈpɝsənz/",
+"tts": true,
+"note": "执着有一个真实的我。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0485",
+"rank": 948,
+"zh": "法我执",
+"en": "clinging to the self of phenomena",
+"alt": [
+"self-grasping of phenomena",
+"attachment to phenomena"
+],
+"say": "KLING·ing tuh thuh SELF uv fuh·NOM·uh·nuh",
+"ipa": "/ˈklɪŋɪŋ tə ðə sɛlf əv fəˈnɑmənə/",
+"tts": true,
+"note": "执着外境万法真实存在。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0486",
+"rank": 949,
+"zh": "俱生我执",
+"en": "innate self-grasping",
+"alt": [
+"innate ego-clinging",
+"innate self-attachment"
+],
+"say": "ih·NAYT SELF GRAS·ping",
+"ipa": "/ɪˈneɪt sɛlf ˈɡræspɪŋ/",
+"tts": true,
+"note": "与生俱来的我执。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0487",
+"rank": 950,
+"zh": "遍计执",
+"en": "imputed self-grasping",
+"alt": [
+"intellectual self-grasping",
+"conceptual grasping"
+],
+"say": "im·PYOO·tid SELF GRAS·ping",
+"ipa": "/ɪmˈpjutɪd sɛlf ˈɡræspɪŋ/",
+"tts": true,
+"note": "后天学来的邪见所形成的执着。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0488",
+"rank": 951,
+"zh": "四力忏悔",
+"en": "four powers of confession",
+"alt": [
+"four remedial powers"
+],
+"say": "FOR POW·erz uv kun·FESH·un",
+"ipa": "/fɔr ˈpaʊɚz əv kənˈfɛʃən/",
+"tts": true,
+"note": "依止力、厌患力、对治力、返回力。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0489",
+"rank": 952,
+"zh": "文殊心咒",
+"en": "Manjushri mantra",
+"alt": [
+"mantra of Manjushri"
+],
+"say": "mun·JOO·shree MAN·truh",
+"ipa": "/mənˈdʒuʃri ˈmæntrə/",
+"tts": false,
+"note": "嗡阿惹巴扎那德。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0490",
+"rank": 953,
+"zh": "阿弥陀佛心咒",
+"en": "Amitabha mantra",
+"alt": [
+"mantra of Amitabha"
+],
+"say": "ah·mee·TAH·buh MAN·truh",
+"ipa": "/ˌɑmiˈtɑbə ˈmæntrə/",
+"tts": true,
+"note": "嗡阿弥德瓦舍。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0491",
+"rank": 954,
+"zh": "清净观",
+"en": "pure perception",
+"alt": [
+"pure vision"
+],
+"say": "PYOOR per·SEP·shun",
+"ipa": "/pjʊr pɚˈsɛpʃən/",
+"tts": true,
+"note": "把一切看作清净的佛与净土。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0492",
+"rank": 955,
+"zh": "观察修",
+"en": "analytical meditation",
+"alt": [
+"analytic meditation"
+],
+"say": "an·uh·LIT·ih·kul med·ih·TAY·shun",
+"ipa": "/ˌænəˈlɪtɪkəl ˌmɛdɪˈteɪʃən/",
+"tts": true,
+"note": "以思维观察的方式修。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0493",
+"rank": 956,
+"zh": "安住修",
+"en": "placement meditation",
+"alt": [
+"resting meditation"
+],
+"say": "PLAYS·munt med·ih·TAY·shun",
+"ipa": "/ˈpleɪsmənt ˌmɛdɪˈteɪʃən/",
+"tts": true,
+"note": "不作观察，让心安住。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0494",
+"rank": 957,
+"zh": "镜中像",
+"en": "reflection in a mirror",
+"alt": [
+"reflections in a mirror"
+],
+"say": "rih·FLEK·shun in uh MEER·ur",
+"ipa": "/rɪˈflɛkʃən ɪn ə ˈmɪrɚ/",
+"tts": true,
+"note": "如幻八喻之一。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0495",
+"rank": 958,
+"zh": "水中月",
+"en": "moon in water",
+"alt": [
+"reflection of the moon in water"
+],
+"say": "MOON in WAH·ter",
+"ipa": "/mun ɪn ˈwɔtɚ/",
+"tts": true,
+"note": "如幻八喻之一。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0496",
+"rank": 959,
+"zh": "阳焰",
+"en": "mirage",
+"alt": [
+"mirages"
+],
+"say": "mih·RAHZH",
+"ipa": "/mɪˈrɑʒ/",
+"tts": true,
+"note": "如幻八喻之一。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0497",
+"rank": 960,
+"zh": "寻香城",
+"en": "city of gandharvas",
+"alt": [
+"gandharva city",
+"castle in the air"
+],
+"say": "SIT·ee uv gun·DAR·vuhz",
+"ipa": "/ˈsɪti əv gənˈdɑrvəz/",
+"tts": false,
+"note": "如幻八喻之一，海市蜃楼。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0498",
+"rank": 961,
+"zh": "谷响",
+"en": "echo",
+"alt": [
+"echoes"
+],
+"say": "EK·oh",
+"ipa": "/ˈɛkoʊ/",
+"tts": true,
+"note": "如幻八喻之一。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0499",
+"rank": 962,
+"zh": "名色",
+"en": "name and form",
+"alt": [
+"name-and-form"
+],
+"say": "NAYM and FORM",
+"ipa": "/neɪm ənd fɔrm/",
+"tts": true,
+"note": "十二缘起第四支。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0500",
+"rank": 963,
+"zh": "六入",
+"en": "six sense bases",
+"alt": [
+"six sense sources"
+],
+"say": "SIKS SENS BAY·siz",
+"ipa": "/sɪks sɛns ˈbeɪsɪz/",
+"tts": true,
+"note": "十二缘起第五支。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0501",
+"rank": 964,
+"zh": "悲智双运",
+"en": "union of compassion and wisdom",
+"alt": [
+"compassion and wisdom united"
+],
+"say": "YOON·yun uv kum·PASH·un and WIZ·dum",
+"ipa": "/ˈjunjən əv kəmˈpæʃən ənd ˈwɪzdəm/",
+"tts": true,
+"note": "悲心与空性智慧不分离。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0502",
+"rank": 965,
+"zh": "福慧双修",
+"en": "cultivate both merit and wisdom",
+"alt": [
+"accumulate both merit and wisdom"
+],
+"say": "KUL·tih·vayt BOHTH MAIR·it and WIZ·dum",
+"ipa": "/ˈkʌltɪˌveɪt boʊθ ˈmɛrɪt ənd ˈwɪzdəm/",
+"tts": true,
+"note": "同时积累福德与智慧。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0503",
+"rank": 966,
+"zh": "二利",
+"en": "benefit of self and others",
+"alt": [
+"two benefits"
+],
+"say": "BEN·uh·fit uv SELF and UH·therz",
+"ipa": "/ˈbɛnəfɪt əv sɛlf ənd ˈʌðɚz/",
+"tts": true,
+"note": "自利与利他。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0504",
+"rank": 967,
+"zh": "利他",
+"en": "benefit others",
+"alt": [
+"benefiting others"
+],
+"say": "BEN·uh·fit UH·therz",
+"ipa": "/ˈbɛnəfɪt ˈʌðɚz/",
+"tts": true,
+"note": "利益他人。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0505",
+"rank": 968,
+"zh": "轻安",
+"en": "pliancy",
+"alt": [
+"mental and physical pliancy",
+"suppleness"
+],
+"say": "PLY·un·see",
+"ipa": "/ˈplaɪənsi/",
+"tts": true,
+"note": "禅定中身心调柔轻快。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0506",
+"rank": 969,
+"zh": "法喜",
+"en": "joy of the Dharma",
+"alt": [
+"Dharma joy"
+],
+"say": "JOY uv thuh DAR·muh",
+"ipa": "/dʒɔɪ əv ðə ˈdɑrmə/",
+"tts": true,
+"note": "因闻法修法而生的欢喜。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0507",
+"rank": 970,
+"zh": "离言",
+"en": "inexpressible",
+"alt": [
+"beyond words",
+"beyond expression"
+],
+"say": "in·ik·SPRES·uh·bul",
+"ipa": "/ˌɪnɪkˈsprɛsəbəl/",
+"tts": true,
+"note": "超越言语。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0508",
+"rank": 971,
+"zh": "不可思议",
+"en": "inconceivable",
+"alt": [
+"unimaginable"
+],
+"say": "in·kun·SEE·vuh·bul",
+"ipa": "/ˌɪnkənˈsivəbəl/",
+"tts": true,
+"note": "不是思维所能及的。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0509",
+"rank": 972,
+"zh": "平常心",
+"en": "ordinary mind",
+"alt": [],
+"say": "OR·dih·nair·ee MYND",
+"ipa": "/ˈɔrdəˌnɛri maɪnd/",
+"tts": true,
+"note": "大手印所说心的本来状态。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0510",
+"rank": 973,
+"zh": "当下",
+"en": "present moment",
+"alt": [
+"the present moment",
+"here and now"
+],
+"say": "PREZ·unt MOH·munt",
+"ipa": "/ˈprɛzənt ˈmoʊmənt/",
+"tts": true,
+"note": "此时此刻。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0511",
+"rank": 974,
+"zh": "正思维",
+"en": "right thought",
+"alt": [
+"right intention"
+],
+"say": "RYT THAWT",
+"ipa": "/raɪt θɔt/",
+"tts": true,
+"note": "八正道之一。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0512",
+"rank": 975,
+"zh": "正语",
+"en": "right speech",
+"alt": [],
+"say": "RYT SPEECH",
+"ipa": "/raɪt spitʃ/",
+"tts": true,
+"note": "八正道之一。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0513",
+"rank": 976,
+"zh": "正业",
+"en": "right action",
+"alt": [],
+"say": "RYT AK·shun",
+"ipa": "/raɪt ˈækʃən/",
+"tts": true,
+"note": "八正道之一。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0514",
+"rank": 977,
+"zh": "正命",
+"en": "right livelihood",
+"alt": [],
+"say": "RYT LYV·lee·hood",
+"ipa": "/raɪt ˈlaɪvliˌhʊd/",
+"tts": true,
+"note": "八正道之一。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0515",
+"rank": 978,
+"zh": "正精进",
+"en": "right effort",
+"alt": [],
+"say": "RYT EF·urt",
+"ipa": "/raɪt ˈɛfɚt/",
+"tts": true,
+"note": "八正道之一。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
+},
+{
+"id": "cv2-0516",
+"rank": 979,
+"zh": "正定",
+"en": "right concentration",
+"alt": [],
+"say": "RYT kon·sun·TRAY·shun",
+"ipa": "/raɪt ˌkɑnsənˈtreɪʃən/",
+"tts": true,
+"note": "八正道之一。",
+"ex": "",
+"exzh": "",
+"src": "",
+"bo": "",
+"skt": ""
 }
 ]
 }

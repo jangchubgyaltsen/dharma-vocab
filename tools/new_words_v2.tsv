@@ -362,3 +362,157 @@ cv2-0359	定解宝灯论	Beacon of Certainty	Lamp of Certainty	BEE·kun uv SUR·
 cv2-0360	菩提道次第	Stages of the Path	Lamrim|stages of the path to enlightenment	STAY·jiz uv thuh PATH	/ˈsteɪdʒɪz əv ðə pæθ/	1	宗喀巴大师的道次第。
 cv2-0361	嘛呢石	mani stone	mani stones	MAH·nee STOHN	/ˈmɑni stoʊn/	0	刻有六字真言的石头。
 cv2-0362	三十七道品	thirty-seven factors of enlightenment	thirty-seven aspects of enlightenment	THUR·tee·SEV·un FAK·terz uv en·LY·tun·munt	/ˈθɝtiˈsɛvən ˈfæktɚz əv ɛnˈlaɪtənmənt/	1	通往觉悟的三十七种修法。
+cv2-0363	种子	seed	seeds	SEED	/sid/	1	习气留在心里、将来成熟的潜能。
+cv2-0364	大慈大悲	great loving-kindness and great compassion	great love and great compassion	GRAYT LUV·ing KYND·nis and GRAYT kum·PASH·un	/ɡreɪt ˈlʌvɪŋ ˈkaɪndnəs ənd ɡreɪt kəmˈpæʃən/	1	佛菩萨对一切众生的慈心与悲心。
+cv2-0365	十方诸佛	buddhas of the ten directions	all the buddhas of the ten directions	BOO·duhz uv thuh TEN duh·REK·shunz	/ˈbudəz əv ðə tɛn dəˈrɛkʃənz/	1	十方一切世界的佛。
+cv2-0366	金刚瑜伽母	Vajrayogini	Vajra Yogini	vuj·ruh·YOH·gih·nee	/ˌvʌdʒrəˈjoʊgɪni/	0	密乘本尊，女性相。
+cv2-0367	三十二相	thirty-two major marks	thirty-two marks of a great being	THUR·tee TOO MAY·jer MARKS	/ˈθɝti tu ˈmeɪdʒɚ mɑrks/	1	佛身的三十二种殊胜特征。
+cv2-0368	八十随形好	eighty minor marks	eighty excellent minor marks	AY·tee MY·ner MARKS	/ˈeɪti ˈmaɪnɚ mɑrks/	1	佛身的八十种细部庄严。
+cv2-0369	四大天王	Four Great Kings	Four Guardian Kings	FOR GRAYT KINGZ	/fɔr ɡreɪt kɪŋz/	1	守护四方的四位天王。
+cv2-0370	天龙八部	eight classes of beings	eight classes of gods and nagas	AYT KLAS·iz uv BEE·ingz	/eɪt ˈklæsɪz əv ˈbiɪŋz/	1	护持佛法的天、龙等八类众生。
+cv2-0371	亡者	the deceased	the dead	thuh dih·SEEST	/ðə dɪˈsist/	1	已经去世的人。
+cv2-0372	听法	listen to teachings	receive teachings	LIS·un tuh TEE·chingz	/ˈlɪsən tə ˈtitʃɪŋz/	1	听闻佛法。
+cv2-0373	自相续	one's own mindstream	own mind-stream|own continuum	WUNZ OHN MYND·streem	/wʌnz oʊn ˈmaɪndˌstrim/	1	自己的心续。
+cv2-0374	妙法	sublime Dharma	wondrous Dharma	suh·BLYM DAR·muh	/səˈblaɪm ˈdɑrmə/	1	殊胜的佛法。
+cv2-0375	佛子行	The Thirty-Seven Practices of Bodhisattvas	Thirty-Seven Practices of Bodhisattvas|Thirty-seven Practices of a Bodhisattva	thuh THUR·tee SEV·un PRAK·tih·siz uv boh·dee·SUT·vuhz	/ðə ˈθɝti ˈsɛvən ˈpræktɪsɪz əv ˌboʊdiˈsʌtvəz/	0	无著菩萨所著《佛子行三十七颂》。
+cv2-0376	往生极乐	rebirth in Sukhavati	be reborn in the Pure Land|rebirth in the Land of Bliss	ree·BURTH in soo·KAH·vuh·tee	/riˈbɝθ ɪn suˈkɑvəti/	1	死后生到阿弥陀佛的极乐世界。
+cv2-0377	求法	seek the Dharma	seeking the Dharma	SEEK thuh DAR·muh	/sik ðə ˈdɑrmə/	1	为得到佛法而求学。
+cv2-0378	清净心	pure mind	purity of mind	PYOOR MYND	/pjʊr maɪnd/	1	没有杂染的心。
+cv2-0379	积累资粮	accumulate merit	gather the accumulations|accumulating merit	uh·KYOO·myuh·layt MAIR·it	/əˈkjumjəˌleɪt ˈmɛrɪt/	1	积累福德与智慧。
+cv2-0380	七句祈祷文	Seven-Line Prayer	Seven Line Prayer	SEV·un LYN PRAIR	/ˈsɛvən laɪn prɛr/	1	祈祷莲花生大士的七句偈。
+cv2-0381	观音心咒	Mani mantra	mantra of Avalokiteshvara|Avalokiteshvara mantra	MAH·nee MAN·truh	/ˈmɑni ˈmæntrə/	1	嗡嘛呢叭咪吽。
+cv2-0382	皈依三宝	take refuge in the Three Jewels	taking refuge in the Three Jewels	TAYK REF·yooj in thuh THREE JOO·ulz	/teɪk ˈrɛfjudʒ ɪn ðə θri ˈdʒuəlz/	1	以佛法僧为依靠。
+cv2-0383	无畏	fearlessness	fearless	FEER·lus·nus	/ˈfɪrləsnəs/	1	没有恐惧。
+cv2-0384	南无	namo		NAH·moh	/ˈnɑmoʊ/	0	梵文音译，意为皈命、礼敬。
+cv2-0385	威仪	conduct	demeanor|deportment	KON·dukt	/ˈkɑndʌkt/	1	行住坐卧合乎戒律的举止。
+cv2-0386	大藏经	Buddhist canon		BOO·dist KAN·un	/ˈbudɪst ˈkænən/	1	佛教经论的总集。
+cv2-0387	身语意	body, speech, and mind		BAH·dee SPEECH and MYND	/ˈbɑdi spitʃ ənd maɪnd/	1	众生和佛的三门。
+cv2-0388	无间地狱	Avici hell	Hell of Ultimate Torment|Unceasing Hell	uh·VEE·chee HEL	/əˈvitʃi hɛl/	0	八热地狱中最苦的一层。
+cv2-0389	无量心	immeasurables	immeasurable attitudes	ih·MEZH·er·uh·bulz	/ɪˈmɛʒɚəbəlz/	1	慈悲喜舍四无量心中的任一。
+cv2-0390	正知正念	mindfulness and vigilance	mindfulness and introspection|mindfulness and awareness	MYND·ful·nis and VIJ·uh·luns	/ˈmaɪndfəlnəs ənd ˈvɪdʒələns/	1	记住所缘，并随时觉察心的状态。
+cv2-0391	依止善知识	follow a spiritual teacher	rely on a spiritual teacher|rely on a spiritual friend	FOL·oh uh SPIR·ih·choo·ul TEE·cher	/ˈfɑloʊ ə ˈspɪrɪtʃuəl ˈtitʃɚ/	1	亲近并依教奉行善知识。
+cv2-0392	化缘	alms round	collect alms|begging for alms	AHMZ ROWND	/ɑmz raʊnd/	1	出家人乞食。
+cv2-0393	现观庄严论	Ornament of Clear Realization	Abhisamayalankara	OR·nuh·munt uv KLEER ree·uh·lih·ZAY·shun	/ˈɔrnəmənt əv klɪr ˌriələˈzeɪʃən/	1	弥勒菩萨所造般若论典。
+cv2-0394	布玛莫扎	Vimalamitra		vih·muh·luh·MEE·truh	/ˌvɪmələˈmitrə/	0	印度大圆满祖师，即无垢友尊者。
+cv2-0395	魔王	Mara	demon king|king of maras	MAH·ruh	/ˈmɑrə/	0	欲界的魔王波旬。
+cv2-0396	今生来世	this life and future lives	this and future lives	this LYF and FYOO·chur LYVZ	/ðɪs laɪf ənd ˈfjutʃɚ laɪvz/	1	现在这一生与以后的生生世世。
+cv2-0397	大势至菩萨	Mahasthamaprapta		muh·hah·stah·muh·PRAHP·tuh	/məˌhɑstɑməˈprɑptə/	0	阿弥陀佛的胁侍菩萨。
+cv2-0398	不动佛	Akshobhya	Akshobhya Buddha	uk·SHOH·bee·uh	/əkˈʃoʊbiə/	0	东方妙喜世界的佛。
+cv2-0399	毗卢遮那佛	Vairochana	Buddha Vairochana	vy·ROH·chuh·nuh	/vaɪˈroʊtʃənə/	0	五方佛之一，居中央。
+cv2-0400	十八界	eighteen elements	eighteen dhatus	ay·TEEN EL·uh·munts	/eɪˈtin ˈɛləmənts/	1	六根、六境、六识。
+cv2-0401	六尘	six objects	six sense objects	SIKS OB·jikts	/sɪks ˈɑbdʒɪkts/	1	色声香味触法。
+cv2-0402	八识	eight consciousnesses		AYT KON·shus·nus·iz	/eɪt ˈkɑnʃəsnəsɪz/	1	眼耳鼻舌身意、末那、阿赖耶识。
+cv2-0403	七觉支	seven branches of enlightenment	seven factors of enlightenment	SEV·un BRAN·chiz uv en·LY·tun·munt	/ˈsɛvən ˈbræntʃɪz əv ɛnˈlaɪtənmənt/	1	念、择法、精进、喜、轻安、定、舍。
+cv2-0404	三十五佛	Thirty-Five Buddhas	thirty-five buddhas of confession	THUR·tee FYV BOO·duhz	/ˈθɝti faɪv ˈbudəz/	1	忏悔时礼敬的三十五佛。
+cv2-0405	释量论	Commentary on Valid Cognition	Pramanavarttika	KOM·un·tair·ee on VAL·id kog·NISH·un	/ˈkɑmənˌtɛri ɑn ˈvælɪd kɑgˈnɪʃən/	1	法称论师的因明论典。
+cv2-0406	三主要道	Three Principal Aspects of the Path	Three Principles of the Path	THREE PRIN·suh·pul AS·pekts uv thuh PATH	/θri ˈprɪnsəpəl ˈæspɛkts əv ðə pæθ/	1	出离心、菩提心、空性正见。
+cv2-0407	普贤上师言教	The Words of My Perfect Teacher		thuh WURDZ uv my PUR·fikt TEE·cher	/ðə wɝdz əv maɪ ˈpɝfɪkt ˈtitʃɚ/	1	巴珠仁波切所著前行引导。
+cv2-0408	勇士	daka	hero|viras	DAH·kuh	/ˈdɑkə/	0	密乘中的男性护法，与空行母相对。
+cv2-0409	拙火	tummo	inner heat	TOOM·moh	/ˈtummoʊ/	0	密乘气脉修法之一。
+cv2-0410	虹身	rainbow body	body of light	RAYN·boh BAH·dee	/ˈreɪnˌboʊ ˈbɑdi/	1	大圆满成就者圆寂时身体化光。
+cv2-0411	沙弥尼	novice nun	shramanerika	NOV·is NUN	/ˈnɑvɪs nʌn/	1	受了沙弥尼戒的女众。
+cv2-0412	在家人	lay practitioners	laypeople|householders	LAY prak·TISH·uh·nurz	/leɪ prækˈtɪʃənɚz/	1	没有出家的人。
+cv2-0413	受戒	take vows	receive vows|taking vows	TAYK VOWZ	/teɪk vaʊz/	1	正式受持戒律。
+cv2-0414	布萨	sojong	posadha|confession ceremony	SOH·jong	/ˈsoʊdʒɔŋ/	0	出家众每半月诵戒忏悔。
+cv2-0415	安居	summer retreat	rainy season retreat|varsha	SUM·ur rih·TREET	/ˈsʌmɚ rɪˈtrit/	1	僧众夏季三个月安住一处修行。
+cv2-0416	回向文	dedication prayer	dedication prayers	ded·ih·KAY·shun PRAIR	/ˌdɛdɪˈkeɪʃən prɛr/	1	回向功德时念的文字。
+cv2-0417	三善道	three higher realms	three upper realms	THREE HY·er RELMZ	/θri ˈhaɪɚ rɛlmz/	1	天、人、阿修罗。
+cv2-0418	四大部洲	four continents	four great continents	FOR KON·tih·nunts	/fɔr ˈkɑntɪnənts/	1	须弥山四方的四大洲。
+cv2-0419	兜率天	Tushita	Tushita Heaven	too·SHEE·tuh	/tuˈʃitə/	0	弥勒菩萨所居的天界。
+cv2-0420	具足戒	full ordination	bhikshu vows	FUL or·dih·NAY·shun	/fʊl ˌɔrdəˈneɪʃən/	1	比丘、比丘尼所受的戒。
+cv2-0421	三戒	three vows	three sets of vows	THREE VOWZ	/θri vaʊz/	1	别解脱戒、菩萨戒、密乘戒。
+cv2-0422	格鲁派	Gelug	Gelug school	GAY·look	/ˈgeɪluk/	0	宗喀巴大师创立的教派。
+cv2-0423	觉囊派	Jonang	Jonang school	JOH·nahng	/ˈdʒoʊnɑŋ/	0	以他空见著称的教派。
+cv2-0424	曼扎	mandala plate	mandala set	MAN·duh·luh PLAYT	/ˈmændələ pleɪt/	1	供曼茶罗用的盘子。
+cv2-0425	钵	alms bowl	begging bowl	AHMZ BOHL	/ɑmz boʊl/	1	出家人的食器。
+cv2-0426	闭关房	retreat hut	retreat house|retreat cabin	rih·TREET HUT	/rɪˈtrit hʌt/	1	闭关修行的房间。
+cv2-0427	天葬	sky burial		SKY BAIR·ee·ul	/skaɪ ˈbɛriəl/	1	把遗体施给鹫鸟的葬法。
+cv2-0428	世俗菩提心	relative bodhicitta	conventional bodhicitta	REL·uh·tiv boh·dee·CHIT·tah	/ˈrɛlətɪv ˌboʊdiˈtʃɪtə/	1	愿利他成佛的心。
+cv2-0429	胜义菩提心	absolute bodhicitta	ultimate bodhicitta	AB·suh·loot boh·dee·CHIT·tah	/ˈæbsəˌlut ˌboʊdiˈtʃɪtə/	1	证悟空性的智慧。
+cv2-0430	那洛六法	Six Yogas of Naropa		SIKS YOH·guhz uv nah·ROH·puh	/sɪks ˈjoʊgəz əv nɑˈroʊpə/	0	拙火、幻身、梦、光明、中阴、迁识。
+cv2-0431	大中观	Great Madhyamaka		GRAYT mahd·YAH·muh·kuh	/ɡreɪt mɑdˈjɑməkə/	1	不分自空他空的究竟中观。
+cv2-0432	他空	shentong	other-emptiness|emptiness of other	SHEN·tong	/ˈʃɛntɔŋ/	0	认为胜义光明不空的见解。
+cv2-0433	自空	rangtong	self-emptiness	RAHNG·tong	/ˈrɑŋtɔŋ/	0	一切法自性空的见解。
+cv2-0434	应成派	Prasangika	Prasangika Madhyamaka	pruh·SUNG·gih·kuh	/prəˈsʌŋgɪkə/	0	中观应成派。
+cv2-0435	自续派	Svatantrika	Svatantrika Madhyamaka	svuh·TAHN·trih·kuh	/svəˈtɑntrɪkə/	0	中观自续派。
+cv2-0436	经部	Sautrantika	Sutra school	sow·TRAHN·tih·kuh	/saʊˈtrɑntɪkə/	0	小乘经部宗。
+cv2-0437	有部	Sarvastivada	Vaibhashika	sar·vuh·STEE·vuh·duh	/ˌsɑrvəˈstivədə/	0	小乘说一切有部。
+cv2-0438	八苦	eight sufferings	eight kinds of suffering	AYT SUF·ur·ingz	/eɪt ˈsʌfɚɪŋz/	1	生、老、病、死、爱别离、怨憎会、求不得、五蕴炽盛。
+cv2-0439	爱别离苦	suffering of separation from loved ones	separation from what we love	SUF·er·ing uv sep·uh·RAY·shun frum LUVD WUNZ	/ˈsʌfɚɪŋ əv ˌsɛpəˈreɪʃən frəm lʌvd wʌnz/	1	和所爱的人或物分开的苦。
+cv2-0440	怨憎会苦	suffering of meeting with what we dislike	encountering what we dislike	SUF·er·ing uv MEE·ting with wut WEE dis·LYK	/ˈsʌfɚɪŋ əv ˈmitɪŋ wɪð wʌt wi dɪsˈlaɪk/	1	和不喜欢的人或事相遇的苦。
+cv2-0441	求不得苦	suffering of not getting what we want	not getting what we want	SUF·er·ing uv NOT GET·ing wut WEE WONT	/ˈsʌfɚɪŋ əv nɑt ˈgɛtɪŋ wʌt wi wɑnt/	1	想要却得不到的苦。
+cv2-0442	坏苦	suffering of change		SUF·er·ing uv CHAYNJ	/ˈsʌfɚɪŋ əv tʃeɪndʒ/	1	快乐变化时生起的苦。
+cv2-0443	行苦	all-pervasive suffering	suffering of conditioned existence	AWL pur·VAY·siv SUF·er·ing	/ɔl pɚˈveɪsɪv ˈsʌfɚɪŋ/	1	一切有为法本身的苦。
+cv2-0444	苦苦	suffering of suffering		SUF·er·ing uv SUF·er·ing	/ˈsʌfɚɪŋ əv ˈsʌfɚɪŋ/	1	明显的身心痛苦。
+cv2-0445	异熟果	fully ripened result	ripening effect	FUL·ee RY·pund rih·ZULT	/ˈfʊli ˈraɪpənd rɪˈzʌlt/	1	业在来世成熟的主要果报。
+cv2-0446	等流果	effect similar to the cause	result similar to the cause	ih·FEKT SIM·ih·lur tuh thuh KAWZ	/ɪˈfɛkt ˈsɪmɪlɚ tə ðə kɔz/	1	与前因相似的果报或习惯。
+cv2-0447	定业	fixed karma	definite karma	FIKST KAR·muh	/fɪkst ˈkɑrmə/	1	一定会感果的业。
+cv2-0448	共业	collective karma	shared karma	kuh·LEK·tiv KAR·muh	/kəˈlɛktɪv ˈkɑrmə/	1	众生共同造作、共同感受的业。
+cv2-0449	别业	individual karma		in·duh·VIJ·oo·ul KAR·muh	/ˌɪndəˈvɪdʒuəl ˈkɑrmə/	1	各人自己的业。
+cv2-0450	财施	material giving	giving material things|material generosity	muh·TEER·ee·ul GIV·ing	/məˈtɪriəl ˈgɪvɪŋ/	1	以财物布施。
+cv2-0451	法施	gift of Dharma	gift of the Dharma|giving the Dharma	GIFT uv DAR·muh	/gɪft əv ˈdɑrmə/	1	以佛法布施。
+cv2-0452	无畏施	gift of fearlessness	giving protection	GIFT uv FEER·lus·nus	/gɪft əv ˈfɪrləsnəs/	1	救护众生使其无畏。
+cv2-0453	了义	definitive meaning	ultimate meaning	dih·FIN·ih·tiv MEE·ning	/dɪˈfɪnɪtɪv ˈminɪŋ/	1	直接究竟的教义。
+cv2-0454	不了义	provisional meaning	interpretable meaning	pruh·VIZH·uh·nul MEE·ning	/prəˈvɪʒənəl ˈminɪŋ/	1	需要进一步解释的教义。
+cv2-0455	初转法轮	first turning of the wheel of Dharma	first turning of the Dharma wheel	FURST TUR·ning uv thuh weel uv DAR·muh	/fɝst ˈtɝnɪŋ əv ðə wil əv ˈdɑrmə/	1	佛在鹿野苑讲四谛。
+cv2-0456	二转法轮	second turning of the wheel of Dharma	second turning of the Dharma wheel	SEK·und TUR·ning uv thuh weel uv DAR·muh	/ˈsɛkənd ˈtɝnɪŋ əv ðə wil əv ˈdɑrmə/	1	佛讲般若空性。
+cv2-0457	有情世间	world of sentient beings	beings who inhabit the world	WURLD uv SEN·shunt BEE·ingz	/wɝld əv ˈsɛnʃənt ˈbiɪŋz/	1	众生本身。
+cv2-0458	千佛	thousand buddhas		THOW·zund BOO·duhz	/ˈθaʊzənd ˈbudəz/	1	贤劫千佛。
+cv2-0459	边见	extreme views	view of extremes	ik·STREEM VYOOZ	/ɪkˈstrim vjuz/	1	常见或断见。
+cv2-0460	离四边	free from the four extremes	beyond the four extremes	FREE frum thuh FOR ik·STREEMZ	/fri frəm ðə fɔr ɪkˈstrimz/	1	离有、无、亦有亦无、非有非无。
+cv2-0461	不生不灭	unborn and unceasing	neither arising nor ceasing	un·BORN and un·SEE·sing	/ʌnˈbɔrn ənd ʌnˈsisɪŋ/	1	空性中没有生灭。
+cv2-0462	真如	thusness	suchness	THUS·nus	/ˈðʌsnəs/	1	诸法的真实本性。
+cv2-0463	无自性	without inherent existence	no inherent nature|lack of inherent existence	with·OWT in·HEER·unt ig·ZIS·tuns	/wɪˈθaʊt ɪnˈhɪrənt ɪgˈzɪstəns/	1	一切法没有独立的本体。
+cv2-0464	明空双运	union of clarity and emptiness	clarity and emptiness inseparable	YOON·yun uv KLAIR·ih·tee and EMP·tee·nis	/ˈjunjən əv ˈklɛrɪti ənd ˈɛmptinəs/	1	心性光明与空性不二。
+cv2-0465	乐空双运	union of bliss and emptiness	bliss and emptiness	YOON·yun uv BLIS and EMP·tee·nis	/ˈjunjən əv blɪs ənd ˈɛmptinəs/	1	密乘大乐与空性不二。
+cv2-0466	觉空双运	union of awareness and emptiness	awareness and emptiness	YOON·yun uv uh·WAIR·nis and EMP·tee·nis	/ˈjunjən əv əˈwɛrnəs ənd ˈɛmptinəs/	1	大圆满中觉性与空性不二。
+cv2-0467	任运	spontaneous presence	lhundrub	spon·TAY·nee·us PREZ·uns	/spɑnˈteɪniəs ˈprɛzəns/	1	大圆满所说任运自成。
+cv2-0468	立断	trekcho	cutting through	TREK·choh	/ˈtrɛktʃoʊ/	0	大圆满本净立断修法。
+cv2-0469	顿超	togal	direct crossing|leap over	TUH·gahl	/ˈtʌgɑl/	0	大圆满任运顿超修法。
+cv2-0470	四相	four visions		FOR VIZH·unz	/fɔr ˈvɪʒənz/	1	顿超修法中的四种境界。
+cv2-0471	因果不虚	karma never fails	infallibility of karma|law of cause and effect is infallible	KAR·muh NEV·ur FAYLZ	/ˈkɑrmə ˈnɛvɚ feɪlz/	1	善恶业的果报一定会成熟。
+cv2-0472	结行	conclusion	concluding practice	kun·KLOO·zhun	/kənˈkluʒən/	1	每座修法最后的回向等部分。
+cv2-0473	闻慧	wisdom of hearing	wisdom that comes from hearing	WIZ·dum uv HEER·ing	/ˈwɪzdəm əv ˈhɪrɪŋ/	1	听闻佛法所生的智慧。
+cv2-0474	思慧	wisdom of reflection	wisdom that comes from reflection	WIZ·dum uv rih·FLEK·shun	/ˈwɪzdəm əv rɪˈflɛkʃən/	1	思维法义所生的智慧。
+cv2-0475	修慧	wisdom of meditation	wisdom that comes from meditation	WIZ·dum uv med·ih·TAY·shun	/ˈwɪzdəm əv ˌmɛdɪˈteɪʃən/	1	修行实证所生的智慧。
+cv2-0476	戒定慧	precepts, concentration, and wisdom	discipline, concentration, and wisdom|morality, meditation and wisdom	PREE·septs kon·sun·TRAY·shun and WIZ·dum	/ˈpriˌsɛpts ˌkɑnsənˈtreɪʃən ənd ˈwɪzdəm/	1	佛法三学。
+cv2-0477	怨亲平等	equanimity toward friends and enemies	treat friends and enemies equally	ee·kwuh·NIM·ih·tee TORD FRENDZ and EN·uh·meez	/ˌikwəˈnɪmɪti tɔrd frɛndz ənd ˈɛnəmiz/	1	对冤家和亲人一样看待。
+cv2-0478	知母	recognizing all beings as our mothers	recognize all sentient beings as our mothers	REK·ug·ny·zing AWL BEE·ingz az OW·ur MUTH·urz	/ˈrɛkəgˌnaɪzɪŋ ɔl ˈbiɪŋz æz ˈaʊɚ ˈmʌðɚz/	1	认识一切众生都做过自己的母亲。
+cv2-0479	念恩	remembering their kindness	recall the kindness of our mothers	rih·MEM·bur·ing THAIR KYND·nis	/rɪˈmɛmbɚɪŋ ðɛr ˈkaɪndnəs/	1	忆念母亲的恩德。
+cv2-0480	报恩	repay the kindness	repaying their kindness	rih·PAY thuh KYND·nis	/rɪˈpeɪ ðə ˈkaɪndnəs/	1	想要报答母亲的恩德。
+cv2-0481	无修	non-meditation	beyond meditation	NON med·ih·TAY·shun	/nɑn ˌmɛdɪˈteɪʃən/	1	大手印、大圆满中无所修的境界。
+cv2-0482	光明心	luminous mind	clear light mind	LOO·mih·nus MYND	/ˈlumɪnəs maɪnd/	1	心的光明本性。
+cv2-0483	实执	clinging to reality	grasping at true existence|attachment to reality	KLING·ing tuh ree·AL·ih·tee	/ˈklɪŋɪŋ tə riˈælɪti/	1	把一切执为真实存在。
+cv2-0484	人我执	clinging to the self of persons	self-grasping of persons|attachment to a self	KLING·ing tuh thuh SELF uv PUR·sunz	/ˈklɪŋɪŋ tə ðə sɛlf əv ˈpɝsənz/	1	执着有一个真实的我。
+cv2-0485	法我执	clinging to the self of phenomena	self-grasping of phenomena|attachment to phenomena	KLING·ing tuh thuh SELF uv fuh·NOM·uh·nuh	/ˈklɪŋɪŋ tə ðə sɛlf əv fəˈnɑmənə/	1	执着外境万法真实存在。
+cv2-0486	俱生我执	innate self-grasping	innate ego-clinging|innate self-attachment	ih·NAYT SELF GRAS·ping	/ɪˈneɪt sɛlf ˈɡræspɪŋ/	1	与生俱来的我执。
+cv2-0487	遍计执	imputed self-grasping	intellectual self-grasping|conceptual grasping	im·PYOO·tid SELF GRAS·ping	/ɪmˈpjutɪd sɛlf ˈɡræspɪŋ/	1	后天学来的邪见所形成的执着。
+cv2-0488	四力忏悔	four powers of confession	four remedial powers	FOR POW·erz uv kun·FESH·un	/fɔr ˈpaʊɚz əv kənˈfɛʃən/	1	依止力、厌患力、对治力、返回力。
+cv2-0489	文殊心咒	Manjushri mantra	mantra of Manjushri	mun·JOO·shree MAN·truh	/mənˈdʒuʃri ˈmæntrə/	0	嗡阿惹巴扎那德。
+cv2-0490	阿弥陀佛心咒	Amitabha mantra	mantra of Amitabha	ah·mee·TAH·buh MAN·truh	/ˌɑmiˈtɑbə ˈmæntrə/	1	嗡阿弥德瓦舍。
+cv2-0491	清净观	pure perception	pure vision	PYOOR per·SEP·shun	/pjʊr pɚˈsɛpʃən/	1	把一切看作清净的佛与净土。
+cv2-0492	观察修	analytical meditation	analytic meditation	an·uh·LIT·ih·kul med·ih·TAY·shun	/ˌænəˈlɪtɪkəl ˌmɛdɪˈteɪʃən/	1	以思维观察的方式修。
+cv2-0493	安住修	placement meditation	resting meditation	PLAYS·munt med·ih·TAY·shun	/ˈpleɪsmənt ˌmɛdɪˈteɪʃən/	1	不作观察，让心安住。
+cv2-0494	镜中像	reflection in a mirror	reflections in a mirror	rih·FLEK·shun in uh MEER·ur	/rɪˈflɛkʃən ɪn ə ˈmɪrɚ/	1	如幻八喻之一。
+cv2-0495	水中月	moon in water	reflection of the moon in water	MOON in WAH·ter	/mun ɪn ˈwɔtɚ/	1	如幻八喻之一。
+cv2-0496	阳焰	mirage	mirages	mih·RAHZH	/mɪˈrɑʒ/	1	如幻八喻之一。
+cv2-0497	寻香城	city of gandharvas	gandharva city|castle in the air	SIT·ee uv gun·DAR·vuhz	/ˈsɪti əv gənˈdɑrvəz/	0	如幻八喻之一，海市蜃楼。
+cv2-0498	谷响	echo	echoes	EK·oh	/ˈɛkoʊ/	1	如幻八喻之一。
+cv2-0499	名色	name and form	name-and-form	NAYM and FORM	/neɪm ənd fɔrm/	1	十二缘起第四支。
+cv2-0500	六入	six sense bases	six sense sources	SIKS SENS BAY·siz	/sɪks sɛns ˈbeɪsɪz/	1	十二缘起第五支。
+cv2-0501	悲智双运	union of compassion and wisdom	compassion and wisdom united	YOON·yun uv kum·PASH·un and WIZ·dum	/ˈjunjən əv kəmˈpæʃən ənd ˈwɪzdəm/	1	悲心与空性智慧不分离。
+cv2-0502	福慧双修	cultivate both merit and wisdom	accumulate both merit and wisdom	KUL·tih·vayt BOHTH MAIR·it and WIZ·dum	/ˈkʌltɪˌveɪt boʊθ ˈmɛrɪt ənd ˈwɪzdəm/	1	同时积累福德与智慧。
+cv2-0503	二利	benefit of self and others	two benefits	BEN·uh·fit uv SELF and UH·therz	/ˈbɛnəfɪt əv sɛlf ənd ˈʌðɚz/	1	自利与利他。
+cv2-0504	利他	benefit others	benefiting others	BEN·uh·fit UH·therz	/ˈbɛnəfɪt ˈʌðɚz/	1	利益他人。
+cv2-0505	轻安	pliancy	mental and physical pliancy|suppleness	PLY·un·see	/ˈplaɪənsi/	1	禅定中身心调柔轻快。
+cv2-0506	法喜	joy of the Dharma	Dharma joy	JOY uv thuh DAR·muh	/dʒɔɪ əv ðə ˈdɑrmə/	1	因闻法修法而生的欢喜。
+cv2-0507	离言	inexpressible	beyond words|beyond expression	in·ik·SPRES·uh·bul	/ˌɪnɪkˈsprɛsəbəl/	1	超越言语。
+cv2-0508	不可思议	inconceivable	unimaginable	in·kun·SEE·vuh·bul	/ˌɪnkənˈsivəbəl/	1	不是思维所能及的。
+cv2-0509	平常心	ordinary mind		OR·dih·nair·ee MYND	/ˈɔrdəˌnɛri maɪnd/	1	大手印所说心的本来状态。
+cv2-0510	当下	present moment	the present moment|here and now	PREZ·unt MOH·munt	/ˈprɛzənt ˈmoʊmənt/	1	此时此刻。
+cv2-0511	正思维	right thought	right intention	RYT THAWT	/raɪt θɔt/	1	八正道之一。
+cv2-0512	正语	right speech		RYT SPEECH	/raɪt spitʃ/	1	八正道之一。
+cv2-0513	正业	right action		RYT AK·shun	/raɪt ˈækʃən/	1	八正道之一。
+cv2-0514	正命	right livelihood		RYT LYV·lee·hood	/raɪt ˈlaɪvliˌhʊd/	1	八正道之一。
+cv2-0515	正精进	right effort		RYT EF·urt	/raɪt ˈɛfɚt/	1	八正道之一。
+cv2-0516	正定	right concentration		RYT kon·sun·TRAY·shun	/raɪt ˌkɑnsənˈtreɪʃən/	1	八正道之一。
