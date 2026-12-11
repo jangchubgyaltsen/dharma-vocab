@@ -759,7 +759,7 @@
 
   function resetProgress() {
     if (!window.confirm('清除全部学习进度，从头开始？\n清除后不能恢复，除非你之前导出过备份。')) return;
-    U.cards = {}; U.days = {}; U.assumed = {}; U.relearn = []; U.lv = { items: [], no: {} }; U.quizzes = []; U.pending = [];
+    U.cards = {}; U.days = {}; U.assumed = {}; U.relearn = []; U.lv = { items: [], no: {} }; U.quizzes = []; U.pending = []; U.sess = null;
     saveUser();
     toast('进度已清除');
     S.screen = 'home'; render();
