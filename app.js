@@ -460,7 +460,7 @@
   function doneHtml() {
     var h = '<div class="page done"><h1>今日已毕</h1><div class="sub">复习 ' + Object.keys(S.words || {}).length + ' 词</div>';
     if (S.missed.length) {
-      h += '<div class="lab">今天没记住的，明天会再出现</div><div class="list">';
+      h += '<div class="lab">没记住 ' + S.missed.length + '</div><div class="list">';
       S.missed.forEach(function (id) {
         var w = BY_ID[id]; if (!w) return;
         h += '<div class="li' + (w.kind === 'phrase' ? ' ph' : '') + '"><button class="main-hit" data-act="open" data-v="' + esc(id) + '" data-from="done"><span class="z">' + esc(w.zh) + '</span><span class="en-col"><b>' + esc(w.en) + '</b></span></button><button class="read" data-act="read" data-v="' + esc(id) + '" aria-label="朗读">' + SPK + '</button></div>';
@@ -988,19 +988,19 @@
     var q = U.quizzes[U.quizzes.length - 1], r = QZ ? QZ.res : [];
     var h = '<div class="page done"><h1>' + q.ok + ' / ' + q.n + '</h1>';
     if (q.lN) h += '<div class="sub">学过的词答对 ' + q.lOk + ' / ' + q.lN + '</div>';
-    if (q.place || q.k || q.back) {
-      h += '<div class="skipbig">' + (q.k > 0 ? '<div><b>' + q.k + '</b><span>已会 · 跳过</span></div>' : '') +
-        (q.back ? '<div><b class="back">' + q.back + '</b><span>放回待学</span></div>' : '') + '</div>';
-      h += wmapHtml();
-    }
     var miss = r.filter(function (x) { return !x.ok; });
     if (miss.length) {
-      h += '<div class="lab">答错的' + (miss.some(function (x) { return !x.unseen; }) ? '（学过的会尽快再复习）' : '') + '</div><div class="list">';
+      h += '<div class="lab">答错 ' + miss.length + '</div><div class="list">';
       miss.forEach(function (x) {
         var w = BY_ID[x.id];
         h += '<div class="li' + (w.kind === 'phrase' ? ' ph' : '') + '"><button class="main-hit" data-act="open" data-v="' + esc(x.id) + '" data-from="quizDone"><span class="z">' + esc(w.zh) + '</span><span class="en-col"><b>' + esc(w.en) + '</b></span></button><button class="read" data-act="read" data-v="' + esc(x.id) + '" aria-label="朗读">' + SPK + '</button></div>';
       });
       h += '</div>';
+    }
+    if (q.place || q.k || q.back) {
+      h += '<div class="skipbig">' + (q.k > 0 ? '<div><b>' + q.k + '</b><span>已会 · 跳过</span></div>' : '') +
+        (q.back ? '<div><b class="back">' + q.back + '</b><span>放回待学</span></div>' : '') + '</div>';
+      h += wmapHtml();
     }
     var hist = U.quizzes.slice(-6);
     if (hist.length > 1) h += '<div class="lab">最近几次</div><div class="qhist">' + hist.map(function (x) { return '<span>' + cnDate(new Date(x.t)) + '<b>' + x.ok + '/' + x.n + '</b></span>'; }).join('') + '</div>';
