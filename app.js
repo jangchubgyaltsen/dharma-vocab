@@ -679,6 +679,33 @@
     b.style.top = Math.min(innerHeight - h - M, Math.max(M, p.y * innerHeight)) + 'px';
   }
   window.addEventListener('resize', placeFab);
+  /* ---------- 更新说明：每次上线在最前面加一条（n 加一），更新后第一次打开弹一次 ---------- */
+  var NEWS = [
+    { n: 1, d: '12月12日', items: [
+      ['◎', '测水平：已会的词自动跳过'],
+      ['✕', '测完：答错的词排在最上面'],
+      ['↺', '重置进度：重新测水平'],
+      ['✦', '更新后弹这张卡片']
+    ] }
+  ];
+  function showNews() {
+    var latest = NEWS[0].n;
+    if (G.newsSeen == null) {
+      // 老用户（已经起过名字）第一次看到这个功能：给他看最新一条；新用户不弹
+      G.newsSeen = G.name ? latest - 1 : latest; saveGlobal();
+    }
+    var fresh = NEWS.filter(function (x) { return x.n > G.newsSeen; });
+    if (!fresh.length || document.querySelector('.modal')) return;
+    var items = [];
+    fresh.forEach(function (x) { items = items.concat(x.items); });
+    var m = document.createElement('div');
+    m.className = 'modal';
+    m.innerHTML = '<div class="sheet news"><div class="mt">更新</div><div class="nd">' + esc(fresh[0].d) + '</div><ul>' +
+      items.slice(0, 8).map(function (it) { return '<li><i>' + esc(it[0]) + '\uFE0E</i><span>' + esc(it[1]) + '</span></li>'; }).join('') +
+      '</ul><button class="btn-main" type="button" data-act="newsOk">好</button></div>';
+    document.body.appendChild(m);
+  }
+
   function askName() {
     var m = document.createElement('div');
     m.className = 'modal';
@@ -1094,6 +1121,7 @@
       case 'quizPick': var qi = QZ.items[QZ.i]; quizAnswer({ ok: v === qi.id, pick: v }); break;
       case 'quizSkip': quizAnswer({ ok: false, skip: true, given: '' }); break;
       case 'quizNext': quizNext(); break;
+      case 'newsOk': G.newsSeen = NEWS[0].n; saveGlobal(); closeModal(); break;
       case 'quizEnd': stopAudio(); if (QZ && QZ.res.length >= 5) finishQuiz(); else { S.screen = 'home'; render(); } break;
       case 'goalsOk': var gm = document.getElementById('goals'); if (gm) gm.remove(); break;
       case 'step': stepSetting(b.getAttribute('data-k'), Number(b.getAttribute('data-d'))); break;
@@ -1276,7 +1304,7 @@
 
   /* ---------- 启动 ---------- */
   function boot() {
-    loadWords().then(function () { S.screen = 'home'; render(); if (!G.name && !document.querySelector('.modal')) askName(); flushFeedback(false); }).catch(function () { S.screen = 'error'; render(); });
+    loadWords().then(function () { S.screen = 'home'; render(); if (!G.name && G.newsSeen == null) { G.newsSeen = NEWS[0].n; saveGlobal(); } if (!G.name && !document.querySelector('.modal')) askName(); else showNews(); flushFeedback(false); }).catch(function () { S.screen = 'error'; render(); });
   }
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(function () {});

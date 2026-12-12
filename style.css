@@ -320,3 +320,7 @@ a { color: inherit; }
 .exbar { gap: 28px; }
 .exsrc { font-size: 13px; color: var(--muted); line-height: 1.5; text-align: center; }
 .sheet.goals #goalsBody { width: 100%; } .sheet.goals .set { padding: 6px 0; }
+.sheet.news ul { list-style: none; margin: 0; padding: 0; align-self: stretch; display: flex; flex-direction: column; gap: 16px; }
+.sheet.news li { display: flex; align-items: center; gap: 14px; font-size: 19px; line-height: 1.4; }
+.sheet.news li i { font-style: normal; flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 19px; font-family: -apple-system, system-ui, sans-serif; font-weight: 600; }
+.sheet.news .nd { margin-top: -12px; font-size: 15px; color: var(--muted); }
