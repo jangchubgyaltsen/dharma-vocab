@@ -324,3 +324,6 @@ a { color: inherit; }
 .sheet.news li { display: flex; align-items: center; gap: 14px; font-size: 19px; line-height: 1.4; }
 .sheet.news li i { font-style: normal; flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 19px; font-family: -apple-system, system-ui, sans-serif; font-weight: 600; }
 .sheet.news .nd { margin-top: -12px; font-size: 15px; color: var(--muted); }
+.qen { font-family: var(--en); font-size: 32px; text-align: center; line-height: 1.25; }
+.qopts.syn { grid-template-columns: 1fr; }
+.qopts.syn .qopt { font-family: var(--en); font-size: 20px; }

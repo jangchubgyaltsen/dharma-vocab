@@ -681,6 +681,9 @@
   window.addEventListener('resize', placeFab);
   /* ---------- 更新说明：每次上线在最前面加一条（n 加一），更新后第一次打开弹一次 ---------- */
   var NEWS = [
+    { n: 2, d: '12月15日', items: [
+      ['≈', '小测：同义词四选一']
+    ] },
     { n: 1, d: '12月12日', items: [
       ['◎', '测水平：已会的词自动跳过'],
       ['✕', '测完：答错的词排在最上面'],
@@ -897,6 +900,23 @@
     var id = nearLevel(untested(used), 1)[0];
     return id ? { id: id, type: 'type', unseen: true } : null;
   }
+  // 同义词：别名里真正不同的说法（去掉只差大小写、the、单复数、拼写的）
+  function synAlts(w) {
+    var seen = {}; seen[normAns(w.en)] = 1;
+    return (w.alt || []).filter(function (a) {
+      var k = normAns(a);
+      if (!k || seen[k] || /[()]/.test(a)) return false;
+      for (var s0 in seen) if (lev(s0, k) <= 1 || subToks(s0, k)) return false;
+      seen[k] = 1; return true;
+    });
+  }
+  // 一个说法的词是另一个的子集（refuge ⊂ taking refuge、dedicate ≈ dedication）就不算同义词
+  function stemToks(s) { return s.split(' ').map(function (t) { return t.replace(/(ing|ion|ed|e|s)$/, ''); }).filter(function (t) { return t && !/^(of|the|a|an|to|for|in)$/.test(t); }); }
+  function subToks(a, b) {
+    var x = stemToks(a), y = stemToks(b);
+    function inn(p, q) { return p.every(function (t) { return q.indexOf(t) >= 0; }); }
+    return inn(x, y) || inn(y, x);
+  }
   function buildQuiz() {
     var learned = Object.keys(U.cards).filter(function (id) { return BY_ID[id] && BY_ID[id].kind !== 'phrase' && !U.cards[id].known; });
     var nL = Math.min(learned.length, QUIZ_N - 6);
@@ -909,7 +929,8 @@
     var pickC = weightedPick(known, Math.min(known.length, 3), function (id) { return U.assumed[id] === 1 ? 3 : 1; });
     var pickU = nearLevel(untested(), QUIZ_N - pickL.length - pickC.length);
     var items = pickL.map(function (id, k) {
-      var w = BY_ID[id], t = ['type', 'listen', 'cloze'][k % 3];
+      var w = BY_ID[id], t = ['type', 'listen', 'cloze', 'syn'][k % 4];
+      if (t === 'syn' && !synAlts(w).length) t = 'type';
       if (t === 'cloze' && !blankEx(w)) t = 'type';
       if (t === 'listen' && w.tts === false && !w.audio) t = 'type';
       return { id: id, type: t, unseen: false };
@@ -917,6 +938,21 @@
       .concat(pickU.map(function (id) { return { id: id, type: 'type', unseen: true }; }));
     items = shuffle(items);
     items.forEach(function (it) {
+      if (it.type === 'syn') {
+        var sw = BY_ID[it.id], alts = synAlts(sw), mine = {};
+        it.ans = alts[Math.floor(Math.random() * alts.length)];
+        [sw.en].concat(sw.alt || []).forEach(function (a) { mine[normAns(a)] = 1; });
+        var pool = [], used = {};
+        shuffle(WORDS.filter(function (x) { return x.id !== sw.id && x.zh !== sw.zh && x.kind !== 'phrase'; })).some(function (x) {
+          var xs = [x.en].concat(x.alt || []);
+          if (xs.some(function (a) { return mine[normAns(a)]; })) return false;
+          var c = Math.random() < 0.5 && synAlts(x).length ? synAlts(x)[0] : x.en, k = normAns(c);
+          if (used[k]) return false;
+          used[k] = 1; pool.push(c); return pool.length >= 3;
+        });
+        it.opts = shuffle([it.ans].concat(pool));
+        return;
+      }
       if (it.type !== 'listen') return;
       var w = BY_ID[it.id], others = shuffle(WORDS.filter(function (x) { return x.id !== it.id && x.zh !== w.zh && x.en.toLowerCase() !== w.en.toLowerCase(); })).slice(0, 3);
       it.opts = shuffle([w].concat(others)).map(function (x) { return x.id; });
@@ -941,7 +977,13 @@
     var h = '<div class="stack fill"><div class="progress"><i style="width:' + ((QZ.i + (r ? 1 : 0)) / n * 100).toFixed(1) + '%"></i></div>';
     h += '<div class="studybar"><button data-act="quizEnd">结束</button><span>' + (QZ.place ? '测水平 · ' + (QZ.i + 1) : '小测 · ' + (QZ.i + 1) + ' / ' + n) + '</span><span style="width:44px"></span></div>';
     h += '<div class="page quiz"><div class="qbox">';
-    if (it.type === 'listen') {
+    if (it.type === 'syn') {
+      h += '<div class="qlab">≈</div><div class="qen">' + esc(w.en) + '</div><div class="qhint">' + esc(w.zh) + '</div>';
+      h += '<div class="qopts syn">' + it.opts.map(function (o) {
+        var cls = r ? (o === it.ans ? ' right' : (o === r.pick ? ' wrong' : '')) : '';
+        return '<button class="qopt' + cls + '" data-act="quizPick" data-v="' + esc(o) + '"' + (r ? ' disabled' : '') + '>' + esc(o) + '</button>';
+      }).join('') + '</div>';
+    } else if (it.type === 'listen') {
       h += '<div class="qlab">听英文，选中文意思</div><button class="qplay" data-act="quizPlay" aria-label="再听一次">' + SPK + '</button>';
       h += '<div class="qopts">' + it.opts.map(function (oid) {
         var cls = r ? (oid === it.id ? ' right' : (oid === r.pick ? ' wrong' : '')) : '';
@@ -961,8 +1003,9 @@
     if (r) {
       h += '<div class="qres ' + (r.ok ? 'ok' : 'no') + '"><b>' + (r.ok ? (r.near ? '对了，拼写差一点' : '对了') : (r.skip ? '没关系' : '不对')) + '</b>';
       h += '<div class="qans">' + esc(w.zh) + ' · <span class="en">' + esc(w.en) + '</span> <button class="ico" data-act="quizPlay" aria-label="朗读">' + SPK + '</button></div>';
-      if (w.say) h += '<div class="qsay">' + sayHtml(w.say) + '</div>';
-      if (r.ok && !r.exact && !r.near) h += '<div class="qsay">你写的「' + esc(r.given) + '」也算对，书里常用 ' + esc(w.en) + '</div>';
+      if (it.type === 'syn') h += '<div class="qsay en">≈ ' + synAlts(w).map(esc).join(' · ') + '</div>';
+      else if (w.say) h += '<div class="qsay">' + sayHtml(w.say) + '</div>';
+      if (r.ok && r.given && !r.exact && !r.near) h += '<div class="qsay">你写的「' + esc(r.given) + '」也算对，书里常用 ' + esc(w.en) + '</div>';
       if (it.check && !r.ok) h += '<div class="qsay">放回待学</div>';
       h += '</div><button class="btn-main qnext" data-act="quizNext">' + (QZ.place || QZ.i + 1 < n ? '下一题' : '看结果') + '</button>';
     }
@@ -979,7 +1022,7 @@
         U.lv.no[it.id] = 1;
         if (U.assumed[it.id]) { delete U.assumed[it.id]; if (U.relearn.indexOf(it.id) < 0) U.relearn.push(it.id); }
       }
-    } else if (!it.unseen && !res.ok && U.cards[it.id]) {
+    } else if (!it.unseen && !res.ok && it.type !== 'syn' && U.cards[it.id]) {
       U.cards[it.id] = { c: scheduler.next(getCard(it.id), now, Rating.Again).card };
     }
     saveUser(); render();
@@ -1118,7 +1161,7 @@
       case 'quizStart': startQuiz(false); break;
       case 'placeStart': startQuiz(true); break;
       case 'quizPlay': if (QZ) playWord(BY_ID[QZ.items[QZ.i].id], false); break;
-      case 'quizPick': var qi = QZ.items[QZ.i]; quizAnswer({ ok: v === qi.id, pick: v }); break;
+      case 'quizPick': var qi = QZ.items[QZ.i]; quizAnswer({ ok: qi.type === 'syn' ? v === qi.ans : v === qi.id, pick: v }); break;
       case 'quizSkip': quizAnswer({ ok: false, skip: true, given: '' }); break;
       case 'quizNext': quizNext(); break;
       case 'newsOk': G.newsSeen = NEWS[0].n; saveGlobal(); closeModal(); break;
