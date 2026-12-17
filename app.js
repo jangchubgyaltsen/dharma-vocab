@@ -307,6 +307,7 @@
       default: h = homeHtml();
     }
     $main.innerHTML = h;
+    $main.classList.toggle('scrollable', S.screen === 'done' || S.screen === 'quizDone');
     $main.scrollTop = 0;
     fitCard();
   }
@@ -681,6 +682,10 @@
   window.addEventListener('resize', placeFab);
   /* ---------- 更新说明：每次上线在最前面加一条（n 加一），更新后第一次打开弹一次 ---------- */
   var NEWS = [
+    { n: 3, d: '12月17日', items: [
+      ['≈', '打字题：同义说法也算对'],
+      ['⌂', '测完页面能往下滑回首页']
+    ] },
     { n: 2, d: '12月15日', items: [
       ['≈', '小测：同义词四选一']
     ] },
@@ -820,8 +825,11 @@
     if (!g) return { ok: false };
     var all = [w.en].concat(w.alt || []);
     for (var k = 0; k < all.length; k++) if (normAns(all[k]) === g) return { ok: true, exact: k === 0 };
-    var t = normAns(w.en), lim = t.length >= 10 ? 2 : (t.length >= 5 ? 1 : 0);
-    if (lim && lev(g, t) <= lim) return { ok: true, near: true };
+    // 拼写差一点：主词和所有同义说法都算
+    for (k = 0; k < all.length; k++) {
+      var t = normAns(all[k]), lim = t.length >= 10 ? 2 : (t.length >= 5 ? 1 : 0);
+      if (lim && lev(g, t) <= lim) return { ok: true, near: true, exact: k === 0 };
+    }
     return { ok: false };
   }
   function blankEx(w) {
@@ -1003,9 +1011,9 @@
     if (r) {
       h += '<div class="qres ' + (r.ok ? 'ok' : 'no') + '"><b>' + (r.ok ? (r.near ? '对了，拼写差一点' : '对了') : (r.skip ? '没关系' : '不对')) + '</b>';
       h += '<div class="qans">' + esc(w.zh) + ' · <span class="en">' + esc(w.en) + '</span> <button class="ico" data-act="quizPlay" aria-label="朗读">' + SPK + '</button></div>';
-      if (it.type === 'syn') h += '<div class="qsay en">≈ ' + synAlts(w).map(esc).join(' · ') + '</div>';
-      else if (w.say) h += '<div class="qsay">' + sayHtml(w.say) + '</div>';
-      if (r.ok && r.given && !r.exact && !r.near) h += '<div class="qsay">你写的「' + esc(r.given) + '」也算对，书里常用 ' + esc(w.en) + '</div>';
+      if (w.say && it.type !== 'syn') h += '<div class="qsay">' + sayHtml(w.say) + '</div>';
+      if (synAlts(w).length) h += '<div class="qsay en">≈ ' + synAlts(w).map(esc).join(' · ') + '</div>';
+      if (r.ok && r.given && !r.exact) h += '<div class="qsay">✓ ' + esc(r.given) + '</div>';
       if (it.check && !r.ok) h += '<div class="qsay">放回待学</div>';
       h += '</div><button class="btn-main qnext" data-act="quizNext">' + (QZ.place || QZ.i + 1 < n ? '下一题' : '看结果') + '</button>';
     }

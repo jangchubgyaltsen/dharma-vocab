@@ -327,3 +327,4 @@ a { color: inherit; }
 .qen { font-family: var(--en); font-size: 32px; text-align: center; line-height: 1.25; }
 .qopts.syn { grid-template-columns: 1fr; }
 .qopts.syn .qopt { font-family: var(--en); font-size: 20px; }
+.studying .main.scrollable { overflow-y: auto; }
